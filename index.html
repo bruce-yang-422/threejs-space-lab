@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>太空探索實驗室｜Three.js Space Lab</title>
+  <meta name="description" content="使用 Three.js 打造的互動式 3D 太空探索網站，可旋轉與縮放觀察太陽系、衛星、太空站和太空望遠鏡。 An interactive 3D space exploration site built with Three.js. Rotate and zoom to explore the Solar System, satellites, space stations, and space telescopes.">
+  <style>
+    *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000;color:#eaf6ff;font-family:system-ui,"Segoe UI",sans-serif}canvas{display:block}
+    .glass{position:fixed;z-index:5;background:#050b18c9;border:1px solid #93c5fd2f;border-radius:15px;box-shadow:0 12px 45px #000a;backdrop-filter:blur(14px)}
+    #title{top:16px;left:16px;padding:14px 17px;pointer-events:none}h1{font-size:17px;letter-spacing:.12em;margin:0 0 5px}p{font-size:12px;color:#9eb4ce;line-height:1.55;margin:0}
+    #tree{left:16px;top:104px;bottom:16px;width:330px;padding:12px 10px;overflow:auto;scrollbar-width:thin;scrollbar-color:#274566 transparent}#tree h3{margin:1px 8px 9px;color:#bfdbfe;font-size:12px;letter-spacing:.12em}details{position:relative}summary{list-style:none;cursor:pointer;padding:8px 9px;border-radius:8px;color:#dbeafe;font-size:12px;font-weight:650;user-select:none}summary::-webkit-details-marker{display:none}summary:before{content:'▸';display:inline-block;width:17px;color:#38bdf8;transition:.18s}details[open]>summary:before{transform:rotate(90deg)}summary:hover{background:#16304d88}.tree-branch{position:relative;margin:0 0 3px 16px;padding-left:13px;border-left:1px solid #31506f}.tree-item{position:relative;width:100%;display:block;text-align:left;border:0;background:transparent;color:#91a9c3;padding:6px 8px;font-size:11px;border-radius:6px}.tree-item:before{content:'';position:absolute;left:-13px;top:50%;width:10px;border-top:1px solid #31506f}.tree-item:hover,.tree-item.active{background:#0ea5e922;color:#e0f2fe}.tree-item.active{box-shadow:inset 2px 0 #38bdf8}
+    #info{right:16px;top:16px;width:285px;padding:16px}#info h2{font-size:19px;margin:0 0 5px;color:#fde68a}#info .en{font-size:10px;letter-spacing:.18em;color:#64748b;margin-bottom:10px}#info strong{color:#dbeafe}.hint{color:#7dd3fc;margin-top:10px}
+    #controls{left:50%;bottom:16px;transform:translateX(-50%);padding:11px 14px;width:min(620px,calc(100vw - 760px));min-width:480px;display:grid;grid-template-columns:1fr 1fr;column-gap:18px;align-items:center}#controls>p{grid-column:1/-1}.row{display:flex;align-items:center;gap:9px;margin-top:7px;min-width:0}.row label{font-size:11px;color:#9eb4ce;width:52px;flex:0 0 52px}.row input{min-width:70px;flex:1;accent-color:#38bdf8}.row span{font-size:11px;width:38px;text-align:right;flex:0 0 38px}
+    button{border:1px solid #7dd3fc45;background:#0c2842;color:#dff6ff;border-radius:7px;padding:7px 9px;cursor:pointer;white-space:nowrap;word-break:keep-all}button:hover{background:#15517a}.buttons{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-top:9px}.buttons button{width:100%;min-height:32px}
+    #tip{position:fixed;z-index:9;display:none;pointer-events:none;background:#020617e8;border:1px solid #7dd3fc55;border-radius:7px;padding:5px 8px;font-size:11px;transform:translate(12px,12px)}
+    #quality{position:fixed;right:18px;bottom:78px;z-index:5;font-size:11px;color:#86efac;background:#052e1bba;border:1px solid #22c55e44;border-radius:20px;padding:6px 10px}
+    #catalogDetail{position:fixed;z-index:20;left:50%;top:50%;width:min(620px,calc(100vw - 32px));max-height:78vh;overflow:auto;transform:translate(-50%,-46%) scale(.96);padding:18px;opacity:0;visibility:hidden;transition:.2s}#catalogDetail.open{opacity:1;visibility:visible;transform:translate(-50%,-50%) scale(1)}#catalogDetail img{display:none;width:100%;max-height:340px;object-fit:contain;margin-top:13px;border-radius:10px;background:#000}#catalogDetail.has-image img{display:block}#catalogDetail h2{margin:0 38px 4px 0;color:#7dd3fc;font-size:20px}#catalogDetail .close{position:absolute;right:12px;top:12px;width:30px;height:30px;padding:0;font-size:18px}#catalogDetail .mode{display:inline-block;margin:10px 0 0;padding:4px 8px;border-radius:20px;background:#f59e0b22;color:#fcd34d;font-size:10px}
+    #scaleReadout{position:fixed;z-index:7;right:18px;bottom:16px;min-width:285px;padding:9px 14px;text-align:center;pointer-events:none}#scaleLine{position:relative;width:180px;height:9px;margin:0 auto 4px;border-left:2px solid #dbeafe;border-right:2px solid #dbeafe;border-bottom:2px solid #dbeafe}#scaleLabel{font-size:11px;color:#dbeafe}#scaleContext{margin-left:7px;color:#7dd3fc;font-size:10px}
+    .credit-list{font-size:10px;line-height:1.45;color:#7890aa;padding:5px 9px 10px}.credit-list div{margin:0 0 7px}.credit-list strong{display:block;color:#b8cbe0}.credit-list a,.asset-credit a{color:#7dd3fc}.credit-list .pending{color:#fbbf24}.asset-credit{margin-top:10px;padding-top:8px;border-top:1px solid #33415588;font-size:10px;color:#829ab5}
+    @media(max-width:1180px){#tree{width:285px}#controls{left:305px;right:16px;width:auto;min-width:0;transform:none}#info{width:250px}#scaleReadout{display:none}#quality{bottom:16px}}
+    @media(max-width:760px){#title{right:16px}#tree{top:104px;bottom:190px;width:calc(100vw - 32px)}#info{display:none}#controls{left:16px;right:16px;bottom:16px;width:auto;display:block}#controls>p{margin-bottom:2px}.buttons{grid-template-columns:repeat(2,minmax(0,1fr))}#quality,#scaleReadout{display:none}}
+    #projectAbout { right: 18px; bottom: 114px; padding: 8px 11px; font-size: 11px; color: #a8bbcf; }
+    #projectAbout strong { display: block; margin-bottom: 3px; color: #dbeafe; font-weight: 600; }
+    #projectAbout a { color: #9ac7ee; text-underline-offset: .2em; }
+    #projectAbout time { margin-left: .6em; white-space: nowrap; }
+    @media (max-width:1180px) {
+      #projectAbout { position: static; margin: 0 8px 8px; padding: 7px 0; border: 0; border-bottom: 1px solid #233449; border-radius: 0; background: transparent; box-shadow: none; backdrop-filter: none; }
+    }
+  </style>
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.171.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.171.0/examples/jsm/"}}</script>
+</head>
+<body>
+  <section id="title" class="glass"><h1>太空探索實驗室</h1><p lang="en">Three.js Space Lab</p><p>拖曳旋轉｜滾輪縮放｜點擊行星聚焦</p></section>
+  <nav id="tree" class="glass" aria-label="太空探索資料庫">
+    <h3>SPACE EXPLORATION INDEX</h3>
+    <aside id="projectAbout" class="glass" aria-label="關於專案">
+      <strong>關於專案</strong>
+      <a href="./credits.html">素材來源與授權</a>
+      <time datetime="2026-12-11">更新 2026-12-11</time>
+    </aside>
+    <details open><summary>九大行星</summary><div class="tree-branch">
+      <button class="tree-item" data-body="水星">Mercury 水星</button><button class="tree-item" data-body="金星">Venus 金星</button>
+      <button class="tree-item" data-body="地球">Earth 地球</button><button class="tree-item" data-body="火星">Mars 火星</button>
+      <button class="tree-item" data-body="木星">Jupiter 木星</button><button class="tree-item" data-body="土星">Saturn 土星</button>
+      <button class="tree-item" data-body="天王星">Uranus 天王星</button><button class="tree-item" data-body="海王星">Neptune 海王星</button>
+      <button class="tree-item" data-body="冥王星">Pluto 冥王星（矮行星）</button>
+    </div></details>
+    <details open><summary>目前在軌載人飛行器</summary><div class="tree-branch">
+      <button class="tree-item" data-title="聯盟 MS-29" data-en="SOYUZ MS-29" data-desc="目前停靠國際太空站的聯盟號載人太空船，可作為太空人返回地球的救生與運輸載具。">Soyuz MS-29</button>
+      <button class="tree-item" data-title="Crew-13 Dragon" data-en="CREW DRAGON" data-desc="目前停靠國際太空站的 SpaceX 載人龍太空船。">Crew-13 Dragon</button>
+    </div></details>
+    <details><summary>太空站</summary><div class="tree-branch">
+      <button class="tree-item" data-title="國際太空站" data-en="ISS" data-image="./solar-system-assets/iss-reference-6k.jpg" data-desc="由多國合作建造的近地軌道大型太空站，也是長期微重力科學研究平台。">ISS 國際太空站</button>
+      <button class="tree-item" data-title="天宮太空站" data-en="TIANGONG" data-desc="中國建造的模組化載人太空站，由核心艙與實驗艙組成。">Tiangong 天宮</button>
+    </div></details>
+    <details><summary>軌道實驗室與望遠鏡</summary><div class="tree-branch">
+      <button class="tree-item" data-title="哈伯太空望遠鏡" data-en="HUBBLE" data-desc="1990 年進入軌道的太空望遠鏡，拍攝大量深空影像並改變現代天文學。">Hubble 哈伯</button>
+      <button class="tree-item" data-title="詹姆斯・韋伯望遠鏡" data-en="JWST" data-desc="位於日地 L2 附近的紅外線太空望遠鏡，用於研究早期宇宙、星系與系外行星。">James Webb 韋伯</button>
+      <button class="tree-item" data-title="錢卓拉 X 射線天文台" data-en="CHANDRA" data-desc="以 X 射線觀測黑洞、中子星、超新星遺跡與高能宇宙。">Chandra 錢卓拉</button>
+      <button class="tree-item" data-title="費米伽瑪射線望遠鏡" data-en="FERMI" data-desc="觀測伽瑪射線爆發、脈衝星與活躍星系核等高能現象。">Fermi 費米</button>
+    </div></details>
+    <details><summary>著名人造衛星</summary><div class="tree-branch">
+      <button class="tree-item" data-title="Landsat 8／9" data-en="LANDSAT 8 / 9" data-desc="目前在軌工作的地球遙測衛星，持續記錄陸地、環境與資源變化。">Landsat 8／9</button>
+      <button class="tree-item" data-title="向日葵 9 號" data-en="HIMAWARI-9" data-desc="目前位於地球同步軌道的日本氣象衛星，持續觀測亞太地區天氣。">Himawari-9</button>
+      <button class="tree-item" data-title="GPS Block IIR 衛星" data-en="NAVSTAR GPS" data-desc="實際服役的 GPS 導航衛星系列，位於中地球軌道，提供定位、導航與精密授時。">GPS Block IIR</button>
+    </div></details>
+    <details><summary>現役深空飛行器</summary><div class="tree-branch">
+      <button class="tree-item" data-title="航海家一號" data-en="VOYAGER 1" data-desc="1977 年發射，完成木星與土星探測後進入星際空間，攜帶金唱片。">Voyager 1 航海家</button>
+      <button class="tree-item" data-title="新視野號" data-en="NEW HORIZONS" data-desc="首次近距離飛掠冥王星及其衛星，之後繼續探索古柏帶。">New Horizons 新視野</button>
+    </div></details>
+    <details><summary>退役但仍在太空</summary><div class="tree-branch">
+      <button class="tree-item" data-title="先鋒十號" data-en="PIONEER 10" data-desc="任務已結束且失去通訊，但探測器仍沿太陽系逃逸軌道飛行。">Pioneer 10 先鋒十號</button>
+      <button class="tree-item" data-title="先鋒十一號" data-en="PIONEER 11" data-desc="任務已結束且失去通訊，但探測器仍沿太陽系逃逸軌道飛行。">Pioneer 11 先鋒十一號</button>
+      <button class="tree-item" data-title="克卜勒太空望遠鏡" data-en="KEPLER" data-desc="2018 年退役，目前仍位於繞太陽運行的地球尾隨軌道。">Kepler 克卜勒</button>
+      <button class="tree-item" data-title="史匹哲太空望遠鏡" data-en="SPITZER" data-desc="2020 年退役，目前仍沿地球尾隨的日心軌道運行。">Spitzer 史匹哲</button>
+      <button class="tree-item" data-title="先鋒一號衛星" data-en="VANGUARD 1" data-desc="1958 年發射、1964 年停止通訊；至今仍在地球軌道，是最古老的在軌人造物之一。">Vanguard 1 先鋒一號</button>
+    </div></details>
+  </nav>
+  <aside id="info" class="glass"><h2>太陽系</h2><div class="en">INTERACTIVE MODEL</div><p>九個行星彼此使用<strong>真實直徑比例</strong>；太陽尺寸與軌道距離為方便觀察的示意比例。</p><p class="hint">點擊左側天體可立即貼近，再自由縮放。</p></aside>
+  <section id="controls" class="glass"><p>時間與鏡頭控制</p><div class="row"><label>公轉速度</label><input id="speed" type="range" min="0" max="3" step="0.05" value="0.6"><span id="speedOut">0.6×</span></div><div class="row"><label>鏡頭距離</label><input id="zoomRange" type="range" min="0" max="100" step="1" value="45"><span id="zoomOut">—</span></div><div class="buttons"><button id="pause">暫停</button><button id="unfollow">解除追蹤</button><button id="overview">全景</button><button id="qualityBtn">效能模式</button></div></section>
+  <div id="tip"></div><div id="quality">● HIGH QUALITY</div>
+  <div id="scaleReadout" class="glass"><div id="scaleLine"></div><span id="scaleLabel">尺度計算中</span><span id="scaleContext">視覺化尺度</span></div>
+  <section id="catalogDetail" class="glass" role="dialog" aria-modal="true"><button class="close" aria-label="關閉">×</button><h2></h2><div class="en"></div><img alt="太空探索資料圖片"><p class="description"></p><span class="mode">資料條目｜尚無 3D 模型</span></section>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+    import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
+    import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
+    import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
+
+    const scene=new THREE.Scene();scene.background=new THREE.Color(0x000005);
+    const camera=new THREE.PerspectiveCamera(48,innerWidth/innerHeight,.02,2000);camera.position.set(0,260,460);
+    const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
+    renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,2.25));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=.96;renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;document.body.prepend(renderer.domElement);
+    const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.dampingFactor=.07;controls.rotateSpeed=.38;controls.zoomSpeed=.65;controls.minDistance=.15;controls.maxDistance=1200;controls.target.set(0,0,0);
+    const composer=new EffectComposer(renderer);composer.addPass(new RenderPass(scene,camera));const bloom=new UnrealBloomPass(new THREE.Vector2(innerWidth,innerHeight),.58,.42,1.15);composer.addPass(bloom);
+
+    // 程序化高解析貼圖：保持單一 HTML，不需下載圖片資源。
+    function planetTexture(base,land,seed=1,bands=false){
+      const s=1024,c=document.createElement('canvas');c.width=c.height=s;const x=c.getContext('2d');x.fillStyle=base;x.fillRect(0,0,s,s);let n=seed*999;
+      const rnd=()=>{n=Math.sin(n*12.9898)*43758.5453;return n-Math.floor(n)};
+      if(bands){for(let y=0;y<s;y+=12+rnd()*22){x.fillStyle=land;x.globalAlpha=.12+rnd()*.28;x.fillRect(0,y,s,8+rnd()*26)}}
+      else for(let i=0;i<1100;i++){const px=rnd()*s,py=rnd()*s,rx=5+rnd()*90,ry=3+rnd()*36;x.fillStyle=land;x.globalAlpha=.04+rnd()*.28;x.beginPath();x.ellipse(px,py,rx,ry,rnd()*Math.PI,0,Math.PI*2);x.fill()}
+      const g=x.createLinearGradient(0,0,0,s);g.addColorStop(0,'#ffffff18');g.addColorStop(.5,'#ffffff00');g.addColorStop(1,'#00000055');x.globalAlpha=1;x.fillStyle=g;x.fillRect(0,0,s,s);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=renderer.capabilities.getMaxAnisotropy();return t;
+    }
+    function sunTexture(){const s=1024,c=document.createElement('canvas');c.width=c.height=s;const x=c.getContext('2d'),im=x.createImageData(s,s);for(let y=0;y<s;y++)for(let q=0;q<s;q++){const i=(y*s+q)*4,v=Math.sin(q*.055)+Math.sin(y*.071)+Math.sin((q+y)*.028),noise=Math.random()*.35,hot=Math.max(0,Math.min(1,.55+v*.13+noise));im.data[i]=255;im.data[i+1]=70+hot*150;im.data[i+2]=hot*35;im.data[i+3]=255}x.putImageData(im,0,0);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=renderer.capabilities.getMaxAnisotropy();return t}
+
+    // 星空使用 BufferGeometry，12,000 顆星只需一次 draw call。
+    const starCount=12000,sp=new Float32Array(starCount*3),sc=new Float32Array(starCount*3),tmp=new THREE.Color();for(let i=0;i<starCount;i++){const r=650+Math.random()*650,u=Math.random()*2-1,a=Math.random()*Math.PI*2,k=Math.sqrt(1-u*u);sp.set([r*k*Math.cos(a),r*u,r*k*Math.sin(a)],i*3);tmp.setHSL(.52+Math.random()*.14,.25+Math.random()*.55,.65+Math.random()*.35);sc.set([tmp.r,tmp.g,tmp.b],i*3)}const sg=new THREE.BufferGeometry();sg.setAttribute('position',new THREE.BufferAttribute(sp,3));sg.setAttribute('color',new THREE.BufferAttribute(sc,3));const stars=new THREE.Points(sg,new THREE.PointsMaterial({size:.85,vertexColors:true,transparent:true,opacity:.9,depthWrite:false}));scene.add(stars);
+
+    const pickables=[],systems=[];function orbitLine(r){const pts=Array.from({length:256},(_,i)=>{const a=i/256*Math.PI*2;return new THREE.Vector3(Math.cos(a)*r,0,Math.sin(a)*r)});const g=new THREE.BufferGeometry().setFromPoints(pts);scene.add(new THREE.LineLoop(g,new THREE.LineBasicMaterial({color:0x6b8bb3,transparent:true,opacity:.22})))}
+    const sunPhoto=new THREE.TextureLoader().load('./solar-system-assets/sun-color-4k.jpg');sunPhoto.colorSpace=THREE.SRGBColorSpace;sunPhoto.anisotropy=renderer.capabilities.getMaxAnisotropy();sunPhoto.wrapS=THREE.RepeatWrapping;
+    const sun=new THREE.Mesh(new THREE.SphereGeometry(20,128,96),new THREE.MeshBasicMaterial({map:sunPhoto}));sun.userData={name:'太陽',en:'SUN',radius:'696,340 km',period:'銀河系中心約 2.3 億年',temp:'約 5,500°C（表面）',fact:'占太陽系總質量的 99.86%。太陽尺寸在全景中經過壓縮；九個行星彼此使用真實直徑比例。',focusRadius:22};pickables.push(sun);scene.add(sun);
+    // 真空中的直射陽光使用中性白色；暖色只保留在可見的太陽本體與日冕。
+    const sunlight=new THREE.PointLight(0xffffff,200,1200,1);sunlight.castShadow=false;scene.add(sunlight);scene.add(new THREE.AmbientLight(0x40506a,.38));
+    const corona=new THREE.Sprite(new THREE.SpriteMaterial({map:(()=>{const c=document.createElement('canvas');c.width=c.height=512;const x=c.getContext('2d'),g=x.createRadialGradient(256,256,40,256,256,256);g.addColorStop(0,'#fffde8bb');g.addColorStop(.2,'#fff1b844');g.addColorStop(1,'#ffd36a00');x.fillStyle=g;x.fillRect(0,0,512,512);return new THREE.CanvasTexture(c)})(),transparent:true,opacity:.72,blending:THREE.AdditiveBlending,depthWrite:false}));corona.scale.set(54,54,1);scene.add(corona);
+
+    // 2:1 經緯度展開貼圖可直接使用 Three.js 球體的標準 UV。
+    const earthPhoto=new THREE.TextureLoader().load('./solar-system-assets/earth-color-2k.jpg');
+    earthPhoto.colorSpace=THREE.SRGBColorSpace;earthPhoto.anisotropy=renderer.capabilities.getMaxAnisotropy();earthPhoto.wrapS=THREE.RepeatWrapping;
+    const earthMaterial=new THREE.MeshStandardMaterial({map:earthPhoto,roughness:.76,metalness:0});
+    const moonPhoto=new THREE.TextureLoader().load('./solar-system-assets/moon-color-4k.jpg');
+    moonPhoto.colorSpace=THREE.SRGBColorSpace;moonPhoto.anisotropy=renderer.capabilities.getMaxAnisotropy();moonPhoto.wrapS=THREE.RepeatWrapping;
+    const moonMaterial=new THREE.MeshStandardMaterial({map:moonPhoto,bumpMap:moonPhoto,bumpScale:.018,roughness:.96,metalness:0});
+    const saturnPhoto=new THREE.TextureLoader().load('./solar-system-assets/saturn-color-4k.jpg');
+    saturnPhoto.colorSpace=THREE.SRGBColorSpace;saturnPhoto.anisotropy=renderer.capabilities.getMaxAnisotropy();saturnPhoto.wrapS=THREE.RepeatWrapping;
+    const saturnMaterial=new THREE.MeshStandardMaterial({map:saturnPhoto,emissiveMap:saturnPhoto,emissive:0x24180c,emissiveIntensity:.2,roughness:.82,metalness:0});
+    const jupiterPhoto=new THREE.TextureLoader().load('./solar-system-assets/jupiter-color-4k.jpg');
+    jupiterPhoto.colorSpace=THREE.SRGBColorSpace;jupiterPhoto.anisotropy=renderer.capabilities.getMaxAnisotropy();jupiterPhoto.wrapS=THREE.RepeatWrapping;
+    const jupiterMaterial=new THREE.MeshStandardMaterial({map:jupiterPhoto,roughness:.8,metalness:0});
+    const marsPhoto=new THREE.TextureLoader().load('./solar-system-assets/mars-color-2k.jpg');
+    marsPhoto.colorSpace=THREE.SRGBColorSpace;marsPhoto.anisotropy=renderer.capabilities.getMaxAnisotropy();marsPhoto.wrapS=THREE.RepeatWrapping;
+    const marsMaterial=new THREE.MeshStandardMaterial({map:marsPhoto,bumpMap:marsPhoto,bumpScale:.008,roughness:.94,metalness:0});
+    const mercuryPhoto=new THREE.TextureLoader().load('./solar-system-assets/mercury-color-2k.jpg');
+    mercuryPhoto.colorSpace=THREE.SRGBColorSpace;mercuryPhoto.anisotropy=renderer.capabilities.getMaxAnisotropy();mercuryPhoto.wrapS=THREE.RepeatWrapping;
+    const mercuryMaterial=new THREE.MeshStandardMaterial({map:mercuryPhoto,bumpMap:mercuryPhoto,bumpScale:.012,roughness:.96,metalness:0});
+    const venusPhoto=new THREE.TextureLoader().load('./solar-system-assets/venus-surface-4k.jpg');
+    venusPhoto.colorSpace=THREE.SRGBColorSpace;venusPhoto.anisotropy=renderer.capabilities.getMaxAnisotropy();venusPhoto.wrapS=THREE.RepeatWrapping;
+    const venusMaterial=new THREE.MeshStandardMaterial({map:venusPhoto,bumpMap:venusPhoto,bumpScale:.006,roughness:.9,metalness:0});
+    const uranusPhoto=new THREE.TextureLoader().load('./solar-system-assets/uranus-atmosphere-1k.jpg');
+    uranusPhoto.colorSpace=THREE.SRGBColorSpace;uranusPhoto.anisotropy=renderer.capabilities.getMaxAnisotropy();uranusPhoto.wrapS=THREE.RepeatWrapping;
+    const uranusMaterial=new THREE.MeshStandardMaterial({map:uranusPhoto,roughness:.88,metalness:0});
+    const neptunePhoto=new THREE.TextureLoader().load('./solar-system-assets/neptune-atmosphere-1k.jpg');
+    neptunePhoto.colorSpace=THREE.SRGBColorSpace;neptunePhoto.anisotropy=renderer.capabilities.getMaxAnisotropy();neptunePhoto.wrapS=THREE.RepeatWrapping;
+    const neptuneMaterial=new THREE.MeshStandardMaterial({map:neptunePhoto,roughness:.86,metalness:0});
+    const plutoPhoto=new THREE.TextureLoader().load('./solar-system-assets/pluto-color-512.png');
+    plutoPhoto.colorSpace=THREE.SRGBColorSpace;plutoPhoto.anisotropy=renderer.capabilities.getMaxAnisotropy();plutoPhoto.wrapS=THREE.RepeatWrapping;
+    const plutoMaterial=new THREE.MeshStandardMaterial({map:plutoPhoto,bumpMap:plutoPhoto,bumpScale:.003,roughness:.96,metalness:0});
+    function saturnRingTexture(){const s=1024,c=document.createElement('canvas');c.width=c.height=s;const x=c.getContext('2d'),g=x.createRadialGradient(s/2,s/2,s*.21,s/2,s/2,s*.5);g.addColorStop(0,'#b8a27c00');g.addColorStop(.08,'#d8c49cbb');g.addColorStop(.25,'#ead9b5dd');g.addColorStop(.43,'#b9a27699');g.addColorStop(.52,'#201b1508');g.addColorStop(.57,'#201b1508');g.addColorStop(.61,'#cbb589cc');g.addColorStop(.78,'#e1cda4aa');g.addColorStop(.93,'#a9946b66');g.addColorStop(1,'#8f7d5d00');x.fillStyle=g;x.fillRect(0,0,s,s);for(let i=0;i<80;i++){const r=s*(.235+Math.random()*.25);x.strokeStyle=`rgba(255,245,220,${Math.random()*.11})`;x.lineWidth=.4+Math.random()*1.3;x.beginPath();x.arc(s/2,s/2,r,0,Math.PI*2);x.stroke()}const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=renderer.capabilities.getMaxAnisotropy();return t}
+    const ringMaterial=new THREE.MeshStandardMaterial({map:saturnRingTexture(),transparent:true,alphaTest:.025,side:THREE.DoubleSide,roughness:.88,metalness:0,depthWrite:false});
+    const data=[
+      ['水星','MERCURY',36,.44,'#77716b','#c5b9aa',4.15,.010,'2,440 km','88 天','167°C','最靠近太陽，晝夜溫差可超過 600°C。'],
+      ['金星','VENUS',52,1.09,'#ba7b35','#ffe0a0',1.62,-.004,'6,052 km','225 天','464°C','金星半徑約為地球的 95%；濃厚二氧化碳大氣造成失控溫室效應。模型顯示雷達地表著色，不是肉眼看到的雲層外觀。'],
+      ['地球','EARTH',68,1.15,'#125fab','#4cb96b',1,.020,'6,371 km','365.25 天','15°C','目前唯一確認具有生命與液態表面海洋的行星。'],
+      ['火星','MARS',88,.61,'#8f2f18','#e07846',.532,.018,'3,390 km','687 天','-65°C','擁有太陽系最大的火山奧林帕斯山。'],
+      ['木星','JUPITER',150,12.63,'#b8895b','#fff0c7',.084,.040,'69,911 km','11.86 年','-110°C','最大行星，大紅斑是持續數百年的巨大風暴。'],
+      ['土星','SATURN',230,10.51,'#c9a45c','#fff0b0',.034,.036,'58,232 km','29.5 年','-140°C','以冰粒與岩石組成的壯觀環系聞名。'],
+      ['天王星','URANUS',310,4.58,'#68c6cf','#d8ffff',.012,.025,'25,362 km','84 年','-195°C','自轉軸幾乎平躺，像滾球般繞太陽公轉。'],
+      ['海王星','NEPTUNE',390,4.44,'#174bb5','#4d91ff',.006,.027,'24,622 km','164.8 年','-200°C','擁有太陽系最快風速，可超過每小時 2,000 公里。'],
+      ['冥王星','PLUTO',460,.214,'#8c7766','#d6b99b',.004,.012,'1,188 km','248 年','-225°C','曾被列為第九大行星；2006 年起由國際天文聯合會分類為矮行星。']
+    ];
+    data.forEach((d,index)=>{const [name,en,dist,size,base,land,speed,spin,radius,period,temp,fact]=d;orbitLine(dist);const pivot=new THREE.Group();scene.add(pivot);const mat=name==='水星'?mercuryMaterial:name==='金星'?venusMaterial:name==='地球'?earthMaterial:name==='火星'?marsMaterial:name==='木星'?jupiterMaterial:name==='土星'?saturnMaterial:name==='天王星'?uranusMaterial:name==='海王星'?neptuneMaterial:name==='冥王星'?plutoMaterial:new THREE.MeshStandardMaterial({map:planetTexture(base,land,index+2,index===4||index===5),roughness:index===0?.9:.65,metalness:.02});const mesh=new THREE.Mesh(new THREE.SphereGeometry(size,128,96),mat);mesh.position.x=dist;
+      // 行星尺寸為了可見性大幅放大；禁用跨行星 Shadow Map，避免產生比例失真的巨大假日食。
+      mesh.castShadow=false;mesh.receiveShadow=true;mesh.userData={name,en,radius,period,temp,fact};pivot.rotation.y=index*.73;pickables.push(mesh);pivot.add(mesh);systems.push({name,pivot,mesh,speed,spin,dist});
+      if(name==='土星'){mesh.userData.focusRadius=size*2.65;const tiltGroup=new THREE.Group();tiltGroup.position.copy(mesh.position);tiltGroup.rotation.z=THREE.MathUtils.degToRad(26.7);pivot.remove(mesh);mesh.position.set(0,0,0);tiltGroup.add(mesh);pivot.add(tiltGroup);const ring=new THREE.Mesh(new THREE.RingGeometry(size*1.25,size*2.35,320),ringMaterial);ring.rotation.x=Math.PI/2;ring.castShadow=false;ring.receiveShadow=true;tiltGroup.add(ring);systems[systems.length-1].tiltGroup=tiltGroup}
+      if(name==='天王星')mesh.rotation.z=Math.PI*.54;
+      if(name==='地球'){const mp=new THREE.Group();mesh.add(mp);const moon=new THREE.Mesh(new THREE.SphereGeometry(.29,64,48),moonMaterial);moon.position.x=2.15;moon.castShadow=false;moon.receiveShadow=true;moon.userData={name:'月球',en:'THE MOON',radius:'1,737 km',period:'27.3 天',temp:'約 -173°C 至 127°C',fact:'地球唯一的天然衛星，表面遍布撞擊坑、月海與高地。'};pickables.push(moon);mp.add(moon);systems[systems.length-1].moonPivot=mp;systems[systems.length-1].moon=moon}
+    });
+
+    // 已飛行太空載具的近距離教學模型區。模型由基礎幾何組成，重現可辨識輪廓而非工程尺寸。
+    const exhibitRoot=new THREE.Group();exhibitRoot.position.set(0,75,0);exhibitRoot.visible=false;scene.add(exhibitRoot);
+    const exhibitLight=new THREE.DirectionalLight(0xffffff,3.2);exhibitLight.position.set(8,12,10);exhibitRoot.add(exhibitLight);exhibitRoot.add(new THREE.HemisphereLight(0xdbeafe,0x172033,1.4));
+    function setSolarSystemVisible(visible){scene.children.forEach(object=>{if(object!==exhibitRoot&&!object.isLight&&object!==stars)object.visible=visible})}
+    const matWhite=new THREE.MeshStandardMaterial({color:0xdbe4ec,metalness:.55,roughness:.34}),matDark=new THREE.MeshStandardMaterial({color:0x15202b,metalness:.7,roughness:.3}),matGold=new THREE.MeshStandardMaterial({color:0xc99532,metalness:.8,roughness:.24}),matSolar=new THREE.MeshStandardMaterial({color:0x123b72,emissive:0x061a38,emissiveIntensity:.6,metalness:.38,roughness:.32}),matRed=new THREE.MeshStandardMaterial({color:0xb8402e,metalness:.3,roughness:.45});
+    const box=(x,y,z,m=matWhite)=>new THREE.Mesh(new THREE.BoxGeometry(x,y,z),m),cyl=(r,l,m=matWhite)=>{const o=new THREE.Mesh(new THREE.CylinderGeometry(r,r,l,24),m);o.rotation.z=Math.PI/2;return o};
+    function panels(parent,count=2,span=3){const made=[];for(let i=0;i<count;i++){const p=box(span,1.2,.09,matSolar);p.position.x=(i-(count-1)/2)*(span+1);parent.add(p);made.push(p)}return made}
+    function dish(parent,r=.8){const d=new THREE.Mesh(new THREE.SphereGeometry(r,32,12,0,Math.PI*2,0,Math.PI/2),matWhite);d.scale.z=.18;d.rotation.x=Math.PI/2;parent.add(d)}
+    function clearExhibit(){while(exhibitRoot.children.length>2){const o=exhibitRoot.children[2];exhibitRoot.remove(o)}}
+    const earthOrbitAltitudes={'國際太空站':420,'聯盟 MS-29':420,'Crew-13 Dragon':420,'天宮太空站':390,'哈伯太空望遠鏡':540,'費米伽瑪射線望遠鏡':550,'Landsat 8／9':705,'向日葵 9 號':35786,'GPS Block IIR 衛星':20200};
+    function addEarthOrbitContext(model,title){const altitude=earthOrbitAltitudes[title],earthRadius=10,orbitRadius=earthRadius*(1+altitude/6371);const earth=new THREE.Mesh(new THREE.SphereGeometry(earthRadius,128,96),earthMaterial);earth.rotation.y=Math.PI;exhibitRoot.add(earth);const pts=Array.from({length:256},(_,i)=>{const a=i/256*Math.PI*2;return new THREE.Vector3(Math.cos(a)*orbitRadius,0,Math.sin(a)*orbitRadius)});exhibitRoot.add(new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:0x38bdf8,transparent:true,opacity:.65})));model.position.set(orbitRadius,0,0);const displayScale=Math.max(.12,Math.min(.4,orbitRadius*.012));model.scale.setScalar(displayScale);exhibitRoot.userData={name:title,focusRadius:orbitRadius+4,unitKm:637.1};return exhibitRoot}
+    function buildISS(){const g=new THREE.Group();g.userData={name:'國際太空站',focusRadius:11,unitMeters:6};
+      // 11 段整合桁架：模型全寬約 18 單位，對應真實約 109 公尺。
+      for(let i=-5;i<=5;i++){const seg=box(1.58,.22,.26,i%2?matDark:matWhite);seg.position.x=i*1.58;g.add(seg);const brace1=box(.06,.62,.06,matWhite),brace2=brace1.clone();brace1.position.set(i*1.58,.22,0);brace1.rotation.z=.65;brace2.position.set(i*1.58,-.22,0);brace2.rotation.z=-.65;g.add(brace1,brace2)}
+      // 八片主太陽能翼，每片含中央桿、分區與可辨識的光伏格線。
+      [-7.1,-5.2,5.2,7.1].forEach((x,bank)=>[-1,1].forEach((side)=>{const wing=new THREE.Group();wing.position.set(x,side*3.05,0);for(let row=0;row<6;row++)for(let col=0;col<3;col++){const cell=box(.7,.72,.055,matSolar);cell.position.set((col-1)*.74,(row-2.5)*.76,0);wing.add(cell)}const mast=box(.08,4.8,.11,matGold);wing.add(mast);wing.rotation.z=(bank-1.5)*.025;g.add(wing)}));
+      // 美國／國際加壓艙主軸：Unity、Destiny、Harmony、Tranquility、Kibo、Columbus。
+      const moduleSpecs=[[-4.5,.48,1.8],[-2.9,.58,1.5],[-1.4,.66,1.55],[0,.72,1.45],[1.5,.62,1.45],[3,.55,1.4],[4.4,.48,1.35]];
+      moduleSpecs.forEach(([z,r,l],i)=>{const m=cyl(r,l,i===4?new THREE.MeshStandardMaterial({color:0xe8edf2,metalness:.62,roughness:.3}):matWhite);m.rotation.y=Math.PI/2;m.position.z=z;g.add(m);const band=new THREE.Mesh(new THREE.TorusGeometry(r*1.02,.035,8,32),matDark);band.position.z=z;g.add(band)});
+      // 俄羅斯艙段與小型太陽翼。
+      const russian=cyl(.58,3.1,matWhite);russian.rotation.y=Math.PI/2;russian.position.z=-6.8;g.add(russian);for(const side of[-1,1]){const p=box(2.6,1,.07,matSolar);p.position.set(side*1.8,0,-6.8);g.add(p)}
+      // Kibo 與 Columbus 橫向實驗艙、外部實驗平台。
+      const kibo=cyl(.55,3.3,matWhite);kibo.position.set(2.1,-.8,1.2);g.add(kibo);const columbus=cyl(.48,2.2,matWhite);columbus.position.set(-1.8,-.75,.7);g.add(columbus);const exposed=box(2.3,.18,1.1,matGold);exposed.position.set(4,-.8,1.2);g.add(exposed);
+      // 六片白色散熱器。
+      for(let i=-2;i<=2;i+=2)for(const side of[-1,1]){const radiator=box(1.5,1.8,.06,matWhite);radiator.position.set(i,side*1.35,.65);radiator.rotation.x=.22*side;g.add(radiator)}
+      // Canadarm2：兩段長臂、三個關節與末端執行器。
+      const arm=new THREE.Group();arm.position.set(1.2,.45,1);const a1=cyl(.07,2.6,matWhite);a1.rotation.z=.35;a1.position.x=1.15;const a2=cyl(.07,2.4,matWhite);a2.rotation.z=-.55;a2.position.set(3.2,.35,0);arm.add(a1,a2);[[0,0],[2.35,.8],[4.2,-.25]].forEach(([x,y])=>{const j=new THREE.Mesh(new THREE.SphereGeometry(.16,16,12),matGold);j.position.set(x,y,0);arm.add(j)});g.add(arm);
+      // Cupola、天線與目前停靠載具的輪廓。
+      const cupola=new THREE.Mesh(new THREE.SphereGeometry(.32,24,12,0,Math.PI*2,0,Math.PI/2),matDark);cupola.position.set(0,-.72,.6);cupola.rotation.x=Math.PI;g.add(cupola);[-3.2,0,3.2].forEach(x=>{const a=new THREE.Group();a.position.set(x,.45,.55);dish(a,.23);g.add(a)});const dragon=new THREE.Mesh(new THREE.ConeGeometry(.38,.9,24),matWhite);dragon.rotation.x=Math.PI;dragon.position.set(0,-1.35,3.6);g.add(dragon);
+      return g}
+    function buildWebb(model){
+      const gold=new THREE.MeshStandardMaterial({color:0xe8b951,metalness:.38,roughness:.27});
+      const graphite=new THREE.MeshStandardMaterial({color:0x343642,roughness:.62});
+      const foil=new THREE.MeshStandardMaterial({color:0xc9b7d9,metalness:.34,roughness:.38,side:THREE.DoubleSide});
+      const segment=new THREE.CylinderGeometry(.55,.55,.085,6);
+      segment.rotateX(Math.PI/2);
+      const mirror=new THREE.Group();
+      mirror.position.set(0,.85,.18);
+      mirror.rotation.x=-.26;
+      for(let q=-2;q<=2;q++)for(let r=-2;r<=2;r++){
+        if(Math.max(Math.abs(q),Math.abs(r),Math.abs(q+r))>2||(q===0&&r===0))continue;
+        const panel=new THREE.Mesh(segment,gold);
+        const x=.99*(q+r/2),y=.857*r;
+        panel.position.set(x,y,-.065*(x*x+y*y));
+        panel.rotation.set(-y*.07,x*.07,0);
+        mirror.add(panel);
+      }
+      const secondary=new THREE.Mesh(new THREE.SphereGeometry(.24,24,16),gold);
+      secondary.position.set(0,.02,1.8);
+      secondary.scale.z=.32;
+      mirror.add(secondary);
+      for(const [x,y] of [[-1.4,-.82],[1.4,-.82],[0,1.66]]){
+        const base=new THREE.Vector3(x,y,-.15);
+        const span=secondary.position.clone().sub(base);
+        const strut=new THREE.Mesh(new THREE.CylinderGeometry(.042,.075,span.length(),10),graphite);
+        strut.position.copy(base).addScaledVector(span,.5);
+        strut.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),span.normalize());
+        mirror.add(strut);
+      }
+      model.add(mirror);
+
+      const outline=new THREE.Shape();
+      outline.moveTo(0,-3.35);
+      outline.lineTo(2.48,-1.08);
+      outline.lineTo(2.05,1.22);
+      outline.lineTo(0,2.15);
+      outline.lineTo(-2.05,1.22);
+      outline.lineTo(-2.48,-1.08);
+      outline.closePath();
+      const membrane=new THREE.ShapeGeometry(outline);
+      membrane.rotateX(-Math.PI/2);
+      for(let layer=0;layer<5;layer++){
+        const shield=new THREE.Mesh(membrane,foil);
+        shield.scale.setScalar(1-layer*.035);
+        shield.position.set(0,-1.35-layer*.13,-.28);
+        model.add(shield);
+      }
+      const bus=box(1.25,.55,1.65,graphite);
+      bus.position.set(0,-2.12,-.48);
+      const solar=box(1.05,.07,2.1,matSolar);
+      solar.position.set(0,-2.1,1.3);
+      model.add(bus,solar);
+      model.rotation.y=-.28;
+      model.userData.focusRadius=3.8;
+    }
+
+    function buildArtifact(title){clearExhibit();const g=new THREE.Group();g.userData={name:title,focusRadius:5};
+      if(/國際太空站/.test(title)){const detailed=buildISS();exhibitRoot.add(detailed);exhibitRoot.visible=true;return detailed}
+      if(/天宮/.test(title)){const core=cyl(.68,4.5,matWhite);g.add(core);for(const z of[-1.15,1.15]){const lab=cyl(.55,3.2,matWhite);lab.position.z=z;lab.rotation.y=Math.PI/2;g.add(lab)}panels(g,2,4).forEach((p,i)=>p.position.set(0,i?2.5:-2.5,0));g.userData.focusRadius=5;g.userData.unitMeters=6}
+      else if(/太空梭/.test(title)){const body=cyl(.62,5);body.rotation.z=Math.PI/2;g.add(body);const nose=new THREE.Mesh(new THREE.ConeGeometry(.62,1.3,32),matWhite);nose.rotation.z=-Math.PI/2;nose.position.x=3.1;g.add(nose);const wing=box(2.8,.12,4,matWhite);wing.position.x=-.4;g.add(wing);const tail=box(1.5,1.8,.12,matWhite);tail.position.set(-1.8,.9,0);g.add(tail)}
+      else if(/聯盟|載人龍|獵戶座/.test(title)){const capsule=new THREE.Mesh(new THREE.ConeGeometry(1.15,2.2,32),matWhite);capsule.rotation.z=-Math.PI/2;g.add(capsule);const service=cyl(.9,2.2,matDark);service.position.x=-1.8;g.add(service);if(/聯盟/.test(title)){const p1=box(3,1,.08,matSolar),p2=p1.clone();p1.position.set(-2,-2,0);p2.position.set(-2,2,0);g.add(p1,p2)}}
+      else if(/哈伯/.test(title)){const tube=cyl(.8,4,matWhite);g.add(tube);panels(g,2,2.5).forEach((p,i)=>p.position.set(0,i?2.1:-2.1,0));g.userData.focusRadius=4}
+      else if(/韋伯/.test(title)){buildWebb(g)}
+      else if(/好奇號|毅力號/.test(title)){const body=box(2.8,.7,1.8,matWhite);g.add(body);for(let x of[-1.1,0,1.1])for(let z of[-1.2,1.2]){const w=new THREE.Mesh(new THREE.CylinderGeometry(.38,.38,.28,20),matDark);w.rotation.x=Math.PI/2;w.position.set(x,-.55,z);g.add(w)}const mast=box(.18,2,.18,matWhite);mast.position.y=1.25;g.add(mast);const cam=box(.7,.35,.35,matDark);cam.position.set(.2,2.2,0);g.add(cam);g.userData.focusRadius=3.5}
+      else if(/阿波羅/.test(title)){const base=new THREE.Mesh(new THREE.CylinderGeometry(1.5,1.9,1.2,4),matGold);g.add(base);const cabin=new THREE.Mesh(new THREE.CylinderGeometry(.8,1.3,1.8,6),matWhite);cabin.position.y=1.4;g.add(cabin);for(let x of[-1.4,1.4])for(let z of[-1.4,1.4]){const leg=cyl(.08,1.8,matWhite);leg.rotation.z=Math.PI/4;leg.position.set(x,-1,z);g.add(leg)}}
+      else {const body=cyl(.72,2.4,matGold);g.add(body);if(/航海家|新視野|卡西尼/.test(title)){dish(g,1.35);g.children[g.children.length-1].position.x=1.4}else dish(g,.75);panels(g,/向日葵|陸地|GPS|費米|錢卓拉/.test(title)?2:1,2.6).forEach((p,i,a)=>p.position.set(0,a.length===1?0:(i?2:-2),0));g.userData.focusRadius=4}
+      g.traverse(o=>{if(o.isMesh){o.castShadow=false;o.receiveShadow=false}});exhibitRoot.add(g);exhibitRoot.visible=true;return g}
+    const info=document.querySelector('#info'),tip=document.querySelector('#tip'),ray=new THREE.Raycaster(),pointer=new THREE.Vector2(9,9),scaleLabel=document.querySelector('#scaleLabel'),scaleContext=document.querySelector('#scaleContext'),zoomRange=document.querySelector('#zoomRange'),zoomOut=document.querySelector('#zoomOut');let hover=null,focus=null,scaleMode='solar',focusTransition=false,trackedPosition=new THREE.Vector3(),trackedValid=false;
+    let focusRequest=0;
+    function beginFocus(object){
+      const request=++focusRequest;focus=object;focusTransition=false;trackedValid=false;
+      scene.updateMatrixWorld(true);object.updateWorldMatrix(true,true);
+      const placeCamera=()=>{
+        if(request!==focusRequest||focus!==object)return;
+        const wp=new THREE.Vector3();object.getWorldPosition(wp);
+        const geometryRadius=object.geometry?.parameters?.radius||object.geometry?.boundingSphere?.radius;
+        const radius=object.userData.focusRadius||geometryRadius||2;
+        const distance=Math.max(radius*(scaleMode==='earthOrbit'?2.25:2.9),2);
+        const direction=new THREE.Vector3(.32,.55,1).normalize();
+        controls.target.copy(wp);camera.position.copy(wp).addScaledVector(direction,distance);
+        trackedPosition.copy(wp);trackedValid=true;
+        camera.updateMatrixWorld(true);controls.update();
+      };
+      placeCamera();requestAnimationFrame(placeCamera);
+    }
+    function stopAutoFocus(){focusTransition=false}
+    const missionPositions={
+      '國際太空站':'近地軌道｜高度約 370–460 km｜即時精確位置需 TLE 推算','聯盟 MS-29':'目前停靠 ISS｜近地軌道','Crew-13 Dragon':'目前停靠 ISS｜近地軌道','天宮太空站':'近地軌道｜高度約 390 km','哈伯太空望遠鏡':'近地軌道｜高度約 540 km','詹姆斯・韋伯望遠鏡':'日地 L2 暈軌道｜距地球約 150 萬 km','錢卓拉 X 射線天文台':'地球高橢圓軌道','費米伽瑪射線望遠鏡':'近地軌道｜高度約 550 km','Landsat 8／9':'近極地太陽同步軌道｜高度約 705 km','向日葵 9 號':'地球同步軌道｜高度約 35,786 km','GPS Block IIR 衛星':'中地球軌道｜高度約 20,200 km','航海家一號':'星際空間｜距地球約 259 億 km（2026-12）','新視野號':'古柏帶外側｜距地球約 95 億 km（2026）','先鋒十號':'太陽系逃逸軌道｜已失聯','先鋒十一號':'太陽系逃逸軌道｜已失聯','克卜勒太空望遠鏡':'地球尾隨日心軌道｜已退役','史匹哲太空望遠鏡':'地球尾隨日心軌道｜已退役','先鋒一號衛星':'高橢圓地球軌道｜已失聯'};
+    function niceScale(v){const p=10**Math.floor(Math.log10(Math.max(v,1e-9))),n=v/p;return(n<2?1:n<5?2:5)*p}
+    function updateScale(){const distance=camera.position.distanceTo(controls.target),worldPerPixel=2*distance*Math.tan(THREE.MathUtils.degToRad(camera.fov*.5))/innerHeight;let length=niceScale(worldPerPixel*180),label;if(scaleMode==='earthOrbit'){const km=length*637.1;label=Math.round(km).toLocaleString()+' km';scaleContext.textContent='地球軌道尺度｜載具圖示已放大'}else if(scaleMode==='artifact'){const meters=length*(focus?.userData.unitMeters||1);label=meters>=1000?(meters/1000).toFixed(2)+' km':Math.round(meters)+' m';scaleContext.textContent='載具近距離尺度'}else if(focus?.geometry?.parameters?.radius&&focus.userData.radius){const realKm=parseFloat(String(focus.userData.radius).replace(/,/g,'')),km=length*realKm/focus.geometry.parameters.radius;label=km>=1e6?(km/149597870.7).toFixed(3)+' AU':Math.round(km).toLocaleString()+' km';scaleContext.textContent='所選天體尺度'}else{label=(length/68).toFixed(2)+' AU';scaleContext.textContent='軌道示意尺度'}scaleLabel.textContent='━━ '+label+' ━━'}
+    const textureCredits={
+      太陽:'<a href="https://www.solarsystemscope.com/textures/" target="_blank" rel="noopener">Solar System Scope</a>｜CC BY 4.0',
+      金星:'<a href="https://www.solarsystemscope.com/textures/" target="_blank" rel="noopener">Solar System Scope</a>｜CC BY 4.0',
+      木星:'<a href="https://www.solarsystemscope.com/textures/" target="_blank" rel="noopener">Solar System Scope</a>｜CC BY 4.0',
+      土星:'<a href="https://www.solarsystemscope.com/textures/" target="_blank" rel="noopener">Solar System Scope</a>｜CC BY 4.0',
+      天王星:'<a href="https://www.solarsystemscope.com/textures/" target="_blank" rel="noopener">Solar System Scope</a>｜CC BY 4.0',
+      海王星:'<a href="https://www.solarsystemscope.com/textures/" target="_blank" rel="noopener">Solar System Scope</a>｜CC BY 4.0',
+      水星:'<a href="https://www.solarsystemscope.com/textures/" target="_blank" rel="noopener">Solar System Scope</a>｜CC BY 4.0',
+      地球:'<a href="https://svs.gsfc.nasa.gov/3702" target="_blank" rel="noopener">NASA SVS #3702</a>（Greg Shirah／NASA GSFC）｜美國公有領域',
+      月球:'<a href="https://svs.gsfc.nasa.gov/4720" target="_blank" rel="noopener">NASA CGI Moon Kit</a>（Ernie Wright／LRO）｜美國公有領域',
+      火星:'<a href="https://www.solarsystemscope.com/textures/" target="_blank" rel="noopener">Solar System Scope</a>｜CC BY 4.0',
+      冥王星:'<a href="https://github.com/Stellarium/stellarium/blob/master/CREDITS.md" target="_blank" rel="noopener">Stellarium</a>（Kexitt／Oleg Pluton）｜CC BY 4.0'
+    };
+    function showInfo(object){const d=object.userData,credit=textureCredits[d.name]||'程序化材質／無外部照片';info.innerHTML=`<h2>${d.name}</h2><div class="en">${d.en}</div><p><strong>半徑：</strong>${d.radius}<br><strong>公轉週期：</strong>${d.period}<br><strong>平均溫度：</strong>${d.temp}</p><p class="hint">${d.fact}</p><p class="asset-credit"><strong>影像／貼圖來源：</strong>${credit}</p>`}
+    addEventListener('pointermove',e=>{pointer.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight*2-1));tip.style.left=e.clientX+'px';tip.style.top=e.clientY+'px'});
+    renderer.domElement.addEventListener('click',()=>{const hit=ray.intersectObjects(pickables)[0]?.object;if(!hit)return;setSolarSystemVisible(true);exhibitRoot.visible=false;scaleMode='solar';beginFocus(hit);showInfo(hit)});
+    const catalogDetail=document.querySelector('#catalogDetail'),detailImage=catalogDetail.querySelector('img');catalogDetail.querySelector('.close').onclick=()=>catalogDetail.classList.remove('open');addEventListener('keydown',e=>{if(e.key==='Escape')catalogDetail.classList.remove('open')});
+    document.querySelectorAll('.tree-item').forEach(item=>item.addEventListener('click',()=>{document.querySelectorAll('.tree-item.active').forEach(x=>x.classList.remove('active'));item.classList.add('active');catalogDetail.classList.remove('open');if(item.dataset.body){setSolarSystemVisible(true);scaleMode='solar';exhibitRoot.visible=false;const body=pickables.find(x=>x.userData.name===item.dataset.body);if(body){beginFocus(body);showInfo(body)}}else{setSolarSystemVisible(false);const model=buildArtifact(item.dataset.title),isEarthOrbit=Object.hasOwn(earthOrbitAltitudes,item.dataset.title);scaleMode=isEarthOrbit?'earthOrbit':'artifact';beginFocus(isEarthOrbit?addEarthOrbitContext(model,item.dataset.title):model);const position=missionPositions[item.dataset.title]||'位置資料待 JPL Horizons／CelesTrak 星曆確認';info.innerHTML=`<h2>${item.dataset.title}</h2><div class="en">${item.dataset.en}</div><p>${item.dataset.desc}</p><p><strong>現況位置：</strong>${position}</p><p class="hint">${isEarthOrbit?'地球軌道模式｜軌道高度按比例，載具圖示為方便辨識而放大。':'獨立近距離檢視艙｜模型不代表太陽系座標。'} 拖曳旋轉、滾輪縮放，按「全景」返回。</p>`}}));
+    let timeScale=.6,paused=false,high=true;const speed=document.querySelector('#speed');speed.oninput=()=>{timeScale=+speed.value;document.querySelector('#speedOut').textContent=timeScale.toFixed(1)+'×'};document.querySelector('#pause').onclick=e=>{paused=!paused;e.target.textContent=paused?'繼續':'暫停'};
+    function overview(){focus=null;focusTransition=false;trackedValid=false;scaleMode='solar';setSolarSystemVisible(true);exhibitRoot.visible=false;controls.target.set(0,0,0);camera.position.set(0,260,460)}document.querySelector('#overview').onclick=overview;
+    document.querySelector('#unfollow').onclick=()=>{focus=null;focusTransition=false;trackedValid=false;info.querySelector('.hint')?.insertAdjacentText('beforeend',' 已解除追蹤。')};
+    zoomRange.oninput=()=>{stopAutoFocus();const min=controls.minDistance,max=controls.maxDistance,distance=min*Math.pow(max/min,+zoomRange.value/100),direction=camera.position.clone().sub(controls.target).normalize();camera.position.copy(controls.target).addScaledVector(direction,distance)};
+    renderer.domElement.addEventListener('wheel',stopAutoFocus,{passive:true});
+    document.querySelector('#qualityBtn').onclick=e=>{high=!high;renderer.setPixelRatio(Math.min(devicePixelRatio,high?2.25:1));bloom.enabled=high;renderer.shadowMap.enabled=high;e.target.textContent=high?'效能模式':'高畫質模式';document.querySelector('#quality').textContent=high?'● HIGH QUALITY':'● PERFORMANCE';document.querySelector('#quality').style.color=high?'#86efac':'#fde68a'};
+
+    const clock=new THREE.Clock();function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04);controls.update();ray.setFromCamera(pointer,camera);const hit=ray.intersectObjects(pickables)[0]?.object||null;if(hit!==hover){if(hover)hover.scale.setScalar(1);hover=hit;if(hover)hover.scale.setScalar(1.12)}tip.style.display=hover?'block':'none';if(hover)tip.textContent=hover.userData.name;
+      if(!paused){sun.rotation.y+=dt*.045;corona.material.rotation+=dt*.008;systems.forEach(s=>{s.pivot.rotation.y+=dt*s.speed*.055*timeScale;s.mesh.rotation.y+=dt*s.spin*11;if(s.moonPivot)s.moonPivot.rotation.y+=dt*.55*timeScale})}
+      if(focus){const wp=new THREE.Vector3();focus.getWorldPosition(wp);if(trackedValid){const delta=wp.clone().sub(trackedPosition);camera.position.add(delta);controls.target.add(delta)}const radius=focus.userData.focusRadius||focus.geometry?.boundingSphere?.radius||2;if(focusTransition){controls.target.lerp(wp,.1);const desired=wp.clone().add(new THREE.Vector3(radius*.35,radius*.7,Math.max(6,radius*2.5)));camera.position.lerp(desired,.06);if(camera.position.distanceTo(desired)<.08)focusTransition=false}else controls.target.lerp(wp,.22);trackedPosition.copy(wp);trackedValid=true}
+      const currentDistance=camera.position.distanceTo(controls.target),zoomValue=Math.log(currentDistance/controls.minDistance)/Math.log(controls.maxDistance/controls.minDistance)*100;zoomRange.value=THREE.MathUtils.clamp(zoomValue,0,100);zoomOut.textContent=currentDistance<10?currentDistance.toFixed(1):Math.round(currentDistance);updateScale();composer.render()};animate();
+    addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);composer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,high?2.25:1))});
+  </script>
+</body></html>
