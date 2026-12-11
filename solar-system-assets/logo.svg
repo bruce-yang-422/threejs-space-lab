@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="logoTitle">
+  <title id="logoTitle">太空探索實驗室 Three.js Space Lab</title>
+  <defs>
+    <!-- 與網站玻璃面板相同的深藍底色 -->
+    <radialGradient id="space" cx="50%" cy="45%" r="75%">
+      <stop offset="0" stop-color="#0c1d38"/>
+      <stop offset=".7" stop-color="#050b18"/>
+      <stop offset="1" stop-color="#020510"/>
+    </radialGradient>
+    <!-- 太陽本體與日冕，對應站內的 Bloom 與 corona -->
+    <radialGradient id="sun" cx="42%" cy="40%" r="65%">
+      <stop offset="0" stop-color="#fffde8"/>
+      <stop offset=".45" stop-color="#ffe08a"/>
+      <stop offset="1" stop-color="#f59e0b"/>
+    </radialGradient>
+    <radialGradient id="corona" r="50%">
+      <stop offset=".3" stop-color="#fff1b8" stop-opacity=".55"/>
+      <stop offset=".6" stop-color="#ffd36a" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#ffd36a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="earth" cx="35%" cy="32%" r="75%">
+      <stop offset="0" stop-color="#bae6fd"/>
+      <stop offset=".5" stop-color="#38bdf8"/>
+      <stop offset="1" stop-color="#0c4a8a"/>
+    </radialGradient>
+  </defs>
+
+  <!-- 玻璃面板：底色與細邊框 -->
+  <rect width="512" height="512" rx="112" fill="url(#space)"/>
+  <rect x="10" y="10" width="492" height="492" rx="103" fill="none" stroke="#93c5fd" stroke-opacity=".28" stroke-width="4"/>
+
+  <g fill="#dbeafe">
+    <circle cx="112" cy="118" r="4"/>
+    <circle cx="388" cy="96" r="3" opacity=".7"/>
+    <circle cx="430" cy="392" r="3.5" opacity=".8"/>
+    <circle cx="96" cy="388" r="3" opacity=".6"/>
+  </g>
+
+  <g transform="rotate(-18 256 256)" fill="none" stroke-linecap="round">
+    <!-- 外圈軌道：站內預設軌道線的灰藍色 -->
+    <ellipse cx="256" cy="256" rx="214" ry="90" stroke="#6b8bb3" stroke-opacity=".55" stroke-width="5"/>
+    <!-- 主軌道後半段 -->
+    <path d="M104 256A152 64 0 0 1 408 256" stroke="#7dd3fc" stroke-opacity=".45" stroke-width="9"/>
+  </g>
+
+  <!-- 日地 L2 方向的虛線，與站內拉格朗日點圖層相同色調 -->
+  <path d="M256 256L452 250" stroke="#79cdda" stroke-opacity=".75" stroke-width="5" stroke-dasharray="14 10" stroke-linecap="round"/>
+  <circle cx="458" cy="250" r="9" fill="#050b18" stroke="#79cdda" stroke-width="4"/>
+
+  <circle cx="256" cy="256" r="150" fill="url(#corona)"/>
+  <circle cx="256" cy="256" r="62" fill="url(#sun)"/>
+
+  <g transform="rotate(-18 256 256)" fill="none" stroke-linecap="round">
+    <!-- 主軌道前半段，跨過太陽前方 -->
+    <path d="M104 256A152 64 0 0 0 408 256" stroke="#7dd3fc" stroke-width="10"/>
+  </g>
+
+  <!-- 外圈的行星 -->
+  <circle cx="86" cy="252" r="12" fill="#9eb4ce"/>
+
+  <!-- 地球與站內選取目標時的瞄準框 -->
+  <circle cx="384" cy="252" r="34" fill="#050b18"/>
+  <circle cx="384" cy="252" r="25" fill="url(#earth)"/>
+  <g fill="none" stroke="#fde68a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M340 226v-18h18M410 208h18v18M428 278v18h-18M358 296h-18v-18"/>
+  </g>
+</svg>

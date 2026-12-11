@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 48" fill="none">
+  <path d="m18 3 10 5.8v11.4L18 26 8 20.2V8.8L18 3Z" fill="#10263a" stroke="#9ad7ff" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="m8 8.8 10 5.8 10-5.8M18 14.6V26" stroke="#9ad7ff" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M18 3v11.6M8 20.2l10-5.6 10 5.6" stroke="#9ad7ff" stroke-opacity=".32" stroke-width="1.1" stroke-dasharray="2 2"/>
+  <rect x="4" y="32" width="28" height="13" rx="3.5" fill="#10263a" stroke="#9ad7ff" stroke-width="1.2"/>
+  <text x="18" y="41.4" text-anchor="middle" fill="#e2f5ff" font-family="ui-monospace, Consolas, system-ui, sans-serif" font-size="8.5" font-weight="700" letter-spacing="0.8">GLB</text>
+</svg>

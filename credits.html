@@ -5,102 +5,746 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>素材來源與授權｜太空探索實驗室</title>
   <style>
-    :root { color-scheme: dark; }
-    body { margin: 0; background: radial-gradient(ellipse at top, #152235, #080d16 42rem); color: #e2eaf4; font: 13px/1.55 system-ui, sans-serif; }
-    main { max-width: 68rem; margin: auto; padding: 1.75rem clamp(.875rem, 3vw, 2rem); }
-    h1 { margin: .7rem 0 1.1rem; font-size: 1.4rem; font-weight: 650; }
-    a { color: #9ac7ee; text-decoration-color: #9ac7ee70; text-underline-offset: .18em; }
-    a:hover { color: #d1eaff; }
-    a:focus-visible { outline: 2px solid #9ac7ee; outline-offset: 3px; }
-    nav { display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
-    select { padding: .35rem .55rem; border: 1px solid #354762; border-radius: 6px; background: #101a29; color: inherit; font: inherit; }
-    #backLink { display: inline-flex; align-items: center; gap: .65rem; border: 1px solid #3b5976; padding: .5rem .85rem; border-radius: 8px; text-decoration: none; background: linear-gradient(130deg, #1b344e, #101c2a); box-shadow: inset 0 1px #b5dcff18; }
-    #backLink::before { content: '←'; color: #9ad7ff; font-size: 1rem; line-height: 1; }
-    #backLink:hover { border-color: #75a9d0; background: #1b344e; }
-    dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 23rem), 1fr)); gap: .75rem; margin: 0; }
-    .credit-card { --image-width: clamp(64px, 16vw, 108px); position: relative; min-width: 0; min-height: 76px; padding: .75rem .75rem .75rem calc(var(--image-width) + 1.5rem); border: 1px solid #26364a; border-radius: 10px; background: linear-gradient(155deg, #121e30, #0c1421 75%); }
-    .credit-card:focus-within, .credit-card:hover { border-color: #496581; }
-    .thumbnail { position: absolute; top: .75rem; left: .75rem; display: flex; width: var(--image-width); height: 76px; background: #070b13; border-radius: 6px; overflow: hidden; }
-    .thumbnail img { width: 100%; height: 100%; object-fit: contain; }
-    .thumbnail.model-file { align-items:center; justify-content:center; font-family:ui-monospace,monospace; }
-    .thumbnail.model-file img { width:32px; height:42px; }
-    .related-model { padding-top:.55rem; margin-top:.6rem; border-top:1px solid #26364a; }
-    .model-download { display:inline-flex; align-items:center; gap:.35rem; max-width:100%; }
-    .model-download img { width:24px; height:31.5px; flex:none; }
-    .model-download code { overflow-wrap:anywhere; }
-    dt { font-size: .875rem; line-height: 1.35; font-weight: 600; }
-    .standard-name { display: block; margin-top: .2rem; color: #b6c8dc; font-size: .75rem; font-weight: 400; }
-    dd { margin: .45rem 0 0; color: #aebdd0; font-size: .75rem; }
-    dt code { display: block; margin-top: .2rem; color: #a2b3c8; font: 400 .6875rem/1.4 ui-monospace, Consolas, monospace; overflow-wrap: anywhere; }
-    strong { color: #fde68a; }
+    :root {
+      color-scheme: dark;
+      --bg-deep: #030712;
+      --bg-nebula: #0c1b33;
+      --surface: rgba(11, 22, 40, 0.72);
+      --surface-hover: rgba(16, 32, 58, 0.88);
+      --border: rgba(147, 197, 253, 0.16);
+      --border-strong: rgba(56, 189, 248, 0.45);
+      --text: #eaf4ff;
+      --text-dim: #9db4ce;
+      --text-muted: #6f89a6;
+      --cyan: #38bdf8;
+      --cyan-soft: rgba(56, 189, 248, 0.14);
+      --gold: #fde68a;
+      --gold-soft: rgba(253, 230, 138, 0.13);
+      --violet: #c4b5fd;
+      --violet-soft: rgba(196, 181, 253, 0.14);
+      --emerald: #6ee7b7;
+      --emerald-soft: rgba(110, 231, 183, 0.13);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      font: 14px/1.6 system-ui, -apple-system, "Segoe UI", "Noto Sans TC", "Noto Sans JP", sans-serif;
+      background-color: var(--bg-deep);
+      background-image:
+        radial-gradient(ellipse 75% 45% at 50% -8%, rgba(30, 64, 120, 0.48), transparent 70%),
+        radial-gradient(circle at 86% 18%, rgba(56, 189, 248, 0.12), transparent 36%),
+        radial-gradient(circle at 12% 72%, rgba(99, 102, 241, 0.10), transparent 42%),
+        radial-gradient(1px 1px at 14% 22%, rgba(255, 255, 255, 0.75) 50%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 31% 14%, rgba(186, 230, 253, 0.85) 50%, transparent 100%),
+        radial-gradient(1px 1px at 67% 9%, rgba(255, 255, 255, 0.7) 50%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 84% 28%, rgba(253, 230, 138, 0.8) 50%, transparent 100%),
+        radial-gradient(1px 1px at 49% 38%, rgba(255, 255, 255, 0.55) 50%, transparent 100%),
+        radial-gradient(1px 1px at 92% 62%, rgba(186, 230, 253, 0.65) 50%, transparent 100%),
+        radial-gradient(1.2px 1.2px at 22% 81%, rgba(255, 255, 255, 0.6) 50%, transparent 100%),
+        radial-gradient(1px 1px at 74% 86%, rgba(253, 230, 138, 0.55) 50%, transparent 100%);
+      background-attachment: fixed;
+    }
+
+    a {
+      color: #8fd3ff;
+      text-decoration-color: rgba(143, 211, 255, 0.35);
+      text-underline-offset: 0.2em;
+      transition: color 0.15s ease, text-decoration-color 0.15s ease;
+    }
+    a:hover {
+      color: #d8f1ff;
+      text-decoration-color: currentColor;
+    }
+    a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible {
+      outline: 2px solid var(--cyan);
+      outline-offset: 2px;
+    }
+
+    /* Sticky telemetry top bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: rgba(4, 10, 22, 0.78);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 76rem;
+      margin: auto;
+      padding: 0.75rem clamp(1rem, 3vw, 2rem);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    #backLink {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid rgba(125, 211, 252, 0.32);
+      background: linear-gradient(135deg, rgba(14, 46, 82, 0.85), rgba(8, 22, 42, 0.9));
+      color: #e0f2fe;
+      font-size: 0.84rem;
+      font-weight: 550;
+      text-decoration: none;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 4px 16px rgba(0, 0, 0, 0.35);
+      transition: border-color 0.18s ease, transform 0.18s ease, background 0.18s ease;
+    }
+    #backLink .btn-icon {
+      width: 16px;
+      height: 16px;
+      flex: none;
+    }
+    #backLink:hover {
+      border-color: rgba(125, 211, 252, 0.7);
+      background: linear-gradient(135deg, rgba(20, 68, 118, 0.92), rgba(10, 30, 56, 0.95));
+      transform: translateX(-2px);
+    }
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    select {
+      padding: 0.42rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: rgba(10, 22, 40, 0.9);
+      color: var(--text);
+      font: inherit;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    select:hover { border-color: var(--border-strong); }
+
+    main {
+      max-width: 76rem;
+      margin: auto;
+      padding: 1.5rem clamp(1rem, 3vw, 2rem) 4rem;
+    }
+
+    /* Hero section */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(1.4rem, 3vw, 2.2rem);
+      margin-bottom: 1.5rem;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background:
+        radial-gradient(circle at 88% 20%, rgba(56, 189, 248, 0.18), transparent 46%),
+        radial-gradient(circle at 14% 110%, rgba(253, 230, 138, 0.10), transparent 48%),
+        linear-gradient(160deg, rgba(13, 27, 48, 0.86), rgba(6, 13, 26, 0.92));
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+    .hero-orbit {
+      position: absolute;
+      right: -70px;
+      top: -95px;
+      width: 340px;
+      height: 340px;
+      pointer-events: none;
+      opacity: 0.24;
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      background: rgba(56, 189, 248, 0.09);
+      color: #7dd3fc;
+      font: 600 0.7rem/1.2 ui-monospace, Consolas, monospace;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+    .hero-eyebrow::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 8px var(--cyan);
+    }
+    h1 {
+      margin: 0.75rem 0 0.45rem;
+      font-size: clamp(1.55rem, 3vw, 2.15rem);
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      background: linear-gradient(95deg, #ffffff 10%, #bae6fd 65%, #fde68a 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .hero-sub {
+      margin: 0;
+      max-width: 52rem;
+      color: var(--text-dim);
+      font-size: 0.9rem;
+    }
+    .stats-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-top: 1.25rem;
+    }
+    .stat-pill {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 0.45rem;
+      padding: 0.4rem 0.8rem;
+      border-radius: 12px;
+      border: 1px solid rgba(147, 197, 253, 0.16);
+      background: rgba(4, 11, 24, 0.62);
+      font-size: 0.78rem;
+      color: var(--text-dim);
+    }
+    .stat-pill strong {
+      font: 700 1.05rem/1 ui-monospace, Consolas, monospace;
+      color: var(--gold);
+    }
+
+    /* Filter & Search toolbar */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+      padding: 0.75rem;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: rgba(7, 15, 29, 0.76);
+      backdrop-filter: blur(12px);
+    }
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+    .filter-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.42rem 0.82rem;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background: rgba(15, 30, 54, 0.65);
+      color: var(--text-dim);
+      font: 550 0.8rem/1.2 inherit;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .filter-tab:hover {
+      color: var(--text);
+      border-color: rgba(125, 211, 252, 0.35);
+      background: rgba(20, 44, 78, 0.8);
+    }
+    .filter-tab[aria-pressed="true"] {
+      color: #04111f;
+      background: linear-gradient(135deg, #7dd3fc, #38bdf8);
+      border-color: transparent;
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.35);
+    }
+    .filter-tab .tab-icon {
+      width: 15px;
+      height: 15px;
+      flex: none;
+    }
+    .filter-tab[aria-pressed="true"] .tab-icon {
+      filter: brightness(0.18) saturate(1.4);
+    }
+    .filter-tab .tab-count {
+      padding: 0.08rem 0.4rem;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.25);
+      font: 600 0.7rem/1.2 ui-monospace, Consolas, monospace;
+    }
+    .filter-tab[aria-pressed="true"] .tab-count {
+      background: rgba(4, 17, 31, 0.22);
+      color: #03101d;
+    }
+    .search-box {
+      position: relative;
+      flex: 1 1 220px;
+      max-width: 300px;
+    }
+    .search-box input {
+      width: 100%;
+      padding: 0.48rem 0.85rem 0.48rem 2.2rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(4, 10, 22, 0.85);
+      color: var(--text);
+      font: inherit;
+      font-size: 0.82rem;
+    }
+    .search-box input::placeholder { color: var(--text-muted); }
+    .search-box input:focus { border-color: var(--cyan); }
+    .search-icon {
+      position: absolute;
+      left: 0.72rem;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 15px;
+      height: 15px;
+      opacity: 0.75;
+      pointer-events: none;
+    }
+
+    /* Category sections */
+    .category-section {
+      margin-bottom: 2rem;
+    }
+    .category-section[hidden] { display: none; }
+    .category-header {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      margin: 0 0 0.9rem;
+      padding-bottom: 0.55rem;
+      border-bottom: 1px solid rgba(147, 197, 253, 0.14);
+    }
+    .category-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      flex: none;
+    }
+    .category-icon img {
+      width: 20px;
+      height: 20px;
+      display: block;
+    }
+    .category-title {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 650;
+      letter-spacing: 0.03em;
+      color: #dbeafe;
+    }
+    .category-sub {
+      color: var(--text-muted);
+      font: 500 0.72rem/1 ui-monospace, Consolas, monospace;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-left: auto;
+    }
+
+    /* Card grid */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 22.5rem), 1fr));
+      gap: 0.9rem;
+      margin: 0;
+    }
+    .credit-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      min-width: 0;
+      padding: 0.9rem;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: linear-gradient(155deg, rgba(14, 28, 50, 0.78), rgba(7, 14, 28, 0.88));
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+    }
+    .credit-card:hover, .credit-card:focus-within {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
+      background: linear-gradient(155deg, rgba(18, 36, 64, 0.88), rgba(9, 18, 36, 0.94));
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45), 0 0 24px rgba(56, 189, 248, 0.10);
+    }
+    .credit-card[hidden] { display: none; }
+
+    .card-top {
+      display: flex;
+      gap: 0.85rem;
+      align-items: flex-start;
+      min-width: 0;
+    }
+    .thumbnail {
+      position: relative;
+      flex: none;
+      width: 96px;
+      height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 10px;
+      border: 1px solid rgba(147, 197, 253, 0.18);
+      background: radial-gradient(circle at 50% 45%, #111f36, #040811 85%);
+      overflow: hidden;
+      text-decoration: none;
+    }
+    .thumbnail img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      transition: transform 0.25s ease;
+    }
+    .thumbnail:hover img { transform: scale(1.07); }
+    .thumbnail.model-file {
+      background: radial-gradient(circle at 50% 35%, rgba(56, 189, 248, 0.22), #050b16 80%);
+    }
+    .thumbnail.model-file img { width: 36px; height: 48px; }
+    .thumbnail-zoom-hint {
+      position: absolute;
+      right: 4px;
+      bottom: 4px;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: rgba(3, 7, 18, 0.78);
+      color: #bae6fd;
+      font-size: 0.62rem;
+      opacity: 0;
+      transition: opacity 0.15s ease;
+    }
+    .thumbnail:hover .thumbnail-zoom-hint { opacity: 1; }
+
+    .card-head {
+      min-width: 0;
+      flex: 1;
+    }
+    dt {
+      margin: 0;
+      font-size: 0.95rem;
+      line-height: 1.3;
+      font-weight: 650;
+      color: #f0f7ff;
+    }
+    .standard-name {
+      display: block;
+      margin-top: 0.15rem;
+      color: var(--text-dim);
+      font-size: 0.74rem;
+      font-weight: 450;
+    }
+    dt code {
+      display: block;
+      margin-top: 0.25rem;
+      color: #7ea0c4;
+      font: 400 0.69rem/1.35 ui-monospace, Consolas, monospace;
+      overflow-wrap: anywhere;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-top: 0.45rem;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.12rem 0.5rem;
+      border-radius: 999px;
+      font: 600 0.66rem/1.3 ui-monospace, Consolas, monospace;
+      letter-spacing: 0.03em;
+      border: 1px solid transparent;
+    }
+    .badge-pd {
+      color: #7dd3fc;
+      background: var(--cyan-soft);
+      border-color: rgba(56, 189, 248, 0.3);
+    }
+    .badge-ccby {
+      color: var(--gold);
+      background: var(--gold-soft);
+      border-color: rgba(253, 230, 138, 0.3);
+    }
+    .badge-ccbysa {
+      color: var(--violet);
+      background: var(--violet-soft);
+      border-color: rgba(196, 181, 253, 0.32);
+    }
+    .badge-mit {
+      color: var(--emerald);
+      background: var(--emerald-soft);
+      border-color: rgba(110, 231, 183, 0.32);
+    }
+    .badge-glb {
+      color: #e0f2fe;
+      background: rgba(14, 165, 233, 0.22);
+      border-color: rgba(56, 189, 248, 0.48);
+    }
+
+    dd {
+      margin: 0;
+      color: #b4c6dc;
+      font-size: 0.78rem;
+      line-height: 1.55;
+    }
+    .related-model {
+      padding: 0.6rem 0.7rem;
+      border-radius: 10px;
+      border: 1px solid rgba(56, 189, 248, 0.2);
+      background: rgba(4, 12, 26, 0.65);
+    }
+    .model-download {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      max-width: 100%;
+      margin-bottom: 0.35rem;
+      padding: 0.22rem 0.55rem 0.22rem 0.35rem;
+      border-radius: 7px;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      text-decoration: none;
+    }
+    .model-download:hover {
+      background: rgba(56, 189, 248, 0.2);
+      border-color: rgba(56, 189, 248, 0.55);
+    }
+    .model-download img { width: 21px; height: 28px; flex: none; }
+    .model-download code {
+      font: 500 0.7rem/1.2 ui-monospace, Consolas, monospace;
+      color: #bae6fd;
+      overflow-wrap: anywhere;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 3rem 1rem;
+      border-radius: 16px;
+      border: 1px dashed var(--border);
+      color: var(--text-dim);
+      background: rgba(7, 14, 28, 0.5);
+    }
+    .empty-state[hidden] { display: none; }
+
+    footer {
+      margin-top: 2.5rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem;
+      color: var(--text-muted);
+      font-size: 0.76rem;
+    }
+
+    /* Lightbox modal */
+    dialog#lightbox {
+      width: min(880px, calc(100vw - 2rem));
+      max-height: 90vh;
+      padding: 0;
+      border-radius: 18px;
+      border: 1px solid rgba(125, 211, 252, 0.35);
+      background: rgba(6, 13, 27, 0.96);
+      color: var(--text);
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.75);
+      overflow: hidden;
+    }
+    dialog#lightbox::backdrop {
+      background: rgba(2, 6, 16, 0.78);
+      backdrop-filter: blur(8px);
+    }
+    .lightbox-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.85rem 1.1rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .lightbox-title {
+      margin: 0;
+      font-size: 0.95rem;
+      font-weight: 650;
+    }
+    .lightbox-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .lightbox-raw {
+      padding: 0.32rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid rgba(125, 211, 252, 0.35);
+      background: rgba(14, 42, 74, 0.7);
+      font-size: 0.78rem;
+      text-decoration: none;
+    }
+    .lightbox-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: rgba(15, 28, 48, 0.85);
+      color: var(--text);
+      font-size: 1.15rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .lightbox-close:hover { border-color: var(--cyan); color: #fff; }
+    .lightbox-body {
+      padding: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #02050c;
+    }
+    .lightbox-body img {
+      max-width: 100%;
+      max-height: 68vh;
+      object-fit: contain;
+      border-radius: 8px;
+    }
+
+    @media (max-width: 640px) {
+      .hero-orbit { opacity: 0.14; width: 240px; height: 240px; }
+      .thumbnail { width: 80px; height: 68px; }
+      .search-box { max-width: none; }
+      .category-sub { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .credit-card, .thumbnail img, #backLink { transition: none; }
+    }
   </style>
 </head>
 <body>
-  <main>
-    <nav>
-      <a id="backLink" href="./index.html">返回太空探索實驗室</a>
-      <select id="language" aria-label="頁面語言">
-        <option value="zh-Hant" lang="zh-Hant">繁體中文</option>
-        <option value="en" lang="en">English</option>
-        <option value="ja" lang="ja">日本語</option>
-      </select>
+  <header class="topbar">
+    <nav class="topbar-inner">
+      <a id="backLink" href="./index.html"><img class="btn-icon" src="./solar-system-assets/icons/arrow-back.svg" alt="" aria-hidden="true"><span id="backText">返回太空探索實驗室</span></a>
+      <div class="topbar-right">
+        <select id="language" aria-label="頁面語言">
+          <option value="zh-Hant" lang="zh-Hant">繁體中文</option>
+          <option value="en" lang="en">English</option>
+          <option value="ja" lang="ja">日本語</option>
+        </select>
+      </div>
     </nav>
-    <h1>素材來源與授權</h1>
-    <dl>
-      <dt>Sun<code>sun-color-4k.jpg</code></dt>
+  </header>
+
+  <main>
+    <section class="hero">
+      <img class="hero-orbit" src="./solar-system-assets/icons/hero-orbit.svg" alt="" aria-hidden="true">
+      <div class="hero-eyebrow" id="heroEyebrow">THREE.JS SPACE LAB · OPEN ASSET ARCHIVE</div>
+      <h1 id="pageHeading">素材來源與授權</h1>
+      <p class="hero-sub" id="heroSub">本專案使用的所有行星貼圖、太空任務照片與 3D 模型皆已核對為美國公有領域、CC BY 4.0、CC BY-SA 4.0 或 MIT 開放授權。點擊縮圖可放大預覽，點擊 3D 模型標籤可下載原檔。</p>
+      <div class="stats-row" id="statsRow"></div>
+    </section>
+
+    <div class="toolbar" role="region" aria-label="篩選與搜尋">
+      <div class="filter-tabs" id="filterTabs"></div>
+      <div class="search-box">
+        <img class="search-icon" src="./solar-system-assets/icons/search.svg" alt="" aria-hidden="true">
+        <input id="searchInput" type="search" placeholder="搜尋天體、載具、檔名或授權…" autocomplete="off">
+      </div>
+    </div>
+
+    <!-- Raw semantic source list (reorganized into categorized space cards by script) -->
+    <dl id="assetSource" hidden>
+      <!-- Solar System Textures (in orbital order) -->
+      <dt data-cat="solar" data-lic="ccby">Sun<code>sun-color-4k.jpg</code></dt>
       <dd><a href="https://www.solarsystemscope.com/textures/">Solar System Scope</a>，<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。已重新命名與縮放。</dd>
-      <dt>Venus<code>venus-surface-4k.jpg</code></dt>
-      <dd><a href="https://www.solarsystemscope.com/textures/">Solar System Scope</a>，<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。已重新命名與縮放。</dd>
-      <dt>Jupiter<code>jupiter-color-4k.jpg</code></dt>
-      <dd><a href="https://www.solarsystemscope.com/textures/">Solar System Scope</a>，<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。已重新命名與縮放。</dd>
-      <dt>Saturn<code>saturn-color-4k.jpg</code></dt>
-      <dd><a href="https://www.solarsystemscope.com/textures/">Solar System Scope</a>，<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。已重新命名與縮放。</dd>
-      <dt>Uranus<code>uranus-atmosphere-1k.jpg</code></dt>
-      <dd><a href="https://www.solarsystemscope.com/textures/">Solar System Scope</a>，<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。已重新命名與縮放。</dd>
-      <dt>Neptune<code>neptune-atmosphere-1k.jpg</code></dt>
-      <dd><a href="https://www.solarsystemscope.com/textures/">Solar System Scope</a>，<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。已重新命名與縮放。</dd>
-      <dt>International Space Station (ISS)<code>iss-reference-6k.jpg</code></dt>
-      <dd><a href="https://commons.wikimedia.org/wiki/File:The_station_pictured_from_the_SpaceX_Crew_Dragon_5_(cropped).jpg">NASA／Wikimedia Commons</a>。美國公有領域。採用裁切版本，另有重新命名與縮放。</dd>
-      <dt>Mercury<code>mercury-color-2k.jpg</code></dt>
+      <dt data-cat="solar" data-lic="ccby">Mercury<code>mercury-color-2k.jpg</code></dt>
       <dd><a href="https://www.solarsystemscope.com/textures/">Solar System Scope</a>，<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。已重新命名。</dd>
-      <dt>Earth<code>earth-color-2k.jpg</code></dt>
+      <dt data-cat="solar" data-lic="ccby">Venus<code>venus-surface-4k.jpg</code></dt>
+      <dd><a href="https://www.solarsystemscope.com/textures/">Solar System Scope</a>，<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。已重新命名與縮放。</dd>
+      <dt data-cat="solar" data-lic="pd">Earth<code>earth-color-2k.jpg</code></dt>
       <dd>flat_earth03.jpg，Greg Shirah／NASA GSFC，底圖 BMNG。美國公有領域。已重新命名。<a href="https://svs.gsfc.nasa.gov/3702">NASA SVS #3702</a></dd>
-      <dt>Moon<code>moon-color-4k.jpg</code></dt>
+      <dt data-cat="solar" data-lic="pd">Moon<code>moon-color-4k.jpg</code></dt>
       <dd>Moon_texture.jpg，Ernie Wright／NASA LRO。美國公有領域。已重新命名。<a href="https://commons.wikimedia.org/wiki/File:Moon_texture.jpg">Wikimedia Commons</a> · <a href="https://svs.gsfc.nasa.gov/4720">NASA CGI Moon Kit</a></dd>
-      <dt>Mars<code>mars-color-2k.jpg</code></dt>
+      <dt data-cat="solar" data-lic="ccby">Mars<code>mars-color-2k.jpg</code></dt>
       <dd><a href="https://www.solarsystemscope.com/textures/">Solar System Scope</a>，<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。已重新命名。</dd>
-      <dt>Pluto<code>pluto-color-512.png</code></dt>
+      <dt data-cat="solar" data-lic="ccby">Jupiter<code>jupiter-color-4k.jpg</code></dt>
+      <dd><a href="https://www.solarsystemscope.com/textures/">Solar System Scope</a>，<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。已重新命名與縮放。</dd>
+      <dt data-cat="solar" data-lic="ccby">Saturn<code>saturn-color-4k.jpg</code></dt>
+      <dd><a href="https://www.solarsystemscope.com/textures/">Solar System Scope</a>，<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。已重新命名與縮放。</dd>
+      <dt data-cat="solar" data-lic="ccby">Uranus<code>uranus-atmosphere-1k.jpg</code></dt>
+      <dd><a href="https://www.solarsystemscope.com/textures/">Solar System Scope</a>，<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。已重新命名與縮放。</dd>
+      <dt data-cat="solar" data-lic="ccby">Neptune<code>neptune-atmosphere-1k.jpg</code></dt>
+      <dd><a href="https://www.solarsystemscope.com/textures/">Solar System Scope</a>，<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。已重新命名與縮放。</dd>
+      <dt data-cat="solar" data-lic="ccby">Pluto<code>pluto-color-512.png</code></dt>
       <dd>Kexitt 繪製、Oleg Pluton（Helleformer）後製，取自 Stellarium，<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。已重新命名。<a href="https://github.com/Stellarium/stellarium/blob/master/textures/pluto.png">原始貼圖</a> · <a href="https://github.com/Stellarium/stellarium/blob/master/CREDITS.md">Stellarium CREDITS</a></dd>
-      <dt>Hubble Space Telescope (HST)<code>hubble-reference.jpg</code></dt>
-      <dd>Ruffnax（STS-125 機組），NASA 影像編號 S125-E-011848。公有領域。<a href="https://commons.wikimedia.org/wiki/File:HST-SM4.jpeg">Wikimedia Commons 檔案頁</a> · <a href="https://catalog.archives.gov/OpaAPI/media/23486741/content/stillpix/255-sts/STS125/STS125_ESC_JPG/255-STS-s125e011848.jpg">美國國家檔案館原圖</a></dd>
-      <dt>James Webb Space Telescope (JWST)<code>JWST_spacecraft_model_2.png</code></dt>
-      <dd>NASA 製作的太空船模型圖，美國公有領域。保留原檔名。<a href="https://science.nasa.gov/multimedia/spacecraft-icons/">NASA 太空船圖庫</a> · <a href="https://commons.wikimedia.org/wiki/File:JWST_spacecraft_model_2.png">Wikimedia Commons 檔案頁</a></dd>
-      <dt>FORMOSAT-5<code>FORMOSAT-5_in_orbit_(artist_concept).png</code></dt>
-      <dd>福爾摩沙衛星五號的在軌概念圖，由 Tiouraren（Y.-C. Tsai）創作。<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>。<a href="https://commons.wikimedia.org/wiki/File:FORMOSAT-5_in_orbit_(artist_concept).png">Wikimedia Commons 檔案頁</a></dd>
-      <dt>Pioneer 10<code>Pioneer_10_Construction.jpg</code></dt>
-      <dd>NASA 歷史照片，1971 年 12 月先鋒十號於組裝最後階段，美國公有領域。保留原檔名。<a href="https://commons.wikimedia.org/wiki/File:Pioneer_10_Construction.jpg">Wikimedia Commons 檔案頁</a></dd>
-      <dt>Pioneer 11<code>Pioneer_11_prior_to_launch.jpg</code></dt>
-      <dd>NASA 歷史照片，1973 年 4 月發射前待裝整流罩的先鋒十一號，美國公有領域。保留原檔名。<a href="https://commons.wikimedia.org/wiki/File:Pioneer_11_prior_to_launch.jpg">Wikimedia Commons 檔案頁</a></dd>
-      <dt>Kepler Space Telescope<code>Kepler_Space_Telescope_spacecraft_model_1.png</code></dt>
-      <dd>NASA 製作的太空船模型圖，美國公有領域。保留原檔名。<a href="https://science.nasa.gov/multimedia/spacecraft-icons/">NASA 太空船圖庫</a> · <a href="https://commons.wikimedia.org/wiki/File:Kepler_Space_Telescope_spacecraft_model_1.png">Wikimedia Commons 檔案頁</a></dd>
-      <dt>Spitzer Space Telescope<code>Spitzer_spacecraft_model.png</code></dt>
-      <dd>NASA 製作的太空船模型圖，美國公有領域。保留原檔名。<a href="https://science.nasa.gov/multimedia/spacecraft-icons/">NASA 太空船圖庫</a> · <a href="https://commons.wikimedia.org/wiki/File:Spitzer_spacecraft_model.png">Wikimedia Commons 檔案頁</a></dd>
-      <dt>Vanguard 1<code>Vanguard_1.jpg</code></dt>
-      <dd>NASA／美國國家太空科學資料中心（NSSDC）先鋒一號衛星照片，美國公有領域。保留原檔名。<a href="https://commons.wikimedia.org/wiki/File:Vanguard_1.jpg">Wikimedia Commons 檔案頁</a></dd>
-      <dt data-preview="JWST_spacecraft_model_2.png">James Webb Space Telescope (JWST)<code>models/jwst-nasa.glb</code></dt>
-      <dd>NASA 發布的韋伯望遠鏡 3D 模型。檔案已重新命名，網站載入時會置中並調整展示尺寸。<a href="https://science.nasa.gov/3d-resources/james-webb-space-telescope-b/">NASA 模型來源</a> · <a href="https://www.nasa.gov/nasa-brand-center/images-and-media/">NASA 媒體使用規範</a></dd>
-      <dt data-preview="hubble-reference.jpg">Hubble Space Telescope (HST)<code>models/hubble-nasa.glb</code></dt>
-      <dd>NASA 發布的哈伯望遠鏡模型。已重新命名。<a href="https://science.nasa.gov/resource/hubble-space-telescope-3d-model/">NASA 模型來源</a> · <a href="https://www.nasa.gov/nasa-brand-center/images-and-media/">NASA 媒體使用規範</a></dd>
-      <dt data-preview="iss-reference-6k.jpg">International Space Station (ISS)<code>models/iss-nasa.glb</code></dt>
+
+      <!-- Space Stations -->
+      <dt data-cat="stations" data-lic="pd">International Space Station (ISS)<code>iss-reference-6k.jpg</code></dt>
+      <dd><a href="https://commons.wikimedia.org/wiki/File:The_station_pictured_from_the_SpaceX_Crew_Dragon_5_(cropped).jpg">NASA／Wikimedia Commons</a>。美國公有領域。採用裁切版本，另有重新命名與縮放。</dd>
+      <dt data-cat="stations" data-lic="pd" data-preview="iss-reference-6k.jpg">International Space Station (ISS)<code>models/iss-nasa.glb</code></dt>
       <dd>NASA／JSC／IGOAL 提供的國際太空站 3D 模型。檔案已重新命名，展示時置中與縮放。<a href="https://science.nasa.gov/3d-resources/international-space-station-iss-d-igoal/">NASA 模型來源</a> · <a href="https://www.nasa.gov/nasa-brand-center/images-and-media/">NASA 媒體使用規範</a></dd>
-      <dt>Transiting Exoplanet Survey Satellite (TESS)<code>models/tess-nasa.glb</code></dt>
+      <dt data-cat="stations" data-lic="mit">Tiangong Space Station<code>models/tiangong.glb</code></dt>
+      <dd>Bilawal Sidhu（God's Eye View）以原創腳本生成的天宮空間站 T 字構型 3D 模型，<a href="https://github.com/bilawalsidhu/gods-eye-view/blob/main/LICENSE">MIT License</a>（Copyright (c) 2026 Bilawal Sidhu）。保留原檔名。<a href="https://github.com/bilawalsidhu/gods-eye-view/blob/main/public/models/tiangong.glb">原始模型</a> · <a href="https://github.com/bilawalsidhu/gods-eye-view/blob/main/DATA_SOURCES.md">授權說明</a></dd>
+
+      <!-- Space Telescopes -->
+      <dt data-cat="telescopes" data-lic="pd">Hubble Space Telescope (HST)<code>hubble-reference.jpg</code></dt>
+      <dd>Ruffnax（STS-125 機組），NASA 影像編號 S125-E-011848。公有領域。<a href="https://commons.wikimedia.org/wiki/File:HST-SM4.jpeg">Wikimedia Commons 檔案頁</a> · <a href="https://catalog.archives.gov/OpaAPI/media/23486741/content/stillpix/255-sts/STS125/STS125_ESC_JPG/255-STS-s125e011848.jpg">美國國家檔案館原圖</a></dd>
+      <dt data-cat="telescopes" data-lic="pd" data-preview="hubble-reference.jpg">Hubble Space Telescope (HST)<code>models/hubble-nasa.glb</code></dt>
+      <dd>NASA 發布的哈伯望遠鏡模型。已重新命名。<a href="https://science.nasa.gov/resource/hubble-space-telescope-3d-model/">NASA 模型來源</a> · <a href="https://www.nasa.gov/nasa-brand-center/images-and-media/">NASA 媒體使用規範</a></dd>
+      <dt data-cat="telescopes" data-lic="pd">James Webb Space Telescope (JWST)<code>JWST_spacecraft_model_2.png</code></dt>
+      <dd>NASA 製作的太空船模型圖，美國公有領域。保留原檔名。<a href="https://science.nasa.gov/multimedia/spacecraft-icons/">NASA 太空船圖庫</a> · <a href="https://commons.wikimedia.org/wiki/File:JWST_spacecraft_model_2.png">Wikimedia Commons 檔案頁</a></dd>
+      <dt data-cat="telescopes" data-lic="pd" data-preview="JWST_spacecraft_model_2.png">James Webb Space Telescope (JWST)<code>models/jwst-nasa.glb</code></dt>
+      <dd>NASA 發布的韋伯望遠鏡 3D 模型。檔案已重新命名，網站載入時會置中並調整展示尺寸。<a href="https://science.nasa.gov/3d-resources/james-webb-space-telescope-b/">NASA 模型來源</a> · <a href="https://www.nasa.gov/nasa-brand-center/images-and-media/">NASA 媒體使用規範</a></dd>
+      <dt data-cat="telescopes" data-lic="pd">Transiting Exoplanet Survey Satellite (TESS)<code>models/tess-nasa.glb</code></dt>
       <dd>NASA／Matthew J. Garcia 提供的 TESS 3D 模型。檔案已重新命名，展示時置中與縮放。<a href="https://science.nasa.gov/3d-resources/transiting-exoplanet-survey-satellite-tess-b/">NASA 模型來源</a> · <a href="https://www.nasa.gov/nasa-brand-center/images-and-media/">NASA 媒體使用規範</a></dd>
-      <dt>Kepler Space Telescope<code>models/kepler-nasa.glb</code></dt>
+      <dt data-cat="telescopes" data-lic="pd">Kepler Space Telescope<code>Kepler_Space_Telescope_spacecraft_model_1.png</code></dt>
+      <dd>NASA 製作的太空船模型圖，美國公有領域。保留原檔名。<a href="https://science.nasa.gov/multimedia/spacecraft-icons/">NASA 太空船圖庫</a> · <a href="https://commons.wikimedia.org/wiki/File:Kepler_Space_Telescope_spacecraft_model_1.png">Wikimedia Commons 檔案頁</a></dd>
+      <dt data-cat="telescopes" data-lic="pd">Kepler Space Telescope<code>models/kepler-nasa.glb</code></dt>
       <dd>NASA／Brian E. Kumanchik、Christian A. Lopez 提供的克卜勒 3D 模型。檔案已重新命名，展示時置中與縮放。<a href="https://science.nasa.gov/3d-resources/kepler-a/">NASA 模型來源</a> · <a href="https://www.nasa.gov/nasa-brand-center/images-and-media/">NASA 媒體使用規範</a></dd>
-      <dt>Voyager 1<code>models/voyager-1-nasa.glb</code></dt>
+      <dt data-cat="telescopes" data-lic="pd">Spitzer Space Telescope<code>Spitzer_spacecraft_model.png</code></dt>
+      <dd>NASA 製作的太空船模型圖，美國公有領域。保留原檔名。<a href="https://science.nasa.gov/multimedia/spacecraft-icons/">NASA 太空船圖庫</a> · <a href="https://commons.wikimedia.org/wiki/File:Spitzer_spacecraft_model.png">Wikimedia Commons 檔案頁</a></dd>
+      <dt data-cat="telescopes" data-lic="pd">Spitzer Space Telescope<code>models/spitzer-nasa.glb</code></dt>
+      <dd>NASA／VTAD 提供的史匹哲 3D 模型。檔案已重新命名，展示時置中與縮放。<a href="https://science.nasa.gov/resource/spitzer-space-telescope-3d-model/">NASA 模型來源</a> · <a href="https://www.nasa.gov/nasa-brand-center/images-and-media/">NASA 媒體使用規範</a></dd>
+
+      <!-- Satellites & Deep Space Probes -->
+      <dt data-cat="probes" data-lic="ccbysa">FORMOSAT-5<code>FORMOSAT-5_in_orbit_(artist_concept).png</code></dt>
+      <dd>福爾摩沙衛星五號的在軌概念圖，由 Tiouraren（Y.-C. Tsai）創作。<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>。<a href="https://commons.wikimedia.org/wiki/File:FORMOSAT-5_in_orbit_(artist_concept).png">Wikimedia Commons 檔案頁</a></dd>
+      <dt data-cat="probes" data-lic="pd">Voyager 1<code>models/voyager-1-nasa.glb</code></dt>
       <dd>NASA／Michael D. Carbajal 提供的航海家一號 3D 模型（B 版）。檔案已重新命名，展示時置中與縮放。<a href="https://science.nasa.gov/3d-resources/voyager-probe-b/">NASA 模型來源</a> · <a href="https://www.nasa.gov/nasa-brand-center/images-and-media/">NASA 媒體使用規範</a></dd>
+      <dt data-cat="probes" data-lic="pd">Pioneer 10<code>Pioneer_10_Construction.jpg</code></dt>
+      <dd>NASA 歷史照片，1971 年 12 月先鋒十號於組裝最後階段，美國公有領域。保留原檔名。<a href="https://commons.wikimedia.org/wiki/File:Pioneer_10_Construction.jpg">Wikimedia Commons 檔案頁</a></dd>
+      <dt data-cat="probes" data-lic="pd">Pioneer 11<code>Pioneer_11_prior_to_launch.jpg</code></dt>
+      <dd>NASA 歷史照片，1973 年 4 月發射前待裝整流罩的先鋒十一號，美國公有領域。保留原檔名。<a href="https://commons.wikimedia.org/wiki/File:Pioneer_11_prior_to_launch.jpg">Wikimedia Commons 檔案頁</a></dd>
+      <dt data-cat="probes" data-lic="pd">Vanguard 1<code>Vanguard_1.jpg</code></dt>
+      <dd>NASA／美國國家太空科學資料中心（NSSDC）先鋒一號衛星照片，美國公有領域。保留原檔名。<a href="https://commons.wikimedia.org/wiki/File:Vanguard_1.jpg">Wikimedia Commons 檔案頁</a></dd>
     </dl>
+
+    <div id="sectionsContainer"></div>
+    <div id="emptyState" class="empty-state" hidden>找不到符合條件的素材，請嘗試其他關鍵字或切換分類。</div>
+
+    <footer>
+      <span id="footerNote">Three.js Space Lab · 所有外部貼圖與 3D 模型均保留原始授權署名。</span>
+      <span><a href="./CREDITS.md" id="markdownLink">查看 Markdown 版清單（CREDITS.md）</a></span>
+    </footer>
   </main>
+
+  <dialog id="lightbox" aria-labelledby="lightboxTitle">
+    <div class="lightbox-bar">
+      <h2 class="lightbox-title" id="lightboxTitle"></h2>
+      <div class="lightbox-actions">
+        <a class="lightbox-raw" id="lightboxRaw" target="_blank" rel="noopener">開啟原圖</a>
+        <button class="lightbox-close" type="button" id="lightboxClose" aria-label="關閉">×</button>
+      </div>
+    </div>
+    <div class="lightbox-body">
+      <img id="lightboxImg" alt="">
+    </div>
+  </dialog>
+
   <script>
     const names = {
       'Voyager 1': ['航海家一號', 'ボイジャー1号'],
@@ -124,17 +768,97 @@
       'Pioneer 11': ['先鋒十一號', 'パイオニア11号'],
       'Kepler Space Telescope': ['克卜勒太空望遠鏡', 'ケプラー宇宙望遠鏡'],
       'Spitzer Space Telescope': ['史匹哲太空望遠鏡', 'スピッツァー宇宙望遠鏡'],
-      'Vanguard 1': ['先鋒一號衛星', 'ヴァンガード1号']
+      'Vanguard 1': ['先鋒一號衛星', 'ヴァンガード1号'],
+      'Tiangong Space Station': ['天宮太空站', '天宮宇宙ステーション']
     };
-    const labels = {
-      'zh-Hant': ['素材來源與授權', '返回太空探索實驗室', '頁面語言', '查看原圖', '太空探索實驗室'],
-      en: ['Image Credits and Licenses', 'Back to Three.js Space Lab', 'Page language', 'View original image', 'Three.js Space Lab'],
-      ja: ['画像の出典とライセンス', 'Three.js Space Lab に戻る', '表示言語', '元の画像を表示', 'Three.js Space Lab']
+
+    const categories = [
+      { id: 'solar', icon: './solar-system-assets/icons/solar-system.svg', code: 'SOLAR SYSTEM', titles: { 'zh-Hant': '太陽系天體貼圖', en: 'Solar System Textures', ja: '太陽系天体テクスチャ' } },
+      { id: 'stations', icon: './solar-system-assets/icons/space-station.svg', code: 'ORBITAL STATIONS', titles: { 'zh-Hant': '太空站', en: 'Space Stations', ja: '宇宙ステーション' } },
+      { id: 'telescopes', icon: './solar-system-assets/icons/space-telescope.svg', code: 'SPACE TELESCOPES', titles: { 'zh-Hant': '太空望遠鏡', en: 'Space Telescopes', ja: '宇宙望遠鏡' } },
+      { id: 'probes', icon: './solar-system-assets/icons/deep-space-probe.svg', code: 'SATELLITES & PROBES', titles: { 'zh-Hant': '衛星與深空探測器', en: 'Satellites & Deep Space Probes', ja: '衛星・深宇宙探査機' } }
+    ];
+
+    const licenseMeta = {
+      pd: { cls: 'badge-pd', labels: { 'zh-Hant': '美國公有領域', en: 'Public Domain', ja: 'パブリックドメイン' } },
+      ccby: { cls: 'badge-ccby', labels: { 'zh-Hant': 'CC BY 4.0', en: 'CC BY 4.0', ja: 'CC BY 4.0' } },
+      ccbysa: { cls: 'badge-ccbysa', labels: { 'zh-Hant': 'CC BY-SA 4.0', en: 'CC BY-SA 4.0', ja: 'CC BY-SA 4.0' } },
+      mit: { cls: 'badge-mit', labels: { 'zh-Hant': 'MIT 授權', en: 'MIT License', ja: 'MIT ライセンス' } }
     };
-    const languagePicker = document.querySelector('#language');
+
+    const uiText = {
+      'zh-Hant': {
+        heading: '素材來源與授權',
+        back: '返回太空探索實驗室',
+        languageLabel: '頁面語言',
+        viewImage: '放大預覽',
+        downloadModel: '下載 3D 模型',
+        siteName: '太空探索實驗室',
+        eyebrow: 'THREE.JS SPACE LAB · 開放授權素材檔案庫',
+        sub: '本專案使用的所有行星貼圖、太空任務照片與 3D 模型皆已核對為美國公有領域、CC BY 4.0、CC BY-SA 4.0 或 MIT 開放授權。點擊縮圖可放大預覽，點擊 3D 模型標籤可下載原檔。',
+        statFiles: '項已驗證素材檔',
+        statSubjects: '個天體與任務條目',
+        statModels: '組 3D GLB 模型',
+        tabAll: '全部',
+        tab3d: '僅看 3D 模型',
+        searchPlaceholder: '搜尋天體、載具、檔名或授權…',
+        empty: '找不到符合條件的素材，請嘗試其他關鍵字或切換分類。',
+        footer: 'Three.js Space Lab · 所有外部貼圖與 3D 模型均保留原始授權署名。',
+        mdLink: '查看 Markdown 版清單（CREDITS.md）',
+        openRaw: '開啟原圖',
+        close: '關閉',
+        zoomHint: '放大'
+      },
+      en: {
+        heading: 'Image & 3D Asset Credits',
+        back: 'Back to Three.js Space Lab',
+        languageLabel: 'Page language',
+        viewImage: 'Preview image',
+        downloadModel: 'Download 3D model',
+        siteName: 'Three.js Space Lab',
+        eyebrow: 'THREE.JS SPACE LAB · OPEN ASSET ARCHIVE',
+        sub: 'Every planetary texture, mission photograph, and 3D model in this project is verified under Public Domain, CC BY 4.0, CC BY-SA 4.0, or MIT terms. Click thumbnails to zoom, or click GLB pills to download.',
+        statFiles: 'verified asset files',
+        statSubjects: 'celestial & mission entries',
+        statModels: '3D GLB models',
+        tabAll: 'All',
+        tab3d: '3D Models Only',
+        searchPlaceholder: 'Search bodies, spacecraft, files, licenses…',
+        empty: 'No matching assets found. Try another keyword or category.',
+        footer: 'Three.js Space Lab · All external textures and 3D models retain their original attribution.',
+        mdLink: 'View Markdown list (CREDITS.md)',
+        openRaw: 'Open original',
+        close: 'Close',
+        zoomHint: 'Zoom'
+      },
+      ja: {
+        heading: '素材の出典とライセンス',
+        back: 'Three.js Space Lab に戻る',
+        languageLabel: '表示言語',
+        viewImage: '画像を拡大表示',
+        downloadModel: '3D モデルをダウンロード',
+        siteName: 'Three.js Space Lab',
+        eyebrow: 'THREE.JS SPACE LAB · オープン素材アーカイブ',
+        sub: '本プロジェクトで使用する惑星テクスチャ・宇宙機写真・3Dモデルはすべてパブリックドメイン、CC BY 4.0、CC BY-SA 4.0、または MIT ライセンスを確認済みです。サムネイルをクリックすると拡大表示できます。',
+        statFiles: '件の検証済み素材ファイル',
+        statSubjects: '件の天体・ミッション項目',
+        statModels: '件の 3D GLB モデル',
+        tabAll: 'すべて',
+        tab3d: '3D モデルのみ',
+        searchPlaceholder: '天体・宇宙機・ファイル名・ライセンスを検索…',
+        empty: '条件に一致する素材が見つかりませんでした。別のキーワードやカテゴリをお試しください。',
+        footer: 'Three.js Space Lab · すべての外部テクスチャおよび3Dモデルは元のクレジットを保持しています。',
+        mdLink: 'Markdown 版リストを見る（CREDITS.md）',
+        openRaw: '元の画像を開く',
+        close: '閉じる',
+        zoomHint: '拡大'
+      }
+    };
+
     const creditTranslations = new Map([
       ["NASA／Michael D. Carbajal 提供的航海家一號 3D 模型（B 版）。檔案已重新命名，展示時置中與縮放。", ["Voyager 1 3D model (version B) by NASA / Michael D. Carbajal. Renamed, then centered and scaled for display. ", "NASA／Michael D. Carbajal 提供のボイジャー1号の3Dモデル（B版）。ファイル名を変更し、表示時に位置とサイズを調整。"]],
       ["NASA／Brian E. Kumanchik、Christian A. Lopez 提供的克卜勒 3D 模型。檔案已重新命名，展示時置中與縮放。", ["Kepler 3D model by NASA / Brian E. Kumanchik and Christian A. Lopez. Renamed, then centered and scaled for display. ", "NASA／Brian E. Kumanchik、Christian A. Lopez によるケプラー3Dモデル。ファイル名を変更し、表示時に位置とサイズを調整。"]],
+      ["NASA／VTAD 提供的史匹哲 3D 模型。檔案已重新命名，展示時置中與縮放。", ["Spitzer 3D model by NASA / VTAD. Renamed, then centered and scaled for display. ", "NASA／VTAD 提供のスピッツァー3Dモデル。ファイル名を変更し、表示時に位置とサイズを調整。"]],
       ["NASA／JSC／IGOAL 提供的國際太空站 3D 模型。檔案已重新命名，展示時置中與縮放。", ["ISS 3D model provided by NASA / JSC / IGOAL. Renamed, then centered and scaled for display. ", "NASA／JSC／IGOAL 提供の国際宇宙ステーション3Dモデル。ファイル名を変更し、表示時に位置とサイズを調整。"]],
       ["NASA／Matthew J. Garcia 提供的 TESS 3D 模型。檔案已重新命名，展示時置中與縮放。", ["TESS 3D model provided by NASA / Matthew J. Garcia. Renamed, then centered and scaled for display. ", "NASA／Matthew J. Garcia 提供のTESS 3Dモデル。ファイル名を変更し、表示時に位置とサイズを調整。"]],
       ["NASA 發布的哈伯望遠鏡模型。已重新命名。", ["Hubble model published by NASA. The file was renamed. ", "NASA が公開したハッブル望遠鏡のモデル。ファイル名を変更しました。"]],
@@ -159,96 +883,328 @@
       ["NASA 歷史照片，1971 年 12 月先鋒十號於組裝最後階段，美國公有領域。保留原檔名。", ["Historical NASA photograph of Pioneer 10 in final construction (December 1971). Public domain in the United States. Original filename retained. ", "1971年12月の最終組立段階におけるパイオニア10号の NASA 記録写真。米国でパブリックドメイン。元のファイル名を使用。"]],
       ["NASA 歷史照片，1973 年 4 月發射前待裝整流罩的先鋒十一號，美國公有領域。保留原檔名。", ["Historical NASA photograph of Pioneer 11 prior to shroud installation (April 1973). Public domain in the United States. Original filename retained. ", "1973年4月の打上げ前、フェアリング装着待ちのパイオニア11号の NASA 記録写真。米国でパブリックドメイン。元のファイル名を使用。"]],
       ["NASA／美國國家太空科學資料中心（NSSDC）先鋒一號衛星照片，美國公有領域。保留原檔名。", ["Photograph of the Vanguard 1 satellite by NASA / NSSDC. Public domain in the United States. Original filename retained. ", "NASA／NSSDC によるヴァンガード1号衛星の写真。米国でパブリックドメイン。元のファイル名を使用。"]],
+      ["Bilawal Sidhu（God's Eye View）以原創腳本生成的天宮空間站 T 字構型 3D 模型，", ["Original procedural 3D model of the Tiangong T-configuration space station by Bilawal Sidhu (God's Eye View), ", "Bilawal Sidhu（God's Eye View）がオリジナルスクリプトで生成した天宮宇宙ステーションT字構成の3Dモデル、"]],
+      ["（Copyright (c) 2026 Bilawal Sidhu）。保留原檔名。", [" (Copyright (c) 2026 Bilawal Sidhu). Original filename retained. ", "（Copyright (c) 2026 Bilawal Sidhu）。元のファイル名を使用。"]],
+      ["原始模型", ["Original model", "元のモデル"]],
+      ["授權說明", ["License notes", "ライセンス情報"]],
     ]);
-    const cards = [];
-    const cardsByName = new Map();
-    const modelIcon = './solar-system-assets/model-3d.svg';
+
+    const languagePicker = document.querySelector('#language');
+    const sectionsContainer = document.querySelector('#sectionsContainer');
+    const filterTabs = document.querySelector('#filterTabs');
+    const searchInput = document.querySelector('#searchInput');
+    const statsRow = document.querySelector('#statsRow');
+    const emptyState = document.querySelector('#emptyState');
+    const lightbox = document.querySelector('#lightbox');
+    const lightboxTitle = document.querySelector('#lightboxTitle');
+    const lightboxImg = document.querySelector('#lightboxImg');
+    const lightboxRaw = document.querySelector('#lightboxRaw');
+    const lightboxClose = document.querySelector('#lightboxClose');
+
+    const modelIcon = './solar-system-assets/icons/model-3d.svg';
     function makeModelIcon() {
-      const image = document.createElement('img');
-      image.src = modelIcon;
-      image.alt = '';
-      return image;
+      const img = document.createElement('img');
+      img.src = modelIcon;
+      img.alt = '';
+      return img;
     }
 
-    // Each description list entry becomes one card. The filename also identifies its local image.
-    for (const title of document.querySelectorAll('dl > dt')) {
+    // Build category sections
+    const sectionMap = new Map();
+    for (const cat of categories) {
+      const sec = document.createElement('section');
+      sec.className = 'category-section';
+      sec.dataset.cat = cat.id;
+
+      const header = document.createElement('div');
+      header.className = 'category-header';
+      const icon = document.createElement('span');
+      icon.className = 'category-icon';
+      icon.setAttribute('aria-hidden', 'true');
+      const iconImg = document.createElement('img');
+      iconImg.src = cat.icon;
+      iconImg.alt = '';
+      icon.append(iconImg);
+      const titleEl = document.createElement('h2');
+      titleEl.className = 'category-title';
+      const subEl = document.createElement('span');
+      subEl.className = 'category-sub';
+      subEl.textContent = cat.code;
+      header.append(icon, titleEl, subEl);
+
+      const grid = document.createElement('dl');
+      grid.className = 'card-grid';
+      sec.append(header, grid);
+      sectionsContainer.append(sec);
+      sectionMap.set(cat.id, { sec, titleEl, grid, cat });
+    }
+
+    // Parse raw semantic entries into categorized cards (merging matching .glb models into parent card)
+    const cards = [];
+    const cardsByName = new Map();
+    let totalFiles = 0;
+    let totalModels = 0;
+
+    for (const title of [...document.querySelectorAll('#assetSource > dt')]) {
       const description = title.nextElementSibling;
       const fileLabel = title.querySelector('code');
       const filename = fileLabel.textContent;
+      const catId = title.dataset.cat || 'probes';
+      const licKey = title.dataset.lic || 'pd';
       const nameNode = title.firstChild;
       const englishName = nameNode.textContent.trim();
-      const existing = cardsByName.get(englishName);
-      const standardName = document.createElement('span');
-      standardName.className = 'standard-name';
-      standardName.lang = 'en';
-      standardName.textContent = englishName;
-      fileLabel.before(standardName);
+      const isModel = filename.endsWith('.glb');
+
+      totalFiles++;
+      if (isModel) totalModels++;
+
       const creditText = [];
       const walker = document.createTreeWalker(description, NodeFilter.SHOW_TEXT);
       while (walker.nextNode()) {
         const node = walker.currentNode;
         creditText.push({ node, original: node.textContent });
       }
-      if (existing && filename.endsWith('.glb')) {
+
+      const existing = cardsByName.get(englishName);
+      if (existing && isModel) {
         const download = document.createElement('a');
         download.className = 'model-download';
         download.href = './solar-system-assets/' + filename.split('/').map(encodeURIComponent).join('/');
         download.download = '';
         download.append(makeModelIcon(), fileLabel);
+
         const details = document.createElement('div');
         details.append(...description.childNodes);
         description.classList.add('related-model');
         description.append(download, details);
         existing.card.append(description);
         existing.creditText.push(...creditText);
+        existing.hasModel = true;
+        existing.filenames.push(filename);
+
+        if (!existing.glbBadge) {
+          const glbBadge = document.createElement('span');
+          glbBadge.className = 'badge badge-glb';
+          glbBadge.textContent = '3D GLB';
+          existing.badgeRow.append(glbBadge);
+          existing.glbBadge = glbBadge;
+        }
         title.remove();
         continue;
       }
-      const card = document.createElement('div');
-      card.className = 'credit-card';
-      title.before(card);
-      card.append(title, description);
+
+      const standardName = document.createElement('span');
+      standardName.className = 'standard-name';
+      standardName.lang = 'en';
+      standardName.textContent = englishName;
+      fileLabel.before(standardName);
+
+      const badgeRow = document.createElement('div');
+      badgeRow.className = 'badge-row';
+      const licBadge = document.createElement('span');
+      licBadge.className = 'badge ' + (licenseMeta[licKey]?.cls || 'badge-pd');
+      badgeRow.append(licBadge);
+
+      let glbBadge = null;
+      if (isModel) {
+        glbBadge = document.createElement('span');
+        glbBadge.className = 'badge badge-glb';
+        glbBadge.textContent = '3D GLB';
+        badgeRow.append(glbBadge);
+      }
+
+      const head = document.createElement('div');
+      head.className = 'card-head';
+      head.append(title, badgeRow);
 
       const preview = document.createElement('a');
       preview.className = 'thumbnail';
-      const previewFilename = filename;
-      preview.href = './solar-system-assets/' + previewFilename.split('/').map(encodeURIComponent).join('/');
-      if (previewFilename.endsWith('.glb')) {
+      const assetHref = './solar-system-assets/' + filename.split('/').map(encodeURIComponent).join('/');
+      preview.href = assetHref;
+      let zoomHint = null;
+      if (isModel) {
         preview.classList.add('model-file');
         preview.download = '';
         preview.append(makeModelIcon());
       } else {
         const image = document.createElement('img');
-        image.src = preview.href;
+        image.src = assetHref;
         image.alt = '';
         image.loading = 'lazy';
         image.decoding = 'async';
-        preview.append(image);
+        zoomHint = document.createElement('span');
+        zoomHint.className = 'thumbnail-zoom-hint';
+        preview.append(image, zoomHint);
+        preview.addEventListener('click', (e) => {
+          if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+          e.preventDefault();
+          lightboxTitle.textContent = nameNode.textContent + ' — ' + filename;
+          lightboxImg.src = assetHref;
+          lightboxImg.alt = nameNode.textContent;
+          lightboxRaw.href = assetHref;
+          lightbox.showModal();
+        });
       }
-      title.prepend(preview);
-      const entry = { card, nameNode, englishName, preview, creditText };
+
+      const cardTop = document.createElement('div');
+      cardTop.className = 'card-top';
+      cardTop.append(preview, head);
+
+      const card = document.createElement('div');
+      card.className = 'credit-card';
+      card.append(cardTop, description);
+
+      sectionMap.get(catId).grid.append(card);
+
+      const entry = {
+        card,
+        catId,
+        licKey,
+        licBadge,
+        glbBadge,
+        badgeRow,
+        nameNode,
+        englishName,
+        preview,
+        zoomHint,
+        isModelOnly: isModel,
+        hasModel: isModel,
+        filenames: [filename],
+        creditText
+      };
       cards.push(entry);
       cardsByName.set(englishName, entry);
     }
 
+    lightboxClose.addEventListener('click', () => lightbox.close());
+    lightbox.addEventListener('click', (e) => { if (e.target === lightbox) lightbox.close(); });
+
+    // Filter state
+    let activeFilter = 'all';
+    let currentLang = 'zh-Hant';
+
+    const filterButtons = [];
+    function buildFilterTabs() {
+      filterTabs.innerHTML = '';
+      filterButtons.length = 0;
+      const defs = [
+        { id: 'all', icon: null, count: cards.length },
+        ...categories.map(c => ({ id: c.id, icon: c.icon, count: cards.filter(x => x.catId === c.id).length })),
+        { id: '3d', icon: './solar-system-assets/icons/cube-3d.svg', count: cards.filter(x => x.hasModel).length }
+      ];
+      for (const def of defs) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'filter-tab';
+        btn.dataset.filter = def.id;
+        btn.setAttribute('aria-pressed', String(def.id === activeFilter));
+        if (def.icon) {
+          const ico = document.createElement('img');
+          ico.className = 'tab-icon';
+          ico.src = def.icon;
+          ico.alt = '';
+          ico.setAttribute('aria-hidden', 'true');
+          btn.append(ico);
+        }
+        const label = document.createElement('span');
+        label.className = 'tab-label';
+        const count = document.createElement('span');
+        count.className = 'tab-count';
+        count.textContent = def.count;
+        btn.append(label, count);
+        btn.addEventListener('click', () => {
+          activeFilter = def.id;
+          for (const b of filterButtons) b.btn.setAttribute('aria-pressed', String(b.id === activeFilter));
+          applyFilters();
+        });
+        filterTabs.append(btn);
+        filterButtons.push({ id: def.id, btn, label });
+      }
+    }
+    buildFilterTabs();
+
+    function applyFilters() {
+      const query = searchInput.value.trim().toLowerCase();
+      let visibleTotal = 0;
+
+      for (const { sec, cat } of sectionMap.values()) {
+        let visibleInSection = 0;
+        for (const entry of cards) {
+          if (entry.catId !== cat.id) continue;
+          const matchTab =
+            activeFilter === 'all' ||
+            (activeFilter === '3d' ? entry.hasModel : entry.catId === activeFilter);
+          let matchSearch = true;
+          if (query) {
+            const haystack = [
+              entry.englishName,
+              ...(names[entry.englishName] || []),
+              ...entry.filenames,
+              entry.card.textContent
+            ].join(' ').toLowerCase();
+            matchSearch = haystack.includes(query);
+          }
+          const show = matchTab && matchSearch;
+          entry.card.hidden = !show;
+          if (show) {
+            visibleInSection++;
+            visibleTotal++;
+          }
+        }
+        sec.hidden = visibleInSection === 0;
+      }
+      emptyState.hidden = visibleTotal > 0;
+    }
+
+    searchInput.addEventListener('input', applyFilters);
+
     function showLanguage(language) {
-      const [heading, back, languageLabel, viewImage, siteName] = labels[language];
+      currentLang = language;
+      const t = uiText[language];
       document.documentElement.lang = language;
-      document.title = heading + '｜' + siteName;
-      document.querySelector('h1').textContent = heading;
-      document.querySelector('#backLink').textContent = back;
+      document.title = t.heading + '｜' + t.siteName;
+      document.querySelector('#pageHeading').textContent = t.heading;
+      document.querySelector('#backText').textContent = t.back;
+      document.querySelector('#heroEyebrow').textContent = t.eyebrow;
+      document.querySelector('#heroSub').textContent = t.sub;
+      document.querySelector('#footerNote').textContent = t.footer;
+      document.querySelector('#markdownLink').textContent = t.mdLink;
+      searchInput.placeholder = t.searchPlaceholder;
+      emptyState.textContent = t.empty;
+      lightboxRaw.textContent = t.openRaw;
+      lightboxClose.setAttribute('aria-label', t.close);
       languagePicker.value = language;
-      languagePicker.setAttribute('aria-label', languageLabel);
-      for (const { nameNode, englishName, preview, creditText } of cards) {
-        const translatedNames = names[englishName];
-        const name = language === 'en' ? englishName : translatedNames?.[language === 'ja' ? 1 : 0] ?? englishName;
-        nameNode.textContent = name;
-        preview.setAttribute('aria-label', viewImage + ' · ' + name);
-        for (const { node, original } of creditText) {
+      languagePicker.setAttribute('aria-label', t.languageLabel);
+
+      statsRow.innerHTML =
+        `<span class="stat-pill"><strong>${totalFiles}</strong>${t.statFiles}</span>` +
+        `<span class="stat-pill"><strong>${cards.length}</strong>${t.statSubjects}</span>` +
+        `<span class="stat-pill"><strong>${totalModels}</strong>${t.statModels}</span>`;
+
+      for (const { titleEl, cat } of sectionMap.values()) {
+        titleEl.textContent = cat.titles[language];
+      }
+
+      for (const fb of filterButtons) {
+        if (fb.id === 'all') fb.label.textContent = t.tabAll;
+        else if (fb.id === '3d') fb.label.textContent = t.tab3d;
+        else fb.label.textContent = sectionMap.get(fb.id).cat.titles[language];
+      }
+
+      for (const entry of cards) {
+        const translatedNames = names[entry.englishName];
+        const name = language === 'en' ? entry.englishName : translatedNames?.[language === 'ja' ? 1 : 0] ?? entry.englishName;
+        entry.nameNode.textContent = name;
+        entry.licBadge.textContent = licenseMeta[entry.licKey].labels[language];
+        if (entry.zoomHint) entry.zoomHint.textContent = t.zoomHint;
+        const actionLabel = entry.isModelOnly ? t.downloadModel : t.viewImage;
+        entry.preview.setAttribute('aria-label', actionLabel + ' · ' + name);
+        for (const { node, original } of entry.creditText) {
           const translation = creditTranslations.get(original);
           node.textContent = language === 'zh-Hant' || !translation ? original : translation[language === 'en' ? 0 : 1];
         }
       }
+      applyFilters();
     }
 
     const browserLanguage = (navigator.language || '').split('-')[0];

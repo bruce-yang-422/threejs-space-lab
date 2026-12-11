@@ -10,6 +10,7 @@ Three.js Space Lab · Image Credits and Licenses
 |---|---|---|---|
 | `models/voyager-1-nasa.glb` | NASA／Michael D. Carbajal，[Voyager Probe (B)](https://science.nasa.gov/3d-resources/voyager-probe-b/) | 依 [NASA 媒體使用規範](https://www.nasa.gov/nasa-brand-center/images-and-media/) 署名 | 原檔名 `Voyager Probe (B).glb`。檔案僅重新命名，展示時置中與縮放 |
 | `models/kepler-nasa.glb` | NASA／Brian E. Kumanchik、Christian A. Lopez，[NASA 模型頁](https://science.nasa.gov/3d-resources/kepler-a/) | 依 [NASA 媒體使用規範](https://www.nasa.gov/nasa-brand-center/images-and-media/) 署名 | 原檔名 `Kepler (A).glb`。檔案僅重新命名，展示時置中與縮放 |
+| `models/spitzer-nasa.glb` | NASA／VTAD，[NASA 模型頁](https://science.nasa.gov/resource/spitzer-space-telescope-3d-model/) | 依 [NASA 媒體使用規範](https://www.nasa.gov/nasa-brand-center/images-and-media/) 署名 | 原檔名 `SPITZER.glb`。檔案僅重新命名，展示時置中與縮放 |
 | `models/iss-nasa.glb` | NASA／JSC／IGOAL，[NASA 模型頁](https://science.nasa.gov/3d-resources/international-space-station-iss-d-igoal/) | 依 [NASA 媒體使用規範](https://www.nasa.gov/nasa-brand-center/images-and-media/) 署名 | 原檔名 `International Space Station (ISS) (D) (IGOAL).glb`。檔案僅重新命名，展示時置中與縮放 |
 | `models/tess-nasa.glb` | NASA／Matthew J. Garcia，[NASA 模型頁](https://science.nasa.gov/3d-resources/transiting-exoplanet-survey-satellite-tess-b/) | 依 [NASA 媒體使用規範](https://www.nasa.gov/nasa-brand-center/images-and-media/) 署名 | 原檔名 `Transiting Exoplanet Survey Satellite (TESS) (B).glb`。檔案僅重新命名，展示時置中與縮放 |
 | `models/hubble-nasa.glb` | [NASA Science — Hubble Space Telescope 3D Model](https://science.nasa.gov/resource/hubble-space-telescope-3d-model/) | 依 [NASA 媒體使用規範](https://www.nasa.gov/nasa-brand-center/images-and-media/) 署名 NASA | 原檔名 `Hubble.glb`。檔案僅重新命名，GLB 展示時置中與縮放 |
@@ -29,6 +30,7 @@ Three.js Space Lab · Image Credits and Licenses
 | `Kepler_Space_Telescope_spacecraft_model_1.png` | [NASA 太空船圖庫](https://science.nasa.gov/multimedia/spacecraft-icons/) · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Kepler_Space_Telescope_spacecraft_model_1.png) | NASA 製作；美國公有領域 | 保留原檔名 |
 | `Spitzer_spacecraft_model.png` | [NASA 太空船圖庫](https://science.nasa.gov/multimedia/spacecraft-icons/) · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Spitzer_spacecraft_model.png) | NASA 製作；美國公有領域 | 保留原檔名 |
 | `Vanguard_1.jpg` | NASA／NSSDC，[Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Vanguard_1.jpg) | NASA 製作；美國公有領域 | 保留原檔名 |
+| `models/tiangong.glb` | Bilawal Sidhu（`bilawalsidhu/gods-eye-view`，原創程序化 T 字構型 3D 模型），[原始模型](https://github.com/bilawalsidhu/gods-eye-view/blob/main/public/models/tiangong.glb) | [MIT License](https://github.com/bilawalsidhu/gods-eye-view/blob/main/LICENSE)（Copyright (c) 2026 Bilawal Sidhu） | 保留原檔名 |
 | `mercury-color-2k.jpg` | Solar System Scope Textures（`2k_mercury.jpg`） | CC BY 4.0 | 重新命名 |
 | `earth-color-2k.jpg` | NASA SVS #3702，`flat_earth03.jpg`（Greg Shirah／NASA GSFC；底圖 BMNG） | NASA 製作；美國公有領域（依 NASA 媒體規範建議署名） | 重新命名 |
 | `moon-color-4k.jpg` | NASA SVS #4720 CGI Moon Kit／Wikimedia Commons：`File:Moon_texture.jpg`（Ernie Wright／LRO） | NASA 製作；美國公有領域（`PD-USGov-NASA`） | 重新命名 |
@@ -46,5 +48,6 @@ Three.js Space Lab · Image Credits and Licenses
 - Mercury (`2k_mercury.jpg`) 與 Mars (`2k_mars.jpg`): https://www.solarsystemscope.com/textures/
 - Pluto (`textures/pluto.png`) Stellarium 原始貼圖: https://github.com/Stellarium/stellarium/blob/master/textures/pluto.png
 - Pluto 授權紀錄 Stellarium `CREDITS.md`: https://github.com/Stellarium/stellarium/blob/master/CREDITS.md
+- Tiangong 3D 模型 (`tiangong.glb`): https://github.com/bilawalsidhu/gods-eye-view/blob/main/public/models/tiangong.glb （[LICENSE](https://github.com/bilawalsidhu/gods-eye-view/blob/main/LICENSE) · [DATA_SOURCES.md](https://github.com/bilawalsidhu/gods-eye-view/blob/main/DATA_SOURCES.md)）
 
-本專案所列素材皆已核對為美國公有領域、CC BY 4.0 或與 CC BY 4.0 相容之政府開放資料授權；發布至 GitHub Pages 時請保留本頁與頁面內之署名及來源連結。
+本專案所列素材皆已核對為美國公有領域、MIT、CC BY 4.0、CC BY-SA 4.0 或與 CC BY 4.0 相容之政府開放資料授權；發布至 GitHub Pages 時請保留本頁與頁面內之署名、版權聲明及來源連結。
