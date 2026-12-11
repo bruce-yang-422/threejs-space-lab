@@ -1,4 +1,8 @@
-# 素材來源與授權
+# 太空探索實驗室｜素材來源與授權
+
+Three.js Space Lab · Image Credits and Licenses
+
+[查看附縮圖的授權頁](credits.html)
 
 最後整理日期：2026-12-11
 

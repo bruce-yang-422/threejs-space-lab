@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>素材來源與授權｜互動太陽系</title>
+  <title>素材來源與授權｜太空探索實驗室</title>
   <style>
     :root { color-scheme: dark; }
     body { margin: 0; background: radial-gradient(ellipse at top, #152235, #080d16 42rem); color: #e2eaf4; font: 13px/1.55 system-ui, sans-serif; }
@@ -32,7 +32,7 @@
 <body>
   <main>
     <nav>
-      <a id="backLink" href="./index.html">返回互動太陽系</a>
+      <a id="backLink" href="./index.html">返回太空探索實驗室</a>
       <select id="language" aria-label="頁面語言">
         <option value="zh-Hant" lang="zh-Hant">繁體中文</option>
         <option value="en" lang="en">English</option>
@@ -89,9 +89,9 @@
       'James Webb Space Telescope (JWST)': ['詹姆斯・韋伯太空望遠鏡（JWST）', 'ジェイムズ・ウェッブ宇宙望遠鏡（JWST）']
     };
     const labels = {
-      'zh-Hant': ['素材來源與授權', '返回互動太陽系', '頁面語言', '查看原圖'],
-      en: ['Image Credits and Licenses', 'Back to the Solar System', 'Page language', 'View original image'],
-      ja: ['画像の出典とライセンス', '太陽系モデルに戻る', '表示言語', '元の画像を表示']
+      'zh-Hant': ['素材來源與授權', '返回太空探索實驗室', '頁面語言', '查看原圖', '太空探索實驗室'],
+      en: ['Image Credits and Licenses', 'Back to Three.js Space Lab', 'Page language', 'View original image', 'Three.js Space Lab'],
+      ja: ['画像の出典とライセンス', 'Three.js Space Lab に戻る', '表示言語', '元の画像を表示', 'Three.js Space Lab']
     };
     const languagePicker = document.querySelector('#language');
     const creditTranslations = new Map([
@@ -148,9 +148,9 @@
     }
 
     function showLanguage(language) {
-      const [heading, back, languageLabel, viewImage] = labels[language];
+      const [heading, back, languageLabel, viewImage, siteName] = labels[language];
       document.documentElement.lang = language;
-      document.title = heading;
+      document.title = heading + '｜' + siteName;
       document.querySelector('h1').textContent = heading;
       document.querySelector('#backLink').textContent = back;
       languagePicker.value = language;
