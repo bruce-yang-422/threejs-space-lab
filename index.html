@@ -45,10 +45,6 @@
       <button class="tree-item" data-body="天王星">Uranus 天王星</button><button class="tree-item" data-body="海王星">Neptune 海王星</button>
       <button class="tree-item" data-body="冥王星">Pluto 冥王星（矮行星）</button>
     </div></details>
-    <details open><summary>目前在軌載人飛行器</summary><div class="tree-branch">
-      <button class="tree-item" data-title="聯盟 MS-29" data-en="SOYUZ MS-29" data-desc="目前停靠國際太空站的聯盟號載人太空船，可作為太空人返回地球的救生與運輸載具。">Soyuz MS-29</button>
-      <button class="tree-item" data-title="Crew-13 Dragon" data-en="CREW DRAGON" data-desc="目前停靠國際太空站的 SpaceX 載人龍太空船。">Crew-13 Dragon</button>
-    </div></details>
     <details><summary>太空站</summary><div class="tree-branch">
       <button class="tree-item" data-title="國際太空站" data-en="ISS" data-image="./solar-system-assets/iss-reference-6k.jpg" data-desc="由多國合作建造的近地軌道大型太空站，也是長期微重力科學研究平台。">ISS 國際太空站</button>
       <button class="tree-item" data-title="天宮太空站" data-en="TIANGONG" data-desc="中國建造的模組化載人太空站，由核心艙與實驗艙組成。">Tiangong 天宮</button>
@@ -191,7 +187,7 @@
     function panels(parent,count=2,span=3){const made=[];for(let i=0;i<count;i++){const p=box(span,1.2,.09,matSolar);p.position.x=(i-(count-1)/2)*(span+1);parent.add(p);made.push(p)}return made}
     function dish(parent,r=.8){const d=new THREE.Mesh(new THREE.SphereGeometry(r,32,12,0,Math.PI*2,0,Math.PI/2),matWhite);d.scale.z=.18;d.rotation.x=Math.PI/2;parent.add(d)}
     function clearExhibit(){while(exhibitRoot.children.length>2){const o=exhibitRoot.children[2];exhibitRoot.remove(o)}}
-    const earthOrbitAltitudes={'國際太空站':420,'聯盟 MS-29':420,'Crew-13 Dragon':420,'天宮太空站':390,'哈伯太空望遠鏡':540,'費米伽瑪射線望遠鏡':550,'Landsat 8／9':705,'向日葵 9 號':35786,'GPS Block IIR 衛星':20200};
+    const earthOrbitAltitudes={'國際太空站':420,'天宮太空站':390,'哈伯太空望遠鏡':540,'費米伽瑪射線望遠鏡':550,'Landsat 8／9':705,'向日葵 9 號':35786,'GPS Block IIR 衛星':20200};
     function addEarthOrbitContext(model,title){const altitude=earthOrbitAltitudes[title],earthRadius=10,orbitRadius=earthRadius*(1+altitude/6371);const earth=new THREE.Mesh(new THREE.SphereGeometry(earthRadius,128,96),earthMaterial);earth.rotation.y=Math.PI;exhibitRoot.add(earth);const pts=Array.from({length:256},(_,i)=>{const a=i/256*Math.PI*2;return new THREE.Vector3(Math.cos(a)*orbitRadius,0,Math.sin(a)*orbitRadius)});exhibitRoot.add(new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:0x38bdf8,transparent:true,opacity:.65})));model.position.set(orbitRadius,0,0);const displayScale=Math.max(.12,Math.min(.4,orbitRadius*.012));model.scale.setScalar(displayScale);exhibitRoot.userData={name:title,focusRadius:orbitRadius+4,unitKm:637.1};return exhibitRoot}
     function buildISS(){const g=new THREE.Group();g.userData={name:'國際太空站',focusRadius:11,unitMeters:6};
       // 11 段整合桁架：模型全寬約 18 單位，對應真實約 109 公尺。
@@ -299,7 +295,7 @@
     }
     function stopAutoFocus(){focusTransition=false}
     const missionPositions={
-      '國際太空站':'近地軌道｜高度約 370–460 km｜即時精確位置需 TLE 推算','聯盟 MS-29':'目前停靠 ISS｜近地軌道','Crew-13 Dragon':'目前停靠 ISS｜近地軌道','天宮太空站':'近地軌道｜高度約 390 km','哈伯太空望遠鏡':'近地軌道｜高度約 540 km','詹姆斯・韋伯望遠鏡':'日地 L2 暈軌道｜距地球約 150 萬 km','錢卓拉 X 射線天文台':'地球高橢圓軌道','費米伽瑪射線望遠鏡':'近地軌道｜高度約 550 km','Landsat 8／9':'近極地太陽同步軌道｜高度約 705 km','向日葵 9 號':'地球同步軌道｜高度約 35,786 km','GPS Block IIR 衛星':'中地球軌道｜高度約 20,200 km','航海家一號':'星際空間｜距地球約 259 億 km（2026-12）','新視野號':'古柏帶外側｜距地球約 95 億 km（2026）','先鋒十號':'太陽系逃逸軌道｜已失聯','先鋒十一號':'太陽系逃逸軌道｜已失聯','克卜勒太空望遠鏡':'地球尾隨日心軌道｜已退役','史匹哲太空望遠鏡':'地球尾隨日心軌道｜已退役','先鋒一號衛星':'高橢圓地球軌道｜已失聯'};
+      '國際太空站':'近地軌道｜高度約 370–460 km｜即時精確位置需 TLE 推算','天宮太空站':'近地軌道｜高度約 390 km','哈伯太空望遠鏡':'近地軌道｜高度約 540 km','詹姆斯・韋伯望遠鏡':'日地 L2 暈軌道｜距地球約 150 萬 km','錢卓拉 X 射線天文台':'地球高橢圓軌道','費米伽瑪射線望遠鏡':'近地軌道｜高度約 550 km','Landsat 8／9':'近極地太陽同步軌道｜高度約 705 km','向日葵 9 號':'地球同步軌道｜高度約 35,786 km','GPS Block IIR 衛星':'中地球軌道｜高度約 20,200 km','航海家一號':'星際空間｜距地球約 259 億 km（2026-12）','新視野號':'古柏帶外側｜距地球約 95 億 km（2026）','先鋒十號':'太陽系逃逸軌道｜已失聯','先鋒十一號':'太陽系逃逸軌道｜已失聯','克卜勒太空望遠鏡':'地球尾隨日心軌道｜已退役','史匹哲太空望遠鏡':'地球尾隨日心軌道｜已退役','先鋒一號衛星':'高橢圓地球軌道｜已失聯'};
     function niceScale(v){const p=10**Math.floor(Math.log10(Math.max(v,1e-9))),n=v/p;return(n<2?1:n<5?2:5)*p}
     function updateScale(){const distance=camera.position.distanceTo(controls.target),worldPerPixel=2*distance*Math.tan(THREE.MathUtils.degToRad(camera.fov*.5))/innerHeight;let length=niceScale(worldPerPixel*180),label;if(scaleMode==='earthOrbit'){const km=length*637.1;label=Math.round(km).toLocaleString()+' km';scaleContext.textContent='地球軌道尺度｜載具圖示已放大'}else if(scaleMode==='artifact'){const meters=length*(focus?.userData.unitMeters||1);label=meters>=1000?(meters/1000).toFixed(2)+' km':Math.round(meters)+' m';scaleContext.textContent='載具近距離尺度'}else if(focus?.geometry?.parameters?.radius&&focus.userData.radius){const realKm=parseFloat(String(focus.userData.radius).replace(/,/g,'')),km=length*realKm/focus.geometry.parameters.radius;label=km>=1e6?(km/149597870.7).toFixed(3)+' AU':Math.round(km).toLocaleString()+' km';scaleContext.textContent='所選天體尺度'}else{label=(length/68).toFixed(2)+' AU';scaleContext.textContent='軌道示意尺度'}scaleLabel.textContent='━━ '+label+' ━━'}
     const textureCredits={
