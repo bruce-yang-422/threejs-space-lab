@@ -58,7 +58,7 @@
     <details><summary>著名人造衛星</summary><div class="tree-branch">
       <button class="tree-item" data-title="Landsat 8／9" data-en="LANDSAT 8 / 9" data-desc="目前在軌工作的地球遙測衛星，持續記錄陸地、環境與資源變化。">Landsat 8／9</button>
       <button class="tree-item" data-title="向日葵 9 號" data-en="HIMAWARI-9" data-desc="目前位於地球同步軌道的日本氣象衛星，持續觀測亞太地區天氣。">Himawari-9</button>
-      <button class="tree-item" id="formosatInfo" type="button" aria-haspopup="dialog" aria-controls="formosatDetail">FORMOSAT-5 福爾摩沙衛星五號</button>
+      <button class="tree-item" type="button" data-title="福爾摩沙衛星五號" data-en="FORMOSAT-5" data-desc="臺灣光學遙測衛星。模型以公開概念圖重建外觀，細部構件為示意。">FORMOSAT-5 福爾摩沙衛星五號</button>
       <button class="tree-item" data-title="GPS Block IIR 衛星" data-en="NAVSTAR GPS" data-desc="實際服役的 GPS 導航衛星系列，位於中地球軌道，提供定位、導航與精密授時。">GPS Block IIR</button>
     </div></details>
     <details><summary>現役深空飛行器</summary><div class="tree-branch">
@@ -87,9 +87,8 @@
     <p>在軌概念圖由 Tiouraren（Y.-C. Tsai）創作。<a style="color:#9ac7ee" href="https://commons.wikimedia.org/wiki/File:FORMOSAT-5_in_orbit_(artist_concept).png">Wikimedia Commons</a> · <a style="color:#9ac7ee" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></p>
   </dialog>
   <script>
-    document.querySelector('#formosatInfo').addEventListener('click', event => {
-      event.stopImmediatePropagation();
-      document.querySelector('#formosatDetail').showModal();
+    document.querySelector('#info').addEventListener('click', event => {
+      if (event.target.closest('#formosatReference')) document.querySelector('#formosatDetail').showModal();
     });
   </script>
   <script type="module">
@@ -264,7 +263,61 @@
       model.userData.focusRadius=3.8;
     }
 
+    function buildFormosat(model){
+      const foil=new THREE.MeshStandardMaterial({color:0xc89b39,metalness:.48,roughness:.38,flatShading:true});
+      const silver=new THREE.MeshStandardMaterial({color:0xbac9d7,metalness:.45,roughness:.4});
+      const black=new THREE.MeshStandardMaterial({color:0x101722,roughness:.68});
+      const glass=new THREE.MeshStandardMaterial({color:0x122a42,metalness:.37,roughness:.15});
+      const add=(geometry,material,x,y,z)=>{
+        const mesh=new THREE.Mesh(geometry,material);
+        mesh.position.set(x,y,z);
+        model.add(mesh);
+        return mesh;
+      };
+      add(new THREE.CylinderGeometry(.58,.64,1.22,8),foil,0,0,0);
+      add(new THREE.CylinderGeometry(.45,.58,.20,8),foil,0,.71,0);
+      add(new THREE.CylinderGeometry(.64,.64,.07,8),silver,0,-.59,0);
+      for(let i=0;i<8;i++){
+        const angle=(i+.5)*Math.PI/4;
+        const blanket=add(new THREE.BoxGeometry(.39,.99,.025),foil,Math.sin(angle)*.562,0,Math.cos(angle)*.562);
+        blanket.rotation.y=angle;
+      }
+      // Recessed nadir-facing optical instrument, nested inside a dark baffle.
+      add(new THREE.CylinderGeometry(.52,.54,.19,48,1,true),black,0,-.70,0);
+      add(new THREE.TorusGeometry(.514,.023,10,48),silver,0,-.80,0).rotation.x=Math.PI/2;
+      add(new THREE.CylinderGeometry(.44,.44,.035,48),glass,0,-.648,0);
+      add(new THREE.TorusGeometry(.448,.012,8,48),black,0,-.673,0).rotation.x=Math.PI/2;
+      for(const sign of [-1,1]){
+        const center=sign*.75;
+        add(new THREE.BoxGeometry(.71,.99,.042),silver,center,.10,.60);
+        add(new THREE.BoxGeometry(.675,.952,.013),matSolar,center,.10,.627);
+        const cells=new THREE.InstancedMesh(new THREE.BoxGeometry(.045,.052,.005),matSolar,14*17);
+        const transform=new THREE.Matrix4();
+        for(let row=0;row<17;row++)for(let col=0;col<14;col++){
+          transform.makeTranslation(center+(col-6.5)*.047,.10+(row-8)*.055,.638);
+          const index=row*14+col;
+          cells.setMatrixAt(index,transform);
+          cells.setColorAt(index,new THREE.Color().setHSL(.59+(col%3)*.015,.53,.44+((row*5+col*3)%7)*.035));
+        }
+        model.add(cells);
+        add(new THREE.BoxGeometry(.33,.09,.13),silver,sign*.44,.10,.53);
+        const antenna=add(new THREE.BoxGeometry(.10,.40,.046),silver,sign*.14,.99,-.03);
+        antenna.rotation.z=-sign*.21;
+      }
+      add(new THREE.BoxGeometry(.31,.17,.13),foil,0,.53,.55);
+      add(new THREE.CylinderGeometry(.04,.04,.29,12),silver,.36,.83,-.18).rotation.z=.32;
+      model.rotation.set(-.15,-.32,.10);
+      model.userData.focusRadius=1.42;
+      model.userData.unitMeters=1;
+    }
+
     function buildArtifact(title){clearExhibit();const g=new THREE.Group();g.userData={name:title,focusRadius:5};
+      if(title==='福爾摩沙衛星五號'){
+        buildFormosat(g);
+        exhibitRoot.add(g);
+        exhibitRoot.visible=true;
+        return g;
+      }
       if(/國際太空站/.test(title)){const detailed=buildISS();exhibitRoot.add(detailed);exhibitRoot.visible=true;return detailed}
       if(/天宮/.test(title)){const core=cyl(.68,4.5,matWhite);g.add(core);for(const z of[-1.15,1.15]){const lab=cyl(.55,3.2,matWhite);lab.position.z=z;lab.rotation.y=Math.PI/2;g.add(lab)}panels(g,2,4).forEach((p,i)=>p.position.set(0,i?2.5:-2.5,0));g.userData.focusRadius=5;g.userData.unitMeters=6}
       else if(/太空梭/.test(title)){const body=cyl(.62,5);body.rotation.z=Math.PI/2;g.add(body);const nose=new THREE.Mesh(new THREE.ConeGeometry(.62,1.3,32),matWhite);nose.rotation.z=-Math.PI/2;nose.position.x=3.1;g.add(nose);const wing=box(2.8,.12,4,matWhite);wing.position.x=-.4;g.add(wing);const tail=box(1.5,1.8,.12,matWhite);tail.position.set(-1.8,.9,0);g.add(tail)}
@@ -315,7 +368,7 @@
     addEventListener('pointermove',e=>{pointer.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight*2-1));tip.style.left=e.clientX+'px';tip.style.top=e.clientY+'px'});
     renderer.domElement.addEventListener('click',()=>{const hit=ray.intersectObjects(pickables)[0]?.object;if(!hit)return;setSolarSystemVisible(true);exhibitRoot.visible=false;scaleMode='solar';beginFocus(hit);showInfo(hit)});
     const catalogDetail=document.querySelector('#catalogDetail'),detailImage=catalogDetail.querySelector('img');catalogDetail.querySelector('.close').onclick=()=>catalogDetail.classList.remove('open');addEventListener('keydown',e=>{if(e.key==='Escape')catalogDetail.classList.remove('open')});
-    document.querySelectorAll('.tree-item').forEach(item=>item.addEventListener('click',()=>{document.querySelectorAll('.tree-item.active').forEach(x=>x.classList.remove('active'));item.classList.add('active');catalogDetail.classList.remove('open');if(item.dataset.body){setSolarSystemVisible(true);scaleMode='solar';exhibitRoot.visible=false;const body=pickables.find(x=>x.userData.name===item.dataset.body);if(body){beginFocus(body);showInfo(body)}}else{setSolarSystemVisible(false);const model=buildArtifact(item.dataset.title),isEarthOrbit=Object.hasOwn(earthOrbitAltitudes,item.dataset.title);scaleMode=isEarthOrbit?'earthOrbit':'artifact';beginFocus(isEarthOrbit?addEarthOrbitContext(model,item.dataset.title):model);const position=missionPositions[item.dataset.title]||'位置資料待 JPL Horizons／CelesTrak 星曆確認';info.innerHTML=`<h2>${item.dataset.title}</h2><div class="en">${item.dataset.en}</div><p>${item.dataset.desc}</p><p><strong>現況位置：</strong>${position}</p><p class="hint">${isEarthOrbit?'地球軌道模式｜軌道高度按比例，載具圖示為方便辨識而放大。':'獨立近距離檢視艙｜模型不代表太陽系座標。'} 拖曳旋轉、滾輪縮放，按「全景」返回。</p>`}}));
+    document.querySelectorAll('.tree-item').forEach(item=>item.addEventListener('click',()=>{document.querySelectorAll('.tree-item.active').forEach(x=>x.classList.remove('active'));item.classList.add('active');catalogDetail.classList.remove('open');if(item.dataset.body){setSolarSystemVisible(true);scaleMode='solar';exhibitRoot.visible=false;const body=pickables.find(x=>x.userData.name===item.dataset.body);if(body){beginFocus(body);showInfo(body)}}else{setSolarSystemVisible(false);const model=buildArtifact(item.dataset.title),isEarthOrbit=Object.hasOwn(earthOrbitAltitudes,item.dataset.title);scaleMode=isEarthOrbit?'earthOrbit':'artifact';beginFocus(isEarthOrbit?addEarthOrbitContext(model,item.dataset.title):model);const position=missionPositions[item.dataset.title]||'位置資料待 JPL Horizons／CelesTrak 星曆確認';info.innerHTML=`<h2>${item.dataset.title}</h2><div class="en">${item.dataset.en}</div><p>${item.dataset.desc}</p><p><strong>現況位置：</strong>${position}</p><p class="hint">${isEarthOrbit?'地球軌道模式｜軌道高度按比例，載具圖示為方便辨識而放大。':'獨立近距離檢視艙｜模型不代表太陽系座標。'} 拖曳旋轉、滾輪縮放，按「全景」返回。</p>${item.dataset.title==='福爾摩沙衛星五號'?'<p class="asset-credit"><button type="button" id="formosatReference" aria-haspopup="dialog">查看在軌概念圖與署名</button></p>':''}`}}));
     let timeScale=.6,paused=false,high=true;const speed=document.querySelector('#speed');speed.oninput=()=>{timeScale=+speed.value;document.querySelector('#speedOut').textContent=timeScale.toFixed(1)+'×'};document.querySelector('#pause').onclick=e=>{paused=!paused;e.target.textContent=paused?'繼續':'暫停'};
     function overview(){focus=null;focusTransition=false;trackedValid=false;scaleMode='solar';setSolarSystemVisible(true);exhibitRoot.visible=false;controls.target.set(0,0,0);camera.position.set(0,260,460)}document.querySelector('#overview').onclick=overview;
     document.querySelector('#unfollow').onclick=()=>{focus=null;focusTransition=false;trackedValid=false;info.querySelector('.hint')?.insertAdjacentText('beforeend',' 已解除追蹤。')};
