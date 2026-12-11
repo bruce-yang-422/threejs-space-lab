@@ -28,6 +28,11 @@
     }
     #webbPin { position:fixed; z-index:4; pointer-events:none; padding:4px 8px; border:1px solid #daba65; border-radius:6px; color:#ffe5a0; background:#091321; font-size:11px; transform:translate(8px,-50%); }
     #webbPin::before { content:''; position:absolute; left:-11px; top:50%; transform:translateY(-50%); width:6px; height:6px; border-radius:50%; background:#ffda79; }
+    #lagrangeToggle[aria-pressed="true"] { border-color:#73cce3; background:#16465b; }
+    #lagrangeToggle { grid-column:1/-1; }
+    .lagrange-pin { position:fixed; z-index:3; pointer-events:none; color:#bbedff; background:#071321e8; border:1px solid #67bfd180; border-radius:5px; padding:2px 5px; font-size:11px; transform:translate(5px,-50%); }
+    #lagrangeLegend { grid-column:1/-1; color:#a3cbd9; font-size:10px; }
+    @media(max-width:760px){#tree{bottom:238px}}
   </style>
   <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.171.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.171.0/examples/jsm/"}}</script>
 </head>
@@ -54,6 +59,7 @@
     <details><summary>軌道實驗室與望遠鏡</summary><div class="tree-branch">
       <button class="tree-item" data-title="哈伯太空望遠鏡" data-en="HUBBLE" data-desc="1990 年進入軌道的太空望遠鏡，拍攝大量深空影像並改變現代天文學。">Hubble 哈伯</button>
       <button class="tree-item" data-title="詹姆斯・韋伯望遠鏡" data-en="JWST" data-desc="位於日地 L2 附近的紅外線太空望遠鏡，用於研究早期宇宙、星系與系外行星。">James Webb 韋伯</button>
+      <button class="tree-item" data-title="凌日系外行星巡天衛星" data-en="TESS">TESS 凌日系外行星巡天衛星</button>
       <button class="tree-item" data-title="錢卓拉 X 射線天文台" data-en="CHANDRA" data-desc="以 X 射線觀測黑洞、中子星、超新星遺跡與高能宇宙。">Chandra 錢卓拉</button>
       <button class="tree-item" data-title="費米伽瑪射線望遠鏡" data-en="FERMI" data-desc="觀測伽瑪射線爆發、脈衝星與活躍星系核等高能現象。">Fermi 費米</button>
     </div></details>
@@ -76,7 +82,7 @@
     </div></details>
   </nav>
   <aside id="info" class="glass"><h2>太陽系</h2><div class="en">INTERACTIVE MODEL</div><p>九個行星彼此使用<strong>真實直徑比例</strong>；太陽尺寸與軌道距離為方便觀察的示意比例。</p><p class="hint">點擊左側天體可立即貼近，再自由縮放。</p></aside>
-  <section id="controls" class="glass"><p>時間與鏡頭控制</p><div class="row"><label>公轉速度</label><input id="speed" type="range" min="0" max="3" step="0.05" value="0.6"><span id="speedOut">0.6×</span></div><div class="row"><label>鏡頭距離</label><input id="zoomRange" type="range" min="0" max="100" step="1" value="45"><span id="zoomOut">—</span></div><div class="buttons"><button id="pause">暫停</button><button id="unfollow">解除追蹤</button><button id="overview">全景</button><button id="qualityBtn">效能模式</button></div></section>
+  <section id="controls" class="glass"><p>時間與鏡頭控制</p><div class="row"><label>公轉速度</label><input id="speed" type="range" min="0" max="3" step="0.05" value="0.6"><span id="speedOut">0.6×</span></div><div class="row"><label>鏡頭距離</label><input id="zoomRange" type="range" min="0" max="100" step="1" value="45"><span id="zoomOut">—</span></div><div class="buttons"><button id="pause">暫停</button><button id="unfollow">解除追蹤</button><button id="overview">全景</button><button id="qualityBtn">效能模式</button><button type="button" id="lagrangeToggle" aria-pressed="false" aria-controls="lagrangeLegend">日地拉格朗日點 L1–L5</button><p id="lagrangeLegend" hidden>L1／L2 與地球模型重疊時隱藏</p></div></section>
   <div id="tip"></div><div id="quality">● HIGH QUALITY</div>
   <div id="webbPin" hidden>JWST · L2</div>
   <div id="scaleReadout" class="glass"><div id="scaleLine"></div><span id="scaleLabel">尺度計算中</span><span id="scaleContext">視覺化尺度</span></div>
@@ -152,7 +158,11 @@
     const venusMaterial=new THREE.MeshStandardMaterial({map:venusPhoto,bumpMap:venusPhoto,bumpScale:.006,roughness:.9,metalness:0});
     const uranusPhoto=new THREE.TextureLoader().load('./solar-system-assets/uranus-atmosphere-1k.jpg');
     uranusPhoto.colorSpace=THREE.SRGBColorSpace;uranusPhoto.anisotropy=renderer.capabilities.getMaxAnisotropy();uranusPhoto.wrapS=THREE.RepeatWrapping;
-    const uranusMaterial=new THREE.MeshStandardMaterial({map:uranusPhoto,roughness:.88,metalness:0});
+    const uranusMaterial=new THREE.MeshStandardMaterial({
+      map:uranusPhoto,roughness:.88,metalness:0,
+      // Low-level display fill keeps the cloud texture readable on the night side.
+      emissive:0xffffff,emissiveMap:uranusPhoto,emissiveIntensity:.09
+    });
     const neptunePhoto=new THREE.TextureLoader().load('./solar-system-assets/neptune-atmosphere-1k.jpg');
     neptunePhoto.colorSpace=THREE.SRGBColorSpace;neptunePhoto.anisotropy=renderer.capabilities.getMaxAnisotropy();neptunePhoto.wrapS=THREE.RepeatWrapping;
     const neptuneMaterial=new THREE.MeshStandardMaterial({map:neptunePhoto,roughness:.86,metalness:0});
@@ -190,7 +200,53 @@
     function dish(parent,r=.8){const d=new THREE.Mesh(new THREE.SphereGeometry(r,32,12,0,Math.PI*2,0,Math.PI/2),matWhite);d.scale.z=.18;d.rotation.x=Math.PI/2;parent.add(d)}
     function clearExhibit(){while(exhibitRoot.children.length>2){const o=exhibitRoot.children[2];exhibitRoot.remove(o)}}
     const earthOrbitAltitudes={'國際太空站':420,'天宮太空站':390,'哈伯太空望遠鏡':540,'費米伽瑪射線望遠鏡':550,'Landsat 8／9':705,'向日葵 9 號':35786,'GPS Block IIR 衛星':20200};
-    function addEarthOrbitContext(model,title){const altitude=earthOrbitAltitudes[title],earthRadius=10,orbitRadius=earthRadius*(1+altitude/6371);const earth=new THREE.Mesh(new THREE.SphereGeometry(earthRadius,128,96),earthMaterial);earth.rotation.y=Math.PI;exhibitRoot.add(earth);const pts=Array.from({length:256},(_,i)=>{const a=i/256*Math.PI*2;return new THREE.Vector3(Math.cos(a)*orbitRadius,0,Math.sin(a)*orbitRadius)});exhibitRoot.add(new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:0x38bdf8,transparent:true,opacity:.65})));model.position.set(orbitRadius,0,0);const displayScale=Math.max(.12,Math.min(.4,orbitRadius*.012));model.scale.setScalar(displayScale);exhibitRoot.userData={name:title,focusRadius:orbitRadius+4,unitKm:637.1};return exhibitRoot}
+    const earthOrbitAxis=new THREE.Vector3(1,0,0);
+    function orbitPosition(output,radius,angle,inclination){
+      return output.set(Math.cos(angle)*radius,0,-Math.sin(angle)*radius).applyAxisAngle(earthOrbitAxis,inclination);
+    }
+    function addEarthOrbitContext(model,title){
+      const altitude=earthOrbitAltitudes[title];
+      const earthRadius=10;
+      const orbitRadius=earthRadius*(1+altitude/6371);
+      const inclination=title==='國際太空站'?THREE.MathUtils.degToRad(51.6):0;
+      const earth=new THREE.Mesh(new THREE.SphereGeometry(earthRadius,128,96),earthMaterial);
+      earth.rotation.y=Math.PI;
+      exhibitRoot.add(earth);
+      const points=Array.from({length:256},(_,i)=>orbitPosition(new THREE.Vector3(),orbitRadius,i/256*Math.PI*2,inclination));
+      const track=new THREE.LineLoop(
+        new THREE.BufferGeometry().setFromPoints(points),
+        new THREE.LineBasicMaterial({color:0x38bdf8,transparent:true,opacity:.65})
+      );
+      exhibitRoot.add(track);
+      orbitPosition(model.position,orbitRadius,0,inclination);
+      const preferredScale=Math.max(.12,Math.min(.4,orbitRadius*.012));
+      const localBounds=new THREE.Box3().setFromObject(model);
+      const center=model.getWorldPosition(new THREE.Vector3());
+      const envelope=localBounds.getBoundingSphere(new THREE.Sphere());
+      const extent=envelope.radius+envelope.center.distanceTo(center);
+      // Keep even the furthest part of an enlarged model outside the Earth.
+      const safeScale=extent>0&&Number.isFinite(extent)?(orbitRadius-earthRadius)*.82/extent:preferredScale;
+      model.scale.setScalar(Math.min(preferredScale,safeScale));
+      exhibitRoot.userData={name:title,focusRadius:orbitRadius+4,unitKm:637.1};
+      if(title==='國際太空站'){
+        exhibitRoot.userData.orbit={model,radius:orbitRadius,inclination,angle:0,periodMinutes:92};
+      }
+    }
+    function updateEarthOrbit(dt){
+      const orbit=exhibitRoot.userData.orbit;
+      if(paused||scaleMode!=='earthOrbit'||orbit?.model.parent!==exhibitRoot)return;
+      if(orbit.ellipse){
+        const {a,b,e}=orbit.ellipse;
+        orbit.angle=(orbit.angle+dt*timeScale*Math.PI*2/32)%(Math.PI*2);
+        let anomaly=orbit.angle;
+        for(let i=0;i<5;i++)anomaly-=(anomaly-e*Math.sin(anomaly)-orbit.angle)/(1-e*Math.cos(anomaly));
+        orbit.model.position.set(a*(Math.cos(anomaly)-e),0,-b*Math.sin(anomaly));
+        return;
+      }
+      // One real second at 1× advances two simulated minutes.
+      orbit.angle=(orbit.angle+dt*timeScale*2/orbit.periodMinutes*Math.PI*2)%(Math.PI*2);
+      orbitPosition(orbit.model.position,orbit.radius,orbit.angle,orbit.inclination);
+    }
     function buildISS(){const g=new THREE.Group();g.userData={name:'國際太空站',focusRadius:11,unitMeters:6};
       // 11 段整合桁架：模型全寬約 18 單位，對應真實約 109 公尺。
       for(let i=-5;i<=5;i++){const seg=box(1.58,.22,.26,i%2?matDark:matWhite);seg.position.x=i*1.58;g.add(seg);const brace1=box(.06,.62,.06,matWhite),brace2=brace1.clone();brace1.position.set(i*1.58,.22,0);brace1.rotation.z=.65;brace2.position.set(i*1.58,-.22,0);brace2.rotation.z=-.65;g.add(brace1,brace2)}
@@ -341,8 +397,11 @@
         const wp=new THREE.Vector3();object.getWorldPosition(wp);
         const geometryRadius=object.geometry?.parameters?.radius||object.geometry?.boundingSphere?.radius;
         const radius=object.userData.focusRadius||geometryRadius||2;
-        const distance=framing.distance??Math.max(radius*(scaleMode==='earthOrbit'?2.25:2.9),2);
-        const direction=framing.direction??new THREE.Vector3(.32,.55,1).normalize();
+        const defaultDistance=object.userData.name==='天王星'?radius*3.8:radius*2.9;
+        const distance=framing.distance??Math.max(defaultDistance,2);
+        const direction=framing.direction??(object.userData.name==='天王星'
+          ? sun.getWorldPosition(new THREE.Vector3()).sub(wp).normalize().add(new THREE.Vector3(0,.48,0)).normalize()
+          : new THREE.Vector3(.32,.55,1).normalize());
         controls.target.copy(wp);camera.position.copy(wp).addScaledVector(direction,distance);
         trackedPosition.copy(wp);trackedValid=true;
         camera.updateMatrixWorld(true);controls.update();
@@ -351,9 +410,9 @@
     }
     function stopAutoFocus(){focusTransition=false}
     const missionPositions={
-      '國際太空站':'近地軌道｜高度約 370–460 km｜即時精確位置需 TLE 推算','天宮太空站':'近地軌道｜高度約 390 km','哈伯太空望遠鏡':'近地軌道｜高度約 540 km','詹姆斯・韋伯望遠鏡':'日地 L2 暈軌道｜距地球約 150 萬 km','錢卓拉 X 射線天文台':'地球高橢圓軌道','費米伽瑪射線望遠鏡':'近地軌道｜高度約 550 km','Landsat 8／9':'近極地太陽同步軌道｜高度約 705 km','向日葵 9 號':'地球同步軌道｜高度約 35,786 km','GPS Block IIR 衛星':'中地球軌道｜高度約 20,200 km','航海家一號':'星際空間｜距地球約 259 億 km（2026-12）','新視野號':'古柏帶外側｜距地球約 95 億 km（2026）','先鋒十號':'太陽系逃逸軌道｜已失聯','先鋒十一號':'太陽系逃逸軌道｜已失聯','克卜勒太空望遠鏡':'地球尾隨日心軌道｜已退役','史匹哲太空望遠鏡':'地球尾隨日心軌道｜已退役','先鋒一號衛星':'高橢圓地球軌道｜已失聯'};
+      '國際太空站':'示意近地圓軌道｜高度約 420 km｜傾角 51.6°｜週期約 92 分鐘','天宮太空站':'近地軌道｜高度約 390 km','哈伯太空望遠鏡':'近地軌道｜高度約 540 km','詹姆斯・韋伯望遠鏡':'日地 L2 暈軌道｜距地球約 150 萬 km','錢卓拉 X 射線天文台':'地球高橢圓軌道','費米伽瑪射線望遠鏡':'近地軌道｜高度約 550 km','Landsat 8／9':'近極地太陽同步軌道｜高度約 705 km','向日葵 9 號':'地球同步軌道｜高度約 35,786 km','GPS Block IIR 衛星':'中地球軌道｜高度約 20,200 km','航海家一號':'星際空間｜距地球約 259 億 km（2026-12）','新視野號':'古柏帶外側｜距地球約 95 億 km（2026）','先鋒十號':'太陽系逃逸軌道｜已失聯','先鋒十一號':'太陽系逃逸軌道｜已失聯','克卜勒太空望遠鏡':'地球尾隨日心軌道｜已退役','史匹哲太空望遠鏡':'地球尾隨日心軌道｜已退役','先鋒一號衛星':'高橢圓地球軌道｜已失聯'};
     function niceScale(v){const p=10**Math.floor(Math.log10(Math.max(v,1e-9))),n=v/p;return(n<2?1:n<5?2:5)*p}
-    function updateScale(){const distance=camera.position.distanceTo(controls.target),worldPerPixel=2*distance*Math.tan(THREE.MathUtils.degToRad(camera.fov*.5))/innerHeight;let length=niceScale(worldPerPixel*180),label;if(scaleMode==='earthOrbit'){const km=length*637.1;label=Math.round(km).toLocaleString()+' km';scaleContext.textContent='地球軌道尺度｜載具圖示已放大'}else if(scaleMode==='artifact'){const meters=length*(focus?.userData.unitMeters||1);label=meters>=1000?(meters/1000).toFixed(2)+' km':Math.round(meters)+' m';scaleContext.textContent='載具近距離尺度'}else if(focus?.geometry?.parameters?.radius&&focus.userData.radius){const realKm=parseFloat(String(focus.userData.radius).replace(/,/g,'')),km=length*realKm/focus.geometry.parameters.radius;label=km>=1e6?(km/149597870.7).toFixed(3)+' AU':Math.round(km).toLocaleString()+' km';scaleContext.textContent='所選天體尺度'}else{label=(length/68).toFixed(2)+' AU';scaleContext.textContent='軌道示意尺度'}scaleLabel.textContent='━━ '+label+' ━━'}
+    function updateScale(){const distance=camera.position.distanceTo(controls.target),worldPerPixel=2*distance*Math.tan(THREE.MathUtils.degToRad(camera.fov*.5))/innerHeight;let length=niceScale(worldPerPixel*180),label;if(scaleMode==='earthOrbit'){const km=length*(exhibitRoot.userData.unitKm||637.1);label=Math.round(km).toLocaleString()+' km';scaleContext.textContent='地球軌道尺度｜載具圖示已放大'}else if(scaleMode==='artifact'){const meters=length*(focus?.userData.unitMeters||1);label=meters>=1000?(meters/1000).toFixed(2)+' km':Math.round(meters)+' m';scaleContext.textContent='載具近距離尺度'}else if(focus?.geometry?.parameters?.radius&&focus.userData.radius){const realKm=parseFloat(String(focus.userData.radius).replace(/,/g,'')),km=length*realKm/focus.geometry.parameters.radius;label=km>=1e6?(km/149597870.7).toFixed(3)+' AU':Math.round(km).toLocaleString()+' km';scaleContext.textContent='所選天體尺度'}else{label=(length/68).toFixed(2)+' AU';scaleContext.textContent='軌道示意尺度'}scaleLabel.textContent='━━ '+label+' ━━'}
     const textureCredits={
       太陽:'<a href="https://www.solarsystemscope.com/textures/" target="_blank" rel="noopener">Solar System Scope</a>｜CC BY 4.0',
       金星:'<a href="https://www.solarsystemscope.com/textures/" target="_blank" rel="noopener">Solar System Scope</a>｜CC BY 4.0',
@@ -369,9 +428,80 @@
     };
     function showInfo(object){const d=object.userData,credit=textureCredits[d.name]||'程序化材質／無外部照片';info.innerHTML=`<h2>${d.name}</h2><div class="en">${d.en}</div><p><strong>半徑：</strong>${d.radius}<br><strong>公轉週期：</strong>${d.period}<br><strong>平均溫度：</strong>${d.temp}</p><p class="hint">${d.fact}</p><p class="asset-credit"><strong>影像／貼圖來源：</strong>${credit}</p>`}
     addEventListener('pointermove',e=>{pointer.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight*2-1));tip.style.left=e.clientX+'px';tip.style.top=e.clientY+'px'});
-    renderer.domElement.addEventListener('click',()=>{const hit=ray.intersectObjects(pickables)[0]?.object;if(!hit)return;setSolarSystemVisible(true);exhibitRoot.visible=false;scaleMode='solar';beginFocus(hit);showInfo(hit)});
+    const sceneCanvas=renderer.domElement;
+    let pickGesture=null;
+    sceneCanvas.addEventListener('pointerdown',event=>{
+      if(!event.isPrimary||event.button!==0){pickGesture=null;return}
+      pickGesture={id:event.pointerId,x:event.clientX,y:event.clientY};
+    });
+    sceneCanvas.addEventListener('pointermove',event=>{
+      if(pickGesture?.id===event.pointerId&&Math.hypot(event.clientX-pickGesture.x,event.clientY-pickGesture.y)>5){
+        pickGesture=null;
+      }
+    });
+    sceneCanvas.addEventListener('pointercancel',()=>{pickGesture=null});
+    sceneCanvas.addEventListener('pointerup',event=>{
+      const gesture=pickGesture;
+      pickGesture=null;
+      if(gesture?.id!==event.pointerId||Math.hypot(event.clientX-gesture.x,event.clientY-gesture.y)>5)return;
+      if(scaleMode!=='solar'&&scaleMode!=='webbLocation')return;
+      const bounds=sceneCanvas.getBoundingClientRect();
+      pointer.set((event.clientX-bounds.left)/bounds.width*2-1,1-(event.clientY-bounds.top)/bounds.height*2);
+      camera.updateMatrixWorld();
+      ray.setFromCamera(pointer,camera);
+      const hit=ray.intersectObjects(pickables)[0]?.object;
+      if(!hit||hit===focus)return;
+      setSolarSystemVisible(true);
+      exhibitRoot.visible=false;
+      scaleMode='solar';
+      beginFocus(hit);
+      showInfo(hit);
+    });
     const catalogDetail=document.querySelector('#catalogDetail'),detailImage=catalogDetail.querySelector('img');catalogDetail.querySelector('.close').onclick=()=>catalogDetail.classList.remove('open');addEventListener('keydown',e=>{if(e.key==='Escape')catalogDetail.classList.remove('open')});
-    document.querySelectorAll('.tree-item').forEach(item=>item.addEventListener('click',()=>{document.querySelectorAll('.tree-item.active').forEach(x=>x.classList.remove('active'));item.classList.add('active');catalogDetail.classList.remove('open');if(item.dataset.en==='JWST'){showWebbLocation();return}if(item.dataset.body){setSolarSystemVisible(true);scaleMode='solar';exhibitRoot.visible=false;const body=pickables.find(x=>x.userData.name===item.dataset.body);if(body){beginFocus(body);showInfo(body)}}else{setSolarSystemVisible(false);const model=buildArtifact(item.dataset.title),isEarthOrbit=Object.hasOwn(earthOrbitAltitudes,item.dataset.title);scaleMode=isEarthOrbit?'earthOrbit':'artifact';if(isEarthOrbit)addEarthOrbitContext(model,item.dataset.title);beginFocus(model,isEarthOrbit?{distance:exhibitRoot.userData.focusRadius*2.25}:{});const position=missionPositions[item.dataset.title]||'位置資料待 JPL Horizons／CelesTrak 星曆確認';info.innerHTML=`<h2>${item.dataset.title}</h2><div class="en">${item.dataset.en}</div><p>${item.dataset.desc}</p><p><strong>現況位置：</strong>${position}</p><p class="hint">${isEarthOrbit?'地球軌道模式｜軌道高度按比例，載具圖示為方便辨識而放大。':'獨立近距離檢視艙｜模型不代表太陽系座標。'} 拖曳旋轉、滾輪縮放，按「全景」返回。</p>${item.dataset.title==='福爾摩沙衛星五號'?'<p class="asset-credit"><button type="button" id="formosatReference" aria-haspopup="dialog">查看在軌概念圖與署名</button></p>':''}`}}));
+    const spacecraftReferences={
+      '先鋒十號':'Pioneer_10_Construction.jpg',
+      '先鋒十一號':'Pioneer_11_prior_to_launch.jpg',
+      '克卜勒太空望遠鏡':'Kepler_Space_Telescope_spacecraft_model_1.png',
+      '史匹哲太空望遠鏡':'Spitzer_spacecraft_model.png',
+      '先鋒一號衛星':'Vanguard_1.jpg'
+    };
+    function addSpacecraftReference(title){
+      const filename=spacecraftReferences[title];
+      if(!filename)return;
+      const credit=document.createElement('p');
+      credit.className='asset-credit';
+      const image=document.createElement('a');
+      image.href='./solar-system-assets/'+encodeURIComponent(filename);
+      image.textContent='查看參考影像';
+      const attribution=document.createElement('a');
+      attribution.href='./credits.html';
+      attribution.textContent='NASA 來源與授權';
+      credit.append(image,' · ',attribution);
+      info.append(credit);
+    }
+    document.querySelectorAll('.tree-item').forEach(item=>item.addEventListener('click',()=>{document.querySelectorAll('.tree-item.active').forEach(x=>x.classList.remove('active'));item.classList.add('active');catalogDetail.classList.remove('open');if(item.dataset.en==='VOYAGER 1'){showNasaMissionModel('voyager');return}if(item.dataset.en==='KEPLER'){showNasaMissionModel('kepler');return}if(item.dataset.en==='TESS'){showTessOrbit();return}if(item.dataset.en==='JWST'){showWebbLocation();return}if(item.dataset.body){setSolarSystemVisible(true);scaleMode='solar';exhibitRoot.visible=false;const body=pickables.find(x=>x.userData.name===item.dataset.body);if(body){beginFocus(body);showInfo(body)}}else{setSolarSystemVisible(false);const model=buildArtifact(item.dataset.title),isEarthOrbit=Object.hasOwn(earthOrbitAltitudes,item.dataset.title);scaleMode=isEarthOrbit?'earthOrbit':'artifact';if(isEarthOrbit)addEarthOrbitContext(model,item.dataset.title);if(item.dataset.en==='HUBBLE')model.clear();beginFocus(model,isEarthOrbit?{distance:exhibitRoot.userData.focusRadius*2.25}:{});const position=missionPositions[item.dataset.title]||'位置資料待 JPL Horizons／CelesTrak 星曆確認';info.innerHTML=`<h2>${item.dataset.title}</h2><div class="en">${item.dataset.en}</div><p>${item.dataset.desc}</p><p><strong>位置示意：</strong>${position}</p><p class="hint">${isEarthOrbit?'地球軌道模式｜軌道高度按比例，載具圖示為方便辨識而放大。':'獨立近距離檢視艙｜模型不代表太陽系座標。'} 拖曳旋轉、滾輪縮放，按「全景」返回。</p>${item.dataset.title==='福爾摩沙衛星五號'?'<p class="asset-credit"><button type="button" id="formosatReference" aria-haspopup="dialog">查看在軌概念圖與署名</button></p>':''}`;addSpacecraftReference(item.dataset.title);if(item.dataset.en==='ISS')info.insertAdjacentHTML('beforeend','<p class="asset-credit">沿公開軌道參數模擬；1× 時每秒推進 2 分鐘。 <a href="https://eol.jsc.nasa.gov/Tools/orbitTutorial.htm">NASA 軌道資料</a> · <button type="button" data-nasa-model="iss">近看 NASA 3D 模型</button></p>');if(item.dataset.en==='HUBBLE'){info.insertAdjacentHTML('beforeend','<p><button type="button" data-hubble-view="model">近看 NASA 3D 模型</button></p>')}}}));
+
+    function showTessOrbit(){
+      setSolarSystemVisible(false);
+      clearExhibit();
+      exhibitRoot.visible=true;
+      scaleMode='earthOrbit';
+      const earthRadius=1.5;
+      const a=38*earthRadius,e=21/38,b=a*Math.sqrt(1-e*e);
+      const earth=new THREE.Mesh(new THREE.SphereGeometry(earthRadius,64,48),earthMaterial);
+      const target=new THREE.Object3D();
+      target.userData.name='凌日系外行星巡天衛星';
+      target.position.x=a*(1-e);
+      const points=Array.from({length:256},(_,i)=>{
+        const angle=i/256*Math.PI*2;
+        return new THREE.Vector3(a*(Math.cos(angle)-e),0,-b*Math.sin(angle));
+      });
+      const track=new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(points),new THREE.LineBasicMaterial({color:0x38bdf8,transparent:true,opacity:.7}));
+      exhibitRoot.add(earth,target,track);
+      exhibitRoot.userData={unitKm:6371/earthRadius,orbit:{model:target,angle:0,ellipse:{a,b,e}}};
+      beginFocus(target,{distance:Math.min(controls.maxDistance,280/Math.min(camera.aspect,1)),direction:new THREE.Vector3(0,1,.001).normalize()});
+      info.innerHTML='<h2>凌日系外行星巡天衛星</h2><div class="en">TESS</div><p>以四具廣角相機搜尋系外行星凌日。</p><p class="hint">高橢圓地球軌道示意。近地點與遠地點距地心約 17 與 59 個地球半徑，週期約 13.7 天。1× 時 32 秒模擬一圈。</p><p class="asset-credit"><button type="button" data-nasa-model="tess">近看 NASA 3D 模型</button> · <a href="https://heasarc.gsfc.nasa.gov/docs/tess/what-is-tess.html">NASA 軌道資料</a></p>';
+    }
 
     const webbPin=document.querySelector('#webbPin');
     const webbEarth=systems.find(system=>system.name==='地球').mesh;
@@ -379,15 +509,90 @@
     const webbPosition=new THREE.Vector3();
     const webbProjection=new THREE.Vector3();
     const webbTarget=new THREE.Object3D();
+    const earthOrbitRadius=webbEarth.position.x;
+    const lagrangeOffset=earthOrbitRadius*1_500_000/149_597_870.7;
+    function lagrangePointsOverlapEarth(){
+      return lagrangeOffset<=webbEarth.geometry.parameters.radius*webbEarth.scale.x;
+    }
+    const lagrangePoints=[
+      new THREE.Vector3(earthOrbitRadius-lagrangeOffset,0,0),
+      new THREE.Vector3(earthOrbitRadius+lagrangeOffset,0,0),
+      new THREE.Vector3(-earthOrbitRadius,0,0),
+      new THREE.Vector3(earthOrbitRadius*.5,0,-earthOrbitRadius*Math.sqrt(3)/2),
+      new THREE.Vector3(earthOrbitRadius*.5,0,earthOrbitRadius*Math.sqrt(3)/2)
+    ];
+    const earthOrbitPoint=new THREE.Vector3(earthOrbitRadius,0,0);
+    const sunPoint=new THREE.Vector3();
+    const [l1,l2,l3,l4,l5]=lagrangePoints;
+    const lagrangeGeometry=new THREE.BufferGeometry().setFromPoints([
+      l3,l2,sunPoint,l4,l4,earthOrbitPoint,sunPoint,l5,l5,earthOrbitPoint
+    ]);
+    const lagrangeMaterial=new THREE.LineDashedMaterial({
+      color:0x79cdda,transparent:true,opacity:.62,dashSize:2,gapSize:1.35,depthWrite:false
+    });
+    const lagrangeLines=new THREE.LineSegments(lagrangeGeometry,lagrangeMaterial);
+    lagrangeLines.computeLineDistances();
+    lagrangeLines.visible=false;
+    scene.add(lagrangeLines);
+    const lagrangeLabels=lagrangePoints.map((_,index)=>{
+      const label=document.createElement('span');
+      label.className='lagrange-pin';
+      label.textContent='L'+(index+1);
+      label.hidden=true;
+      document.body.append(label);
+      return label;
+    });
+    const lagrangeToggle=document.querySelector('#lagrangeToggle');
+    const lagrangeLegend=document.querySelector('#lagrangeLegend');
+    const lagrangeProjection=new THREE.Vector3();
+    let lagrangeEnabled=false;
+    let webbLagrangeOverride=null;
+    lagrangeToggle.addEventListener('click',()=>{
+      if(scaleMode==='webbLocation'){
+        webbLagrangeOverride=!(webbLagrangeOverride??true);
+      }else{
+        lagrangeEnabled=!lagrangeEnabled;
+        if(lagrangeEnabled)overview();
+      }
+    });
+    function updateLagrangeOverlay(){
+      const visible=scaleMode==='webbLocation'?(webbLagrangeOverride??true):scaleMode==='solar'&&lagrangeEnabled;
+      lagrangeToggle.setAttribute('aria-pressed',String(visible));
+      lagrangeLegend.hidden=!visible;
+      lagrangeLines.visible=visible;
+      if(visible){
+        webbEarth.getWorldPosition(webbEarthPosition);
+        lagrangeLines.rotation.y=Math.atan2(-webbEarthPosition.z,webbEarthPosition.x);
+        lagrangeLines.updateMatrixWorld(true);
+        camera.updateMatrixWorld();
+      }
+      lagrangeLabels.forEach((label,index)=>{
+        if(!visible||(index<2&&lagrangePointsOverlapEarth())||(scaleMode==='webbLocation'&&index===1)){label.hidden=true;return}
+        lagrangeProjection.copy(lagrangePoints[index]).applyMatrix4(lagrangeLines.matrixWorld).project(camera);
+        label.hidden=Math.abs(lagrangeProjection.x)>1||Math.abs(lagrangeProjection.y)>1||Math.abs(lagrangeProjection.z)>1;
+        label.style.left=((lagrangeProjection.x+1)*innerWidth/2)+'px';
+        label.style.top=((1-lagrangeProjection.y)*innerHeight/2)+'px';
+      });
+    }
     function syncWebbTarget(){
       webbEarth.getWorldPosition(webbEarthPosition);
-      webbPosition.copy(webbEarthPosition).multiplyScalar(1+7/webbEarthPosition.length());
+      webbPosition.copy(webbEarthPosition).multiplyScalar(1+lagrangeOffset/webbEarthPosition.length());
       webbTarget.position.copy(webbPosition);
     }
     function updateWebbPin(){
-      if(scaleMode!=='webbLocation'){webbPin.hidden=true;return}
+      if(scaleMode==='webbLocation'){
+        if(lagrangePointsOverlapEarth()){webbPin.hidden=true;return}
+        webbPin.textContent='JWST · L2';
+        webbProjection.copy(webbPosition);
+      }else if(scaleMode==='earthOrbit'&&['哈伯太空望遠鏡','凌日系外行星巡天衛星'].includes(focus?.userData.name)){
+        webbPin.textContent=focus.userData.name==='哈伯太空望遠鏡'?'HST':'TESS';
+        focus.getWorldPosition(webbProjection);
+      }else{
+        webbPin.hidden=true;
+        return;
+      }
       camera.updateMatrixWorld();
-      webbProjection.copy(webbPosition).project(camera);
+      webbProjection.project(camera);
       webbPin.hidden=Math.abs(webbProjection.x)>1||Math.abs(webbProjection.y)>1||Math.abs(webbProjection.z)>1;
       webbPin.style.left=((webbProjection.x+1)*innerWidth/2)+'px';
       webbPin.style.top=((1-webbProjection.y)*innerHeight/2)+'px';
@@ -395,21 +600,120 @@
     function showWebbLocation(){
       overview();
       scaleMode='webbLocation';
+      webbLagrangeOverride=null;
       syncWebbTarget();
       const distance=Math.min(controls.maxDistance,190/Math.min(camera.aspect,1));
       beginFocus(webbTarget,{distance,direction:new THREE.Vector3(0,1,.001).normalize()});
-      info.innerHTML='<h2>詹姆斯・韋伯望遠鏡</h2><div class="en">JWST · SUN–EARTH L2</div><p>韋伯繞日地 L2 附近的暈軌道運行。L2 在地球背向太陽的一側，距地球約 150 萬公里。</p><p class="hint">L2 標記與地球間距已放大，位置為示意。</p><p class="asset-credit"><button type="button" data-webb-view="model">近看 3D 模型</button></p>';
+      info.innerHTML='<h2>詹姆斯・韋伯望遠鏡</h2><div class="en">JWST · SUN–EARTH L2</div><p>韋伯繞日地 L2 附近的暈軌道運行。L2 在地球背向太陽的一側，距地球約 150 萬公里。</p><p class="hint">L2 依日地距離比例定位；與地球模型重疊時隱藏標記。</p><p class="asset-credit"><button type="button" data-webb-view="model">近看 3D 模型</button></p>';
     }
-    function showWebbModel(){
+    const telescopeModels=new Map();
+    function loadTelescopeModel(filename,displaySpan){
+      if(telescopeModels.has(filename))return telescopeModels.get(filename);
+      const pending=Promise.all([
+        import('three/addons/loaders/GLTFLoader.js'),
+        import('three/addons/loaders/DRACOLoader.js')
+      ]).then(async ([{GLTFLoader},{DRACOLoader}])=>{
+        const decoder=new DRACOLoader();
+        decoder.setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.171.0/examples/jsm/libs/draco/gltf/');
+        try {
+          const asset=await new GLTFLoader().setDRACOLoader(decoder).loadAsync('./solar-system-assets/models/'+filename);
+          const bounds=new THREE.Box3().setFromObject(asset.scene);
+          const size=bounds.getSize(new THREE.Vector3());
+          const span=Math.max(size.x,size.y,size.z);
+          if(!Number.isFinite(span)||span<=0)throw new Error('Empty telescope model');
+          const center=bounds.getCenter(new THREE.Vector3());
+          const normalized=new THREE.Group();
+          asset.scene.position.sub(center);
+          normalized.add(asset.scene);
+          normalized.scale.setScalar(displaySpan/span);
+          return normalized;
+        } finally {
+          decoder.dispose();
+        }
+      }).catch(error=>{
+        telescopeModels.delete(filename);
+        throw error;
+      });
+      telescopeModels.set(filename,pending);
+      return pending;
+    }
+    async function showWebbModel(){
       setSolarSystemVisible(false);
       scaleMode='artifact';
-      beginFocus(buildArtifact('詹姆斯・韋伯望遠鏡'));
-      info.innerHTML='<h2>詹姆斯・韋伯望遠鏡</h2><div class="en">JWST · 3D MODEL</div><p>拖曳旋轉，使用滾輪或鏡頭距離滑桿縮放。</p><p class="asset-credit"><button type="button" data-webb-view="location">查看日地 L2 位置</button></p>';
+      const target=buildArtifact('詹姆斯・韋伯望遠鏡');
+      beginFocus(target);
+      info.innerHTML='<h2>詹姆斯・韋伯望遠鏡</h2><div class="en">JWST · 3D MODEL</div><p>拖曳旋轉，使用滾輪或鏡頭距離滑桿縮放。</p><p class="hint" role="status">正在載入 NASA 3D 模型…</p><p class="asset-credit"><button type="button" data-webb-view="location">查看日地 L2 位置</button> · <a href="https://science.nasa.gov/3d-resources/james-webb-space-telescope-b/">NASA 模型來源</a></p>';
+      const status=info.querySelector('[role="status"]');
+      try {
+        const model=await loadTelescopeModel('jwst-nasa.glb',6.4);
+        if(!status.isConnected||scaleMode!=='artifact'||!exhibitRoot.visible||target.parent!==exhibitRoot)return;
+        target.clear();
+        target.add(model.clone(true));
+        status.textContent='已載入 NASA 3D 模型。';
+      } catch(error) {
+        console.warn('NASA Webb model could not be loaded',error);
+        if(status.isConnected)status.textContent='NASA 模型載入失敗，目前顯示教學模型。';
+      }
+    }
+    function showHubbleModel(){
+      setSolarSystemVisible(false);
+      scaleMode='artifact';
+      const target=buildArtifact('哈伯太空望遠鏡');
+      beginFocus(target);
+      info.innerHTML='<h2>哈伯太空望遠鏡</h2><div class="en">HST · 3D MODEL</div><p class="hint" role="status">正在載入 NASA 3D 模型…</p><p class="asset-credit"><button type="button" data-hubble-view="orbit">返回地球軌道視角</button> · <a href="https://science.nasa.gov/resource/hubble-space-telescope-3d-model/">NASA 模型來源</a></p>';
+      applyHubbleModel(target,info.querySelector('[role="status"]'),'artifact');
+    }
+    async function applyHubbleModel(target,status,viewMode){
+      try {
+        const model=await loadTelescopeModel('hubble-nasa.glb',7);
+        if(!status.isConnected||scaleMode!==viewMode||!exhibitRoot.visible||target.parent!==exhibitRoot)return;
+        target.clear();
+        target.add(model.clone(true));
+        status.textContent='已載入 NASA 3D 模型。';
+      } catch(error) {
+        console.warn('NASA Hubble model could not be loaded',error);
+        if(status.isConnected)status.textContent='NASA 模型載入失敗，目前顯示教學模型。';
+      }
+    }
+    const nasaMissionModels={
+      voyager:{title:'航海家一號',code:'VOYAGER 1',filename:'voyager-1-nasa.glb',span:5,source:'https://science.nasa.gov/3d-resources/voyager-probe-b/'},
+      kepler:{title:'克卜勒太空望遠鏡',code:'KEPLER',filename:'kepler-nasa.glb',span:4.7,source:'https://science.nasa.gov/3d-resources/kepler-a/'},
+      iss:{title:'國際太空站',code:'ISS',filename:'iss-nasa.glb',span:15,source:'https://science.nasa.gov/3d-resources/international-space-station-iss-d-igoal/'},
+      tess:{title:'凌日系外行星巡天衛星',code:'TESS',filename:'tess-nasa.glb',span:4,source:'https://science.nasa.gov/3d-resources/transiting-exoplanet-survey-satellite-tess-b/'}
+    };
+    async function showNasaMissionModel(key){
+      const {title,code,filename,span,source}=nasaMissionModels[key];
+      setSolarSystemVisible(false);
+      scaleMode='artifact';
+      const target=buildArtifact(title);
+      target.userData.focusRadius=span/2;
+      beginFocus(target);
+      info.innerHTML=`<h2>${title}</h2><div class="en">${code} · 3D MODEL</div>${key==='kepler'?'<p>2018 年退役，仍在地球尾隨日心軌道上。</p>':key==='voyager'?'<p>1977 年發射，飛掠木星與土星後進入星際空間。</p>':''}<p class="hint" role="status">正在載入 NASA 3D 模型…</p><p class="asset-credit">${(key==='kepler'||key==='voyager')?'<button type="button" data-nasa-overview>返回太陽系全景</button>':`<button type="button" data-nasa-orbit="${code}">返回地球軌道視角</button>`} · <a href="${source}">NASA 模型來源</a></p>`;
+      addSpacecraftReference(title);
+      const status=info.querySelector('[role="status"]');
+      try{
+        const model=await loadTelescopeModel(filename,span);
+        if(!status.isConnected||scaleMode!=='artifact'||!exhibitRoot.visible||target.parent!==exhibitRoot)return;
+        target.clear();
+        target.add(model.clone(true));
+        status.textContent='已載入 NASA 3D 模型，幾何尺寸已調整供展示。';
+      }catch(error){
+        console.warn('NASA mission model could not be loaded',error);
+        if(status.isConnected)status.textContent='NASA 模型載入失敗，目前顯示簡化模型。';
+      }
     }
     info.addEventListener('click',event=>{
+      const nasaModel=event.target.closest('[data-nasa-model]')?.dataset.nasaModel;
+      if(nasaModel)showNasaMissionModel(nasaModel);
+      const orbit=event.target.closest('[data-nasa-orbit]')?.dataset.nasaOrbit;
+      if(orbit)document.querySelector('.tree-item[data-en="'+orbit+'"]').click();
+      if(event.target.closest('[data-nasa-overview]'))overview();
       const view=event.target.closest('[data-webb-view]')?.dataset.webbView;
       if(view==='model')showWebbModel();
       if(view==='location')showWebbLocation();
+      const hubbleView=event.target.closest('[data-hubble-view]')?.dataset.hubbleView;
+      if(hubbleView==='model')showHubbleModel();
+      if(hubbleView==='orbit')document.querySelector('.tree-item[data-en="HUBBLE"]').click();
     });
     let timeScale=.6,paused=false,high=true;const speed=document.querySelector('#speed');speed.oninput=()=>{timeScale=+speed.value;document.querySelector('#speedOut').textContent=timeScale.toFixed(1)+'×'};document.querySelector('#pause').onclick=e=>{paused=!paused;e.target.textContent=paused?'繼續':'暫停'};
     function overview(){controls.enablePan=true;focus=null;focusTransition=false;trackedValid=false;scaleMode='solar';setSolarSystemVisible(true);exhibitRoot.visible=false;controls.target.set(0,0,0);camera.position.set(0,260,460)}document.querySelector('#overview').onclick=overview;
@@ -420,9 +724,10 @@
 
     const clock=new THREE.Clock();function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04);controls.update();ray.setFromCamera(pointer,camera);const hit=ray.intersectObjects(pickables)[0]?.object||null;if(hit!==hover){if(hover)hover.scale.setScalar(1);hover=hit;if(hover)hover.scale.setScalar(1.12)}tip.style.display=hover?'block':'none';if(hover)tip.textContent=hover.userData.name;
       if(!paused){sun.rotation.y+=dt*.045;corona.material.rotation+=dt*.008;systems.forEach(s=>{s.pivot.rotation.y+=dt*s.speed*.055*timeScale;s.mesh.rotation.y+=dt*s.spin*11;if(s.moonPivot)s.moonPivot.rotation.y+=dt*.55*timeScale})}
+      updateEarthOrbit(dt);
       if(scaleMode==='webbLocation')syncWebbTarget();
       if(focus){const wp=new THREE.Vector3();focus.getWorldPosition(wp);if(trackedValid){const delta=wp.clone().sub(trackedPosition);camera.position.add(delta);controls.target.add(delta)}const radius=focus.userData.focusRadius||focus.geometry?.boundingSphere?.radius||2;if(focusTransition){controls.target.lerp(wp,.1);const desired=wp.clone().add(new THREE.Vector3(radius*.35,radius*.7,Math.max(6,radius*2.5)));camera.position.lerp(desired,.06);if(camera.position.distanceTo(desired)<.08)focusTransition=false}else controls.target.copy(wp);trackedPosition.copy(wp);trackedValid=true}
-      const currentDistance=camera.position.distanceTo(controls.target),zoomValue=Math.log(currentDistance/controls.minDistance)/Math.log(controls.maxDistance/controls.minDistance)*100;zoomRange.value=THREE.MathUtils.clamp(zoomValue,0,100);zoomOut.textContent=currentDistance<10?currentDistance.toFixed(1):Math.round(currentDistance);updateScale();updateWebbPin();composer.render()};animate();
+      const currentDistance=camera.position.distanceTo(controls.target),zoomValue=Math.log(currentDistance/controls.minDistance)/Math.log(controls.maxDistance/controls.minDistance)*100;zoomRange.value=THREE.MathUtils.clamp(zoomValue,0,100);zoomOut.textContent=currentDistance<10?currentDistance.toFixed(1):Math.round(currentDistance);updateScale();updateWebbPin();updateLagrangeOverlay();composer.render()};animate();
     addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);composer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,high?2.25:1))});
   </script>
 </body></html>
