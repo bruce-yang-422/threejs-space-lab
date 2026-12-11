@@ -219,7 +219,15 @@
       );
       exhibitRoot.add(track);
       orbitPosition(model.position,orbitRadius,0,inclination);
+      fitEarthOrbitModel(model,orbitRadius,earthRadius);
+      exhibitRoot.userData={name:title,focusRadius:orbitRadius+4,unitKm:637.1};
+      if(title==='國際太空站'){
+        exhibitRoot.userData.orbit={model,radius:orbitRadius,earthRadius,inclination,angle:0,periodMinutes:92};
+      }
+    }
+    function fitEarthOrbitModel(model,orbitRadius,earthRadius){
       const preferredScale=Math.max(.12,Math.min(.4,orbitRadius*.012));
+      model.scale.setScalar(1);
       const localBounds=new THREE.Box3().setFromObject(model);
       const center=model.getWorldPosition(new THREE.Vector3());
       const envelope=localBounds.getBoundingSphere(new THREE.Sphere());
@@ -227,10 +235,6 @@
       // Keep even the furthest part of an enlarged model outside the Earth.
       const safeScale=extent>0&&Number.isFinite(extent)?(orbitRadius-earthRadius)*.82/extent:preferredScale;
       model.scale.setScalar(Math.min(preferredScale,safeScale));
-      exhibitRoot.userData={name:title,focusRadius:orbitRadius+4,unitKm:637.1};
-      if(title==='國際太空站'){
-        exhibitRoot.userData.orbit={model,radius:orbitRadius,inclination,angle:0,periodMinutes:92};
-      }
     }
     function updateEarthOrbit(dt){
       const orbit=exhibitRoot.userData.orbit;
@@ -479,7 +483,7 @@
       credit.append(image,' · ',attribution);
       info.append(credit);
     }
-    document.querySelectorAll('.tree-item').forEach(item=>item.addEventListener('click',()=>{document.querySelectorAll('.tree-item.active').forEach(x=>x.classList.remove('active'));item.classList.add('active');catalogDetail.classList.remove('open');if(item.dataset.en==='VOYAGER 1'){showNasaMissionModel('voyager');return}if(item.dataset.en==='KEPLER'){showNasaMissionModel('kepler');return}if(item.dataset.en==='TESS'){showTessOrbit();return}if(item.dataset.en==='JWST'){showWebbLocation();return}if(item.dataset.body){setSolarSystemVisible(true);scaleMode='solar';exhibitRoot.visible=false;const body=pickables.find(x=>x.userData.name===item.dataset.body);if(body){beginFocus(body);showInfo(body)}}else{setSolarSystemVisible(false);const model=buildArtifact(item.dataset.title),isEarthOrbit=Object.hasOwn(earthOrbitAltitudes,item.dataset.title);scaleMode=isEarthOrbit?'earthOrbit':'artifact';if(isEarthOrbit)addEarthOrbitContext(model,item.dataset.title);if(item.dataset.en==='HUBBLE')model.clear();beginFocus(model,isEarthOrbit?{distance:exhibitRoot.userData.focusRadius*2.25}:{});const position=missionPositions[item.dataset.title]||'位置資料待 JPL Horizons／CelesTrak 星曆確認';info.innerHTML=`<h2>${item.dataset.title}</h2><div class="en">${item.dataset.en}</div><p>${item.dataset.desc}</p><p><strong>位置示意：</strong>${position}</p><p class="hint">${isEarthOrbit?'地球軌道模式｜軌道高度按比例，載具圖示為方便辨識而放大。':'獨立近距離檢視艙｜模型不代表太陽系座標。'} 拖曳旋轉、滾輪縮放，按「全景」返回。</p>${item.dataset.title==='福爾摩沙衛星五號'?'<p class="asset-credit"><button type="button" id="formosatReference" aria-haspopup="dialog">查看在軌概念圖與署名</button></p>':''}`;addSpacecraftReference(item.dataset.title);if(item.dataset.en==='ISS')info.insertAdjacentHTML('beforeend','<p class="asset-credit">沿公開軌道參數模擬；1× 時每秒推進 2 分鐘。 <a href="https://eol.jsc.nasa.gov/Tools/orbitTutorial.htm">NASA 軌道資料</a> · <button type="button" data-nasa-model="iss">近看 NASA 3D 模型</button></p>');if(item.dataset.en==='HUBBLE'){info.insertAdjacentHTML('beforeend','<p><button type="button" data-hubble-view="model">近看 NASA 3D 模型</button></p>')}}}));
+    document.querySelectorAll('.tree-item').forEach(item=>item.addEventListener('click',()=>{document.querySelectorAll('.tree-item.active').forEach(x=>x.classList.remove('active'));item.classList.add('active');catalogDetail.classList.remove('open');if(item.dataset.en==='VOYAGER 1'){showNasaMissionModel('voyager');return}if(item.dataset.en==='KEPLER'){showNasaMissionModel('kepler');return}if(item.dataset.en==='TESS'){showTessOrbit();return}if(item.dataset.en==='JWST'){showWebbLocation();return}if(item.dataset.body){setSolarSystemVisible(true);scaleMode='solar';exhibitRoot.visible=false;const body=pickables.find(x=>x.userData.name===item.dataset.body);if(body){beginFocus(body);showInfo(body)}}else{setSolarSystemVisible(false);const model=buildArtifact(item.dataset.title),isEarthOrbit=Object.hasOwn(earthOrbitAltitudes,item.dataset.title);scaleMode=isEarthOrbit?'earthOrbit':'artifact';if(isEarthOrbit)addEarthOrbitContext(model,item.dataset.title);if(item.dataset.en==='HUBBLE')model.clear();beginFocus(model,isEarthOrbit?{distance:exhibitRoot.userData.focusRadius*2.25}:{});const position=missionPositions[item.dataset.title]||'位置資料待 JPL Horizons／CelesTrak 星曆確認';info.innerHTML=`<h2>${item.dataset.title}</h2><div class="en">${item.dataset.en}</div><p>${item.dataset.desc}</p><p><strong>位置示意：</strong>${position}</p><p class="hint">${isEarthOrbit?'地球軌道模式｜軌道高度按比例，載具圖示為方便辨識而放大。':'獨立近距離檢視艙｜模型不代表太陽系座標。'} 拖曳旋轉、滾輪縮放，按「全景」返回。</p>${item.dataset.title==='福爾摩沙衛星五號'?'<p class="asset-credit"><button type="button" id="formosatReference" aria-haspopup="dialog">查看在軌概念圖與署名</button></p>':''}`;addSpacecraftReference(item.dataset.title);if(item.dataset.en==='ISS'){info.insertAdjacentHTML('beforeend','<p class="asset-credit">沿公開軌道參數模擬；1× 時每秒推進 2 分鐘。 <a href="https://eol.jsc.nasa.gov/Tools/orbitTutorial.htm">NASA 軌道資料</a> · <button type="button" data-nasa-model="iss">近看 NASA 3D 模型</button></p><p class="hint" role="status">正在載入 NASA 3D 模型…</p>');applyIssOrbitModel(model,info.querySelector('[role="status"]'))}if(item.dataset.en==='HUBBLE'){info.insertAdjacentHTML('beforeend','<p><button type="button" data-hubble-view="model">近看 NASA 3D 模型</button></p>')}}}));
 
     function showTessOrbit(){
       setSolarSystemVisible(false);
@@ -587,6 +591,9 @@
       }else if(scaleMode==='earthOrbit'&&['哈伯太空望遠鏡','凌日系外行星巡天衛星'].includes(focus?.userData.name)){
         webbPin.textContent=focus.userData.name==='哈伯太空望遠鏡'?'HST':'TESS';
         focus.getWorldPosition(webbProjection);
+      }else if(scaleMode==='earthOrbit'&&exhibitRoot.userData.name==='國際太空站'&&exhibitRoot.userData.orbit?.model.children.length===0){
+        webbPin.textContent='ISS';
+        exhibitRoot.userData.orbit.model.getWorldPosition(webbProjection);
       }else{
         webbPin.hidden=true;
         return;
@@ -681,6 +688,21 @@
       iss:{title:'國際太空站',code:'ISS',filename:'iss-nasa.glb',span:15,source:'https://science.nasa.gov/3d-resources/international-space-station-iss-d-igoal/'},
       tess:{title:'凌日系外行星巡天衛星',code:'TESS',filename:'tess-nasa.glb',span:4,source:'https://science.nasa.gov/3d-resources/transiting-exoplanet-survey-satellite-tess-b/'}
     };
+    async function applyIssOrbitModel(target,status){
+      const orbit=exhibitRoot.userData.orbit;
+      target.clear();
+      try {
+        const {filename,span}=nasaMissionModels.iss;
+        const model=await loadTelescopeModel(filename,span);
+        if(!status.isConnected||!exhibitRoot.visible||scaleMode!=='earthOrbit'||exhibitRoot.userData.orbit!==orbit)return;
+        target.add(model.clone(true));
+        fitEarthOrbitModel(target,orbit.radius,orbit.earthRadius);
+        status.textContent='已載入 NASA 國際太空站模型。';
+      } catch(error) {
+        console.warn('NASA ISS orbit model could not be loaded',error);
+        if(status.isConnected)status.textContent='NASA 模型載入失敗，目前以 ISS 定位點表示。';
+      }
+    }
     async function showNasaMissionModel(key){
       const {title,code,filename,span,source}=nasaMissionModels[key];
       setSolarSystemVisible(false);
