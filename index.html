@@ -26,6 +26,8 @@
     @media (max-width:1180px) {
       #projectAbout { position: static; margin: 0 8px 8px; padding: 7px 0; border: 0; border-bottom: 1px solid #233449; border-radius: 0; background: transparent; box-shadow: none; backdrop-filter: none; }
     }
+    #webbPin { position:fixed; z-index:4; pointer-events:none; padding:4px 8px; border:1px solid #daba65; border-radius:6px; color:#ffe5a0; background:#091321; font-size:11px; transform:translate(8px,-50%); }
+    #webbPin::before { content:''; position:absolute; left:-11px; top:50%; transform:translateY(-50%); width:6px; height:6px; border-radius:50%; background:#ffda79; }
   </style>
   <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.171.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.171.0/examples/jsm/"}}</script>
 </head>
@@ -76,6 +78,7 @@
   <aside id="info" class="glass"><h2>太陽系</h2><div class="en">INTERACTIVE MODEL</div><p>九個行星彼此使用<strong>真實直徑比例</strong>；太陽尺寸與軌道距離為方便觀察的示意比例。</p><p class="hint">點擊左側天體可立即貼近，再自由縮放。</p></aside>
   <section id="controls" class="glass"><p>時間與鏡頭控制</p><div class="row"><label>公轉速度</label><input id="speed" type="range" min="0" max="3" step="0.05" value="0.6"><span id="speedOut">0.6×</span></div><div class="row"><label>鏡頭距離</label><input id="zoomRange" type="range" min="0" max="100" step="1" value="45"><span id="zoomOut">—</span></div><div class="buttons"><button id="pause">暫停</button><button id="unfollow">解除追蹤</button><button id="overview">全景</button><button id="qualityBtn">效能模式</button></div></section>
   <div id="tip"></div><div id="quality">● HIGH QUALITY</div>
+  <div id="webbPin" hidden>JWST · L2</div>
   <div id="scaleReadout" class="glass"><div id="scaleLine"></div><span id="scaleLabel">尺度計算中</span><span id="scaleContext">視覺化尺度</span></div>
   <section id="catalogDetail" class="glass" role="dialog" aria-modal="true"><button class="close" aria-label="關閉">×</button><h2></h2><div class="en"></div><img alt="太空探索資料圖片"><p class="description"></p><span class="mode">資料條目｜尚無 3D 模型</span></section>
 
@@ -368,7 +371,45 @@
     addEventListener('pointermove',e=>{pointer.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight*2-1));tip.style.left=e.clientX+'px';tip.style.top=e.clientY+'px'});
     renderer.domElement.addEventListener('click',()=>{const hit=ray.intersectObjects(pickables)[0]?.object;if(!hit)return;setSolarSystemVisible(true);exhibitRoot.visible=false;scaleMode='solar';beginFocus(hit);showInfo(hit)});
     const catalogDetail=document.querySelector('#catalogDetail'),detailImage=catalogDetail.querySelector('img');catalogDetail.querySelector('.close').onclick=()=>catalogDetail.classList.remove('open');addEventListener('keydown',e=>{if(e.key==='Escape')catalogDetail.classList.remove('open')});
-    document.querySelectorAll('.tree-item').forEach(item=>item.addEventListener('click',()=>{document.querySelectorAll('.tree-item.active').forEach(x=>x.classList.remove('active'));item.classList.add('active');catalogDetail.classList.remove('open');if(item.dataset.body){setSolarSystemVisible(true);scaleMode='solar';exhibitRoot.visible=false;const body=pickables.find(x=>x.userData.name===item.dataset.body);if(body){beginFocus(body);showInfo(body)}}else{setSolarSystemVisible(false);const model=buildArtifact(item.dataset.title),isEarthOrbit=Object.hasOwn(earthOrbitAltitudes,item.dataset.title);scaleMode=isEarthOrbit?'earthOrbit':'artifact';beginFocus(isEarthOrbit?addEarthOrbitContext(model,item.dataset.title):model);const position=missionPositions[item.dataset.title]||'位置資料待 JPL Horizons／CelesTrak 星曆確認';info.innerHTML=`<h2>${item.dataset.title}</h2><div class="en">${item.dataset.en}</div><p>${item.dataset.desc}</p><p><strong>現況位置：</strong>${position}</p><p class="hint">${isEarthOrbit?'地球軌道模式｜軌道高度按比例，載具圖示為方便辨識而放大。':'獨立近距離檢視艙｜模型不代表太陽系座標。'} 拖曳旋轉、滾輪縮放，按「全景」返回。</p>${item.dataset.title==='福爾摩沙衛星五號'?'<p class="asset-credit"><button type="button" id="formosatReference" aria-haspopup="dialog">查看在軌概念圖與署名</button></p>':''}`}}));
+    document.querySelectorAll('.tree-item').forEach(item=>item.addEventListener('click',()=>{document.querySelectorAll('.tree-item.active').forEach(x=>x.classList.remove('active'));item.classList.add('active');catalogDetail.classList.remove('open');if(item.dataset.en==='JWST'){showWebbLocation();return}if(item.dataset.body){setSolarSystemVisible(true);scaleMode='solar';exhibitRoot.visible=false;const body=pickables.find(x=>x.userData.name===item.dataset.body);if(body){beginFocus(body);showInfo(body)}}else{setSolarSystemVisible(false);const model=buildArtifact(item.dataset.title),isEarthOrbit=Object.hasOwn(earthOrbitAltitudes,item.dataset.title);scaleMode=isEarthOrbit?'earthOrbit':'artifact';beginFocus(isEarthOrbit?addEarthOrbitContext(model,item.dataset.title):model);const position=missionPositions[item.dataset.title]||'位置資料待 JPL Horizons／CelesTrak 星曆確認';info.innerHTML=`<h2>${item.dataset.title}</h2><div class="en">${item.dataset.en}</div><p>${item.dataset.desc}</p><p><strong>現況位置：</strong>${position}</p><p class="hint">${isEarthOrbit?'地球軌道模式｜軌道高度按比例，載具圖示為方便辨識而放大。':'獨立近距離檢視艙｜模型不代表太陽系座標。'} 拖曳旋轉、滾輪縮放，按「全景」返回。</p>${item.dataset.title==='福爾摩沙衛星五號'?'<p class="asset-credit"><button type="button" id="formosatReference" aria-haspopup="dialog">查看在軌概念圖與署名</button></p>':''}`}}));
+
+    const webbPin=document.querySelector('#webbPin');
+    const webbEarth=systems.find(system=>system.name==='地球').mesh;
+    const webbEarthPosition=new THREE.Vector3();
+    const webbPosition=new THREE.Vector3();
+    const webbProjection=new THREE.Vector3();
+    function updateWebbPin(){
+      if(scaleMode!=='webbLocation'){webbPin.hidden=true;return}
+      webbEarth.getWorldPosition(webbEarthPosition);
+      // Enlarge the displayed Earth–L2 separation so the marker is legible.
+      webbPosition.copy(webbEarthPosition).multiplyScalar(1+7/webbEarthPosition.length());
+      camera.updateMatrixWorld();
+      webbProjection.copy(webbPosition).project(camera);
+      webbPin.hidden=Math.abs(webbProjection.x)>1||Math.abs(webbProjection.y)>1||Math.abs(webbProjection.z)>1;
+      webbPin.style.left=((webbProjection.x+1)*innerWidth/2)+'px';
+      webbPin.style.top=((1-webbProjection.y)*innerHeight/2)+'px';
+    }
+    function showWebbLocation(){
+      overview();
+      scaleMode='webbLocation';
+      webbEarth.getWorldPosition(webbEarthPosition);
+      controls.target.copy(webbEarthPosition).multiplyScalar(.52);
+      const distance=Math.max(112,65/Math.min(camera.aspect,1));
+      camera.position.copy(controls.target).add(new THREE.Vector3(0,distance,.01));
+      controls.update();
+      info.innerHTML='<h2>詹姆斯・韋伯望遠鏡</h2><div class="en">JWST · SUN–EARTH L2</div><p>韋伯繞日地 L2 附近的暈軌道運行。L2 在地球背向太陽的一側，距地球約 150 萬公里。</p><p class="hint">L2 標記與地球間距已放大，位置為示意。</p><p class="asset-credit"><button type="button" data-webb-view="model">近看 3D 模型</button></p>';
+    }
+    function showWebbModel(){
+      setSolarSystemVisible(false);
+      scaleMode='artifact';
+      beginFocus(buildArtifact('詹姆斯・韋伯望遠鏡'));
+      info.innerHTML='<h2>詹姆斯・韋伯望遠鏡</h2><div class="en">JWST · 3D MODEL</div><p>拖曳旋轉，使用滾輪或鏡頭距離滑桿縮放。</p><p class="asset-credit"><button type="button" data-webb-view="location">查看日地 L2 位置</button></p>';
+    }
+    info.addEventListener('click',event=>{
+      const view=event.target.closest('[data-webb-view]')?.dataset.webbView;
+      if(view==='model')showWebbModel();
+      if(view==='location')showWebbLocation();
+    });
     let timeScale=.6,paused=false,high=true;const speed=document.querySelector('#speed');speed.oninput=()=>{timeScale=+speed.value;document.querySelector('#speedOut').textContent=timeScale.toFixed(1)+'×'};document.querySelector('#pause').onclick=e=>{paused=!paused;e.target.textContent=paused?'繼續':'暫停'};
     function overview(){focus=null;focusTransition=false;trackedValid=false;scaleMode='solar';setSolarSystemVisible(true);exhibitRoot.visible=false;controls.target.set(0,0,0);camera.position.set(0,260,460)}document.querySelector('#overview').onclick=overview;
     document.querySelector('#unfollow').onclick=()=>{focus=null;focusTransition=false;trackedValid=false;info.querySelector('.hint')?.insertAdjacentText('beforeend',' 已解除追蹤。')};
@@ -379,7 +420,7 @@
     const clock=new THREE.Clock();function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04);controls.update();ray.setFromCamera(pointer,camera);const hit=ray.intersectObjects(pickables)[0]?.object||null;if(hit!==hover){if(hover)hover.scale.setScalar(1);hover=hit;if(hover)hover.scale.setScalar(1.12)}tip.style.display=hover?'block':'none';if(hover)tip.textContent=hover.userData.name;
       if(!paused){sun.rotation.y+=dt*.045;corona.material.rotation+=dt*.008;systems.forEach(s=>{s.pivot.rotation.y+=dt*s.speed*.055*timeScale;s.mesh.rotation.y+=dt*s.spin*11;if(s.moonPivot)s.moonPivot.rotation.y+=dt*.55*timeScale})}
       if(focus){const wp=new THREE.Vector3();focus.getWorldPosition(wp);if(trackedValid){const delta=wp.clone().sub(trackedPosition);camera.position.add(delta);controls.target.add(delta)}const radius=focus.userData.focusRadius||focus.geometry?.boundingSphere?.radius||2;if(focusTransition){controls.target.lerp(wp,.1);const desired=wp.clone().add(new THREE.Vector3(radius*.35,radius*.7,Math.max(6,radius*2.5)));camera.position.lerp(desired,.06);if(camera.position.distanceTo(desired)<.08)focusTransition=false}else controls.target.lerp(wp,.22);trackedPosition.copy(wp);trackedValid=true}
-      const currentDistance=camera.position.distanceTo(controls.target),zoomValue=Math.log(currentDistance/controls.minDistance)/Math.log(controls.maxDistance/controls.minDistance)*100;zoomRange.value=THREE.MathUtils.clamp(zoomValue,0,100);zoomOut.textContent=currentDistance<10?currentDistance.toFixed(1):Math.round(currentDistance);updateScale();composer.render()};animate();
+      const currentDistance=camera.position.distanceTo(controls.target),zoomValue=Math.log(currentDistance/controls.minDistance)/Math.log(controls.maxDistance/controls.minDistance)*100;zoomRange.value=THREE.MathUtils.clamp(zoomValue,0,100);zoomOut.textContent=currentDistance<10?currentDistance.toFixed(1):Math.round(currentDistance);updateScale();updateWebbPin();composer.render()};animate();
     addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);composer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,high?2.25:1))});
   </script>
 </body></html>
