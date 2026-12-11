@@ -8,6 +8,7 @@ Three.js Space Lab · Image Credits and Licenses
 
 | 專案檔名 | 來源 | 授權／狀態 | 修改 |
 |---|---|---|---|
+| `FORMOSAT-5_in_orbit_(artist_concept).png` | 福爾摩沙衛星五號在軌概念圖，Tiouraren（Y.-C. Tsai）自行創作，[Wikimedia Commons](https://commons.wikimedia.org/wiki/File:FORMOSAT-5_in_orbit_(artist_concept).png) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | 保留檔名與圖檔 |
 | `sun-color-4k.jpg` | Solar System Scope Textures | CC BY 4.0 | 重新命名、縮放 |
 | `venus-surface-4k.jpg` | Solar System Scope Textures | CC BY 4.0 | 重新命名、縮放 |
 | `jupiter-color-4k.jpg` | Solar System Scope Textures | CC BY 4.0 | 重新命名、縮放 |

@@ -62,6 +62,7 @@
     <details><summary>著名人造衛星</summary><div class="tree-branch">
       <button class="tree-item" data-title="Landsat 8／9" data-en="LANDSAT 8 / 9" data-desc="目前在軌工作的地球遙測衛星，持續記錄陸地、環境與資源變化。">Landsat 8／9</button>
       <button class="tree-item" data-title="向日葵 9 號" data-en="HIMAWARI-9" data-desc="目前位於地球同步軌道的日本氣象衛星，持續觀測亞太地區天氣。">Himawari-9</button>
+      <button class="tree-item" id="formosatInfo" type="button" aria-haspopup="dialog" aria-controls="formosatDetail">FORMOSAT-5 福爾摩沙衛星五號</button>
       <button class="tree-item" data-title="GPS Block IIR 衛星" data-en="NAVSTAR GPS" data-desc="實際服役的 GPS 導航衛星系列，位於中地球軌道，提供定位、導航與精密授時。">GPS Block IIR</button>
     </div></details>
     <details><summary>現役深空飛行器</summary><div class="tree-branch">
@@ -82,6 +83,19 @@
   <div id="scaleReadout" class="glass"><div id="scaleLine"></div><span id="scaleLabel">尺度計算中</span><span id="scaleContext">視覺化尺度</span></div>
   <section id="catalogDetail" class="glass" role="dialog" aria-modal="true"><button class="close" aria-label="關閉">×</button><h2></h2><div class="en"></div><img alt="太空探索資料圖片"><p class="description"></p><span class="mode">資料條目｜尚無 3D 模型</span></section>
 
+  <dialog id="formosatDetail" aria-labelledby="formosatTitle" style="width:min(620px,calc(100% - 32px));max-height:85vh;padding:18px;border:1px solid #31506f;border-radius:14px;background:#0b1526;color:#eaf6ff">
+    <form method="dialog" style="float:right"><button autofocus aria-label="關閉">×</button></form>
+    <h2 id="formosatTitle">福爾摩沙衛星五號</h2>
+    <p lang="en">FORMOSAT-5</p>
+    <img src="./solar-system-assets/FORMOSAT-5_in_orbit_(artist_concept).png" alt="福爾摩沙衛星五號在地球軌道上的概念圖" loading="lazy" style="display:block;width:100%;max-height:50vh;object-fit:contain;margin:12px 0">
+    <p>在軌概念圖由 Tiouraren（Y.-C. Tsai）創作。<a style="color:#9ac7ee" href="https://commons.wikimedia.org/wiki/File:FORMOSAT-5_in_orbit_(artist_concept).png">Wikimedia Commons</a> · <a style="color:#9ac7ee" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></p>
+  </dialog>
+  <script>
+    document.querySelector('#formosatInfo').addEventListener('click', event => {
+      event.stopImmediatePropagation();
+      document.querySelector('#formosatDetail').showModal();
+    });
+  </script>
   <script type="module">
     import * as THREE from 'three';
     import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
