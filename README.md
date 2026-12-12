@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="solar-system-assets/logo.svg" alt="太空探索實驗室 Logo" width="160">
+  <img src="assets/logo.svg" alt="太空探索實驗室 Logo" width="160">
 </p>
 
 <h1 align="center">太空探索實驗室｜Three.js Space Lab</h1>
@@ -83,22 +83,61 @@ python -m http.server 8000
 
 ## 專案結構
 
-| 路徑 | 內容 |
-| --- | --- |
-| [index.html](index.html) | 主頁面：介面、天體與載具資料、軌道計算、Three.js 場景與模型載入 |
-| [credits.html](credits.html) | 素材授權頁，可搜尋、篩選與放大縮圖，支援繁體中文、英文、日文 |
-| [CREDITS.md](CREDITS.md) | 素材來源與授權的文字版 |
-| [solar-system-assets/](solar-system-assets/) | 天體貼圖、載具參考影像與專案 Logo |
-| [solar-system-assets/models/](solar-system-assets/models/) | 太空載具的 GLB 模型 |
-| [solar-system-assets/icons/](solar-system-assets/icons/) | 介面使用的 SVG 圖示 |
-| `.nojekyll` | 讓 GitHub Pages 直接提供靜態檔案，不經 Jekyll 處理 |
+```text
+threejs-space-lab/
+├── index.html
+├── credits.html
+├── styles/
+│   ├── explorer.css
+│   └── credits.css
+├── src/
+│   ├── credits/
+│   │   ├── asset-catalog.js
+│   │   ├── cards.js
+│   │   ├── main.js
+│   │   └── translations.js
+│   └── explorer/
+│       ├── bodies/
+│       │   ├── body-catalog.js
+│       │   ├── materials.js
+│       │   ├── natural-satellites.js
+│       │   ├── orbital-math.js
+│       │   └── solar-system.js
+│       ├── missions/
+│       │   ├── earth-orbit.js
+│       │   ├── exhibit.js
+│       │   ├── mission-catalog.js
+│       │   ├── mission-views.js
+│       │   ├── model-loader.js
+│       │   └── spacecraft-models.js
+│       ├── lagrange.js
+│       ├── main.js
+│       ├── renderer.js
+│       ├── sidebar.js
+│       ├── true-scale.js
+│       └── view-state.js
+├── assets/
+│   ├── textures/
+│   ├── references/
+│   ├── models/
+│   ├── icons/
+│   └── logo.svg
+├── CREDITS.md
+├── README.md
+├── README-en.md
+└── .nojekyll
+```
+
+- [首頁](index.html) 引用 `styles/explorer.css` 和 [探索入口](src/explorer/main.js)。[側邊欄](src/explorer/sidebar.js) 獨立處理搜尋及收合，探索入口連接鏡頭、操作事件與動畫更新。天體資料在 [body-catalog.js](src/explorer/bodies/body-catalog.js)，軌道計算在 [orbital-math.js](src/explorer/bodies/orbital-math.js)，兩種比例的切換在 [true-scale.js](src/explorer/true-scale.js)。
+- 載具選取由 [mission-views.js](src/explorer/missions/mission-views.js) 處理。它依任務切換到軌道或近看視角，透過 [model-loader.js](src/explorer/missions/model-loader.js) 從 `assets/models/` 載入 GLB。
+- [授權頁](credits.html) 引用 `styles/credits.css` 和 [授權頁入口](src/credits/main.js)。[cards.js](src/credits/cards.js) 讀取 [素材清單](src/credits/asset-catalog.js) 建立卡片，介面文字、天體譯名與授權敘述的翻譯放在 [translations.js](src/credits/translations.js)。
 
 ## 部署到 GitHub Pages
 
 1. 在儲存庫的 **Settings → Pages** 中，將來源設為 **Deploy from a branch**。
 2. 選擇 `main` 分支和 `/ (root)` 目錄後儲存。
 
-部署時請保留 `index.html`、`credits.html` 與 `solar-system-assets/` 的相對位置。
+部署時請連同 `src/`、`styles/`、`assets/` 一起發布，保留上方的目錄結構。
 
 ## 素材來源與授權
 
@@ -114,7 +153,7 @@ python -m http.server 8000
 
 月球以外的天然衛星使用站內程序產生的材質，沒有外部素材。逐檔的作者、原始連結和修改紀錄請見 [CREDITS.md](CREDITS.md) 或 [素材授權頁](credits.html)。
 
-新增或替換素材時，請同步更新 `CREDITS.md`、`credits.html` 以及 `index.html` 中的署名與來源連結，記錄原始作品頁、作者、授權和修改內容。
+新增或替換素材時，請更新 `CREDITS.md`、`src/credits/asset-catalog.js` 及對應翻譯。探索頁的貼圖署名位於 `body-catalog.js`，載具來源位於 `mission-catalog.js` 或對應的任務視角。
 
 本儲存庫尚未指定程式碼的授權條款。
 

@@ -1,0 +1,62 @@
+export const missionPositions = {
+  國際太空站: '示意近地圓軌道｜高度約 420 km｜傾角 51.6°｜週期約 92 分鐘',
+  天宮太空站: '近地軌道｜高度約 390 km',
+  哈伯太空望遠鏡: '近地軌道｜高度約 540 km',
+  '詹姆斯・韋伯望遠鏡': '日地 L2 暈軌道｜距地球約 150 萬 km',
+  '錢卓拉 X 射線天文台': '地球高橢圓軌道',
+  費米伽瑪射線望遠鏡: '近地軌道｜高度約 550 km',
+  'Landsat 8／9': '近極地太陽同步軌道｜高度約 705 km',
+  '向日葵 9 號': '地球同步軌道｜高度約 35,786 km',
+  'GPS Block IIR 衛星': '中地球軌道｜高度約 20,200 km',
+  航海家一號: '星際空間｜距地球約 259 億 km（2026-12）',
+  新視野號: '古柏帶外側｜距地球約 95 億 km（2026）',
+  先鋒十號: '太陽系逃逸軌道｜已失聯',
+  先鋒十一號: '太陽系逃逸軌道｜已失聯',
+  克卜勒太空望遠鏡: '地球尾隨日心軌道｜已退役',
+  史匹哲太空望遠鏡: '地球尾隨日心軌道｜已退役',
+  先鋒一號衛星: '高橢圓地球軌道｜已失聯',
+};
+export const spacecraftReferences = {
+  先鋒十號: 'Pioneer_10_Construction.jpg',
+  先鋒十一號: 'Pioneer_11_prior_to_launch.jpg',
+  克卜勒太空望遠鏡: 'Kepler_Space_Telescope_spacecraft_model_1.png',
+  史匹哲太空望遠鏡: 'Spitzer_spacecraft_model.png',
+  先鋒一號衛星: 'Vanguard_1.jpg',
+};
+export const nasaMissionModels = {
+  voyager: {
+    title: '航海家一號',
+    code: 'VOYAGER 1',
+    filename: 'voyager-1-nasa.glb',
+    span: 5,
+    source: 'https://science.nasa.gov/3d-resources/voyager-probe-b/',
+  },
+  kepler: {
+    title: '克卜勒太空望遠鏡',
+    code: 'KEPLER',
+    filename: 'kepler-nasa.glb',
+    span: 4.7,
+    source: 'https://science.nasa.gov/3d-resources/kepler-a/',
+  },
+  spitzer: {
+    title: '史匹哲太空望遠鏡',
+    code: 'SPITZER',
+    filename: 'spitzer-nasa.glb',
+    span: 4.5,
+    source: 'https://science.nasa.gov/resource/spitzer-space-telescope-3d-model/',
+  },
+  iss: {
+    title: '國際太空站',
+    code: 'ISS',
+    filename: 'iss-nasa.glb',
+    span: 15,
+    source: 'https://science.nasa.gov/3d-resources/international-space-station-iss-d-igoal/',
+  },
+  tess: {
+    title: '凌日系外行星巡天衛星',
+    code: 'TESS',
+    filename: 'tess-nasa.glb',
+    span: 4,
+    source: 'https://science.nasa.gov/3d-resources/transiting-exoplanet-survey-satellite-tess-b/',
+  },
+};

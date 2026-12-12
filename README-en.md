@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="solar-system-assets/logo.svg" alt="Three.js Space Lab logo" width="160">
+  <img src="assets/logo.svg" alt="Three.js Space Lab logo" width="160">
 </p>
 
 <h1 align="center">Three.js Space Lab</h1>
@@ -87,22 +87,61 @@ On-screen labels are in Chinese; they're listed here so you can match them up.
 
 ## Project structure
 
-| Path | What's inside |
-| --- | --- |
-| [index.html](index.html) | The main app: UI, body and spacecraft data, orbit math, the Three.js scene and model loading |
-| [credits.html](credits.html) | Searchable, filterable credits page with zoomable thumbnails, in three languages |
-| [CREDITS.md](CREDITS.md) | Plain-text version of the asset credits and licenses |
-| [solar-system-assets/](solar-system-assets/) | Planet textures, spacecraft reference images and the logo |
-| [solar-system-assets/models/](solar-system-assets/models/) | Spacecraft GLB models |
-| [solar-system-assets/icons/](solar-system-assets/icons/) | SVG icons used in the UI |
-| `.nojekyll` | Tells GitHub Pages to serve the files as-is, without Jekyll |
+```text
+threejs-space-lab/
+├── index.html
+├── credits.html
+├── styles/
+│   ├── explorer.css
+│   └── credits.css
+├── src/
+│   ├── credits/
+│   │   ├── asset-catalog.js
+│   │   ├── cards.js
+│   │   ├── main.js
+│   │   └── translations.js
+│   └── explorer/
+│       ├── bodies/
+│       │   ├── body-catalog.js
+│       │   ├── materials.js
+│       │   ├── natural-satellites.js
+│       │   ├── orbital-math.js
+│       │   └── solar-system.js
+│       ├── missions/
+│       │   ├── earth-orbit.js
+│       │   ├── exhibit.js
+│       │   ├── mission-catalog.js
+│       │   ├── mission-views.js
+│       │   ├── model-loader.js
+│       │   └── spacecraft-models.js
+│       ├── lagrange.js
+│       ├── main.js
+│       ├── renderer.js
+│       ├── sidebar.js
+│       ├── true-scale.js
+│       └── view-state.js
+├── assets/
+│   ├── textures/
+│   ├── references/
+│   ├── models/
+│   ├── icons/
+│   └── logo.svg
+├── CREDITS.md
+├── README.md
+├── README-en.md
+└── .nojekyll
+```
+
+- [The explorer](index.html) loads `styles/explorer.css` and [the explorer entry point](src/explorer/main.js), which connects the camera, controls and animation loop. [The sidebar](src/explorer/sidebar.js) handles search and drawer controls independently. Edit [body-catalog.js](src/explorer/bodies/body-catalog.js) for body data, [orbital-math.js](src/explorer/bodies/orbital-math.js) for orbital calculations and [true-scale.js](src/explorer/true-scale.js) for scale switching.
+- [mission-views.js](src/explorer/missions/mission-views.js) handles spacecraft selection and switches between orbit and close-up views. It uses [model-loader.js](src/explorer/missions/model-loader.js) to load GLBs from `assets/models/`.
+- [The credits page](credits.html) loads `styles/credits.css` and [the credits entry point](src/credits/main.js). [cards.js](src/credits/cards.js) renders [the asset catalog](src/credits/asset-catalog.js). [translations.js](src/credits/translations.js) holds translated names, interface labels and attribution text.
 
 ## Deploying to GitHub Pages
 
 1. In your repo, go to **Settings → Pages** and set the source to **Deploy from a branch**.
 2. Pick the `main` branch and the `/ (root)` folder, then click **Save**.
 
-Keep `index.html`, `credits.html` and `solar-system-assets/` together in the same folder layout.
+Publish both HTML pages together with `src/`, `styles/` and `assets/` using the layout above.
 
 ## Credits and licenses
 
@@ -118,7 +157,7 @@ Keep `index.html`, `credits.html` and `solar-system-assets/` together in the sam
 
 Moons other than our own use procedurally generated textures, so no outside assets are involved. For per-file authors, source links and changes, see [CREDITS.md](CREDITS.md) or the [credits page](credits.html).
 
-If you add or swap out an asset, update the credits in `CREDITS.md`, `credits.html` and `index.html` together, noting the original source page, author, license and any changes you made.
+When adding or replacing assets, update `CREDITS.md`, `src/credits/asset-catalog.js` and the corresponding translations. Explorer texture attributions live in `body-catalog.js`. Spacecraft sources are in `mission-catalog.js` or the relevant mission view.
 
 The code itself doesn't have a license yet.
 

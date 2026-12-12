@@ -4,7 +4,9 @@ Three.js Space Lab · Image Credits and Licenses
 
 [查看附縮圖的授權頁](credits.html)
 
-最後整理日期：2026-12-11
+最後整理日期：2026-12-12
+
+下表的專案檔名皆以 [assets/](assets/) 為起點。
 
 | 專案檔名 | 來源 | 授權／狀態 | 修改 |
 |---|---|---|---|
@@ -15,27 +17,27 @@ Three.js Space Lab · Image Credits and Licenses
 | `models/tess-nasa.glb` | NASA／Matthew J. Garcia，[NASA 模型頁](https://science.nasa.gov/3d-resources/transiting-exoplanet-survey-satellite-tess-b/) | 依 [NASA 媒體使用規範](https://www.nasa.gov/nasa-brand-center/images-and-media/) 署名 | 原檔名 `Transiting Exoplanet Survey Satellite (TESS) (B).glb`。檔案僅重新命名，展示時置中與縮放 |
 | `models/hubble-nasa.glb` | [NASA Science — Hubble Space Telescope 3D Model](https://science.nasa.gov/resource/hubble-space-telescope-3d-model/) | 依 [NASA 媒體使用規範](https://www.nasa.gov/nasa-brand-center/images-and-media/) 署名 NASA | 原檔名 `Hubble.glb`。檔案僅重新命名，GLB 展示時置中與縮放 |
 | `models/jwst-nasa.glb` | [NASA Science — James Webb Space Telescope (B)](https://science.nasa.gov/3d-resources/james-webb-space-telescope-b/) | 依 [NASA 媒體使用規範](https://www.nasa.gov/nasa-brand-center/images-and-media/) 署名 NASA | 原檔名 `James Webb Space Telescope (B).glb`。檔案僅重新命名，展示時置中與縮放 |
-| `FORMOSAT-5_in_orbit_(artist_concept).png` | 福爾摩沙衛星五號在軌概念圖，Tiouraren（Y.-C. Tsai）自行創作，[Wikimedia Commons](https://commons.wikimedia.org/wiki/File:FORMOSAT-5_in_orbit_(artist_concept).png) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | 保留檔名與圖檔 |
-| `sun-color-4k.jpg` | Solar System Scope Textures | CC BY 4.0 | 重新命名、縮放 |
-| `venus-surface-4k.jpg` | Solar System Scope Textures | CC BY 4.0 | 重新命名、縮放 |
-| `jupiter-color-4k.jpg` | Solar System Scope Textures | CC BY 4.0 | 重新命名、縮放 |
-| `saturn-color-4k.jpg` | Solar System Scope Textures | CC BY 4.0 | 重新命名、縮放 |
-| `uranus-atmosphere-1k.jpg` | Solar System Scope Textures | CC BY 4.0 | 重新命名、縮放 |
-| `neptune-atmosphere-1k.jpg` | Solar System Scope Textures | CC BY 4.0 | 重新命名、縮放 |
-| `iss-reference-6k.jpg` | NASA／Wikimedia Commons，JSC2021-E-064211 | NASA 製作；美國公有領域 | 裁切版本、重新命名、縮放 |
-| `hubble-reference.jpg` | Ruffnax（STS-125 機組），NASA S125-E-011848 | 美國公有領域 | 由 `HST-SM4.jpeg` 重新命名 |
-| `JWST_spacecraft_model_2.png` | [NASA 太空船圖庫](https://science.nasa.gov/multimedia/spacecraft-icons/) · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:JWST_spacecraft_model_2.png) | NASA 製作；美國公有領域 | 保留原檔名 |
-| `Pioneer_10_Construction.jpg` | NASA（1971-12 先鋒十號組裝實拍），[Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Pioneer_10_Construction.jpg) | NASA 製作；美國公有領域 | 保留原檔名 |
-| `Pioneer_11_prior_to_launch.jpg` | NASA（1973-04 發射前實拍），[Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Pioneer_11_prior_to_launch.jpg) | NASA 製作；美國公有領域 | 保留原檔名 |
-| `Kepler_Space_Telescope_spacecraft_model_1.png` | [NASA 太空船圖庫](https://science.nasa.gov/multimedia/spacecraft-icons/) · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Kepler_Space_Telescope_spacecraft_model_1.png) | NASA 製作；美國公有領域 | 保留原檔名 |
-| `Spitzer_spacecraft_model.png` | [NASA 太空船圖庫](https://science.nasa.gov/multimedia/spacecraft-icons/) · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Spitzer_spacecraft_model.png) | NASA 製作；美國公有領域 | 保留原檔名 |
-| `Vanguard_1.jpg` | NASA／NSSDC，[Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Vanguard_1.jpg) | NASA 製作；美國公有領域 | 保留原檔名 |
+| `references/FORMOSAT-5_in_orbit_(artist_concept).png` | 福爾摩沙衛星五號在軌概念圖，Tiouraren（Y.-C. Tsai）自行創作，[Wikimedia Commons](https://commons.wikimedia.org/wiki/File:FORMOSAT-5_in_orbit_(artist_concept).png) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | 保留檔名與圖檔 |
+| `textures/sun-color-4k.jpg` | Solar System Scope Textures | CC BY 4.0 | 重新命名、縮放 |
+| `textures/venus-surface-4k.jpg` | Solar System Scope Textures | CC BY 4.0 | 重新命名、縮放 |
+| `textures/jupiter-color-4k.jpg` | Solar System Scope Textures | CC BY 4.0 | 重新命名、縮放 |
+| `textures/saturn-color-4k.jpg` | Solar System Scope Textures | CC BY 4.0 | 重新命名、縮放 |
+| `textures/uranus-atmosphere-1k.jpg` | Solar System Scope Textures | CC BY 4.0 | 重新命名、縮放 |
+| `textures/neptune-atmosphere-1k.jpg` | Solar System Scope Textures | CC BY 4.0 | 重新命名、縮放 |
+| `references/iss-reference-6k.jpg` | NASA／Wikimedia Commons，JSC2021-E-064211 | NASA 製作；美國公有領域 | 裁切版本、重新命名、縮放 |
+| `references/hubble-reference.jpg` | Ruffnax（STS-125 機組），NASA S125-E-011848 | 美國公有領域 | 由 `HST-SM4.jpeg` 重新命名 |
+| `references/JWST_spacecraft_model_2.png` | [NASA 太空船圖庫](https://science.nasa.gov/multimedia/spacecraft-icons/) · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:JWST_spacecraft_model_2.png) | NASA 製作；美國公有領域 | 保留原檔名 |
+| `references/Pioneer_10_Construction.jpg` | NASA（1971-12 先鋒十號組裝實拍），[Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Pioneer_10_Construction.jpg) | NASA 製作；美國公有領域 | 保留原檔名 |
+| `references/Pioneer_11_prior_to_launch.jpg` | NASA（1973-04 發射前實拍），[Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Pioneer_11_prior_to_launch.jpg) | NASA 製作；美國公有領域 | 保留原檔名 |
+| `references/Kepler_Space_Telescope_spacecraft_model_1.png` | [NASA 太空船圖庫](https://science.nasa.gov/multimedia/spacecraft-icons/) · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Kepler_Space_Telescope_spacecraft_model_1.png) | NASA 製作；美國公有領域 | 保留原檔名 |
+| `references/Spitzer_spacecraft_model.png` | [NASA 太空船圖庫](https://science.nasa.gov/multimedia/spacecraft-icons/) · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Spitzer_spacecraft_model.png) | NASA 製作；美國公有領域 | 保留原檔名 |
+| `references/Vanguard_1.jpg` | NASA／NSSDC，[Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Vanguard_1.jpg) | NASA 製作；美國公有領域 | 保留原檔名 |
 | `models/tiangong.glb` | Bilawal Sidhu（`bilawalsidhu/gods-eye-view`，原創程序化 T 字構型 3D 模型），[原始模型](https://github.com/bilawalsidhu/gods-eye-view/blob/main/public/models/tiangong.glb) | [MIT License](https://github.com/bilawalsidhu/gods-eye-view/blob/main/LICENSE)（Copyright (c) 2026 Bilawal Sidhu） | 保留原檔名 |
-| `mercury-color-2k.jpg` | Solar System Scope Textures（`2k_mercury.jpg`） | CC BY 4.0 | 重新命名 |
-| `earth-color-2k.jpg` | NASA SVS #3702，`flat_earth03.jpg`（Greg Shirah／NASA GSFC；底圖 BMNG） | NASA 製作；美國公有領域（依 NASA 媒體規範建議署名） | 重新命名 |
-| `moon-color-4k.jpg` | NASA SVS #4720 CGI Moon Kit／Wikimedia Commons：`File:Moon_texture.jpg`（Ernie Wright／LRO） | NASA 製作；美國公有領域（`PD-USGov-NASA`） | 重新命名 |
-| `mars-color-2k.jpg` | Solar System Scope Textures（`2k_mars.jpg`） | CC BY 4.0 | 重新命名 |
-| `pluto-color-512.png` | Stellarium，`textures/pluto.png`（Kexitt 繪製；Oleg Pluton a.k.a. Helleformer 後製） | CC BY 4.0 | 重新命名 |
+| `textures/mercury-color-2k.jpg` | Solar System Scope Textures（`2k_mercury.jpg`） | CC BY 4.0 | 重新命名 |
+| `textures/earth-color-2k.jpg` | NASA SVS #3702，`flat_earth03.jpg`（Greg Shirah／NASA GSFC；底圖 BMNG） | NASA 製作；美國公有領域（依 NASA 媒體規範建議署名） | 重新命名 |
+| `textures/moon-color-4k.jpg` | NASA SVS #4720 CGI Moon Kit／Wikimedia Commons：`File:Moon_texture.jpg`（Ernie Wright／LRO） | NASA 製作；美國公有領域（`PD-USGov-NASA`） | 重新命名 |
+| `textures/mars-color-2k.jpg` | Solar System Scope Textures（`2k_mars.jpg`） | CC BY 4.0 | 重新命名 |
+| `textures/pluto-color-512.png` | Stellarium，`textures/pluto.png`（Kexitt 繪製；Oleg Pluton a.k.a. Helleformer 後製） | CC BY 4.0 | 重新命名 |
 
 來源連結：
 
