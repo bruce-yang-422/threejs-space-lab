@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-Hant">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title>太空探索實驗室｜Three.js Space Lab</title>
   <link rel="icon" type="image/svg+xml" href="./solar-system-assets/logo.svg">
   <meta name="description" content="使用 Three.js 打造的互動式 3D 太空探索網站，可旋轉與縮放觀察太陽系、衛星、太空站和太空望遠鏡。 An interactive 3D space exploration site built with Three.js. Rotate and zoom to explore the Solar System, satellites, space stations, and space telescopes.">
@@ -51,9 +51,14 @@
     #projectAbout a:hover{color:#d8f1ff}
     #projectAbout time{font:500 10px/1 ui-monospace,Consolas,monospace;color:#6b86a3;white-space:nowrap}
     #info{right:16px;top:16px;width:285px;padding:16px}#info h2{font-size:19px;margin:0 0 5px;color:#fde68a}#info .en{font-size:10px;letter-spacing:.18em;color:#64748b;margin-bottom:10px}#info strong{color:#dbeafe}.hint{color:#7dd3fc;margin-top:10px}
+    .info-close{display:none;position:absolute;top:10px;right:10px;width:26px;height:26px;padding:0;border-radius:50%;border:1px solid #93c5fd33;background:#09182ecc;color:#cfe7ff;font-size:16px;line-height:1;align-items:center;justify-content:center}
+    .info-close:hover{background:#163459;border-color:#7dd3fc88}
     #controls{left:50%;bottom:16px;transform:translateX(-50%);padding:11px 14px;width:min(620px,calc(100vw - 760px));min-width:480px;display:grid;grid-template-columns:1fr 1fr;column-gap:18px;align-items:center}
     .controls-head{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:10px}
     .controls-head-right{display:flex;align-items:center;gap:6px}
+    #controlsToggle{display:none;padding:4px 10px;border-radius:999px;border:1px solid #7dd3fc40;background:#0a223dcc;color:#bae6fd;font:600 11px/1.2 inherit}
+    #controlsToggle:hover{background:#143b66}
+    .mobile-dock{display:none}
     .play-status{display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border-radius:999px;border:1px solid #22c55e44;background:#052e1baa;color:#86efac;font:600 11px/1.2 inherit;cursor:pointer;transition:all .18s ease}
     .play-status:hover{background:#094429cc;border-color:#4ade8077}
     .play-status .status-dot{width:6px;height:6px;border-radius:50%;background:#4ade80;box-shadow:0 0 8px #4ade80}
@@ -73,7 +78,35 @@
     #scaleReadout{position:fixed;z-index:7;right:18px;bottom:16px;min-width:285px;padding:9px 14px;text-align:center;pointer-events:none}#scaleLine{position:relative;width:180px;height:9px;margin:0 auto 4px;border-left:2px solid #dbeafe;border-right:2px solid #dbeafe;border-bottom:2px solid #dbeafe}#scaleLabel{font-size:11px;color:#dbeafe}#scaleContext{margin-left:7px;color:#7dd3fc;font-size:10px}
     .credit-list{font-size:10px;line-height:1.45;color:#7890aa;padding:5px 9px 10px}.credit-list div{margin:0 0 7px}.credit-list strong{display:block;color:#b8cbe0}.credit-list a,.asset-credit a{color:#7dd3fc}.credit-list .pending{color:#fbbf24}.asset-credit{margin-top:10px;padding-top:8px;border-top:1px solid #33415588;font-size:10px;color:#829ab5}
     @media(max-width:1180px){#tree{width:280px}#controls{left:308px;right:16px;width:auto;min-width:0;transform:none}#info{width:250px}#scaleReadout{display:none}#quality{bottom:16px}}
-    @media(max-width:760px){#tree{left:12px;right:12px;top:12px;bottom:auto;width:auto;max-height:calc(100vh - 260px)}#info{display:none}#controls{left:12px;right:12px;bottom:12px;width:auto;display:block}#controls>p{margin-bottom:2px}.buttons{grid-template-columns:repeat(2,minmax(0,1fr))}#quality,#scaleReadout{display:none}}
+    @media(pointer:coarse){.kbd-hint{display:none}}
+    @media(max-width:760px){
+      #tree{left:10px;right:10px;top:calc(10px + env(safe-area-inset-top));bottom:auto;width:auto;max-height:calc(100dvh - 88px - env(safe-area-inset-top) - env(safe-area-inset-bottom));z-index:12;border-radius:14px}
+      #title{padding:9px 11px}
+      .brand-logo{width:34px;height:34px;border-radius:9px}
+      h1{font-size:14px;letter-spacing:.05em}
+      .brand-en{font-size:9px;letter-spacing:.12em}
+      .brand-hint{display:none}
+      #treeToggle{width:auto;height:30px;padding:0 10px;gap:4px;font-size:12px;font-weight:600;border-radius:999px}
+      #tree.collapsed #title{border-bottom:0}
+      #info{display:none;left:10px;right:10px;top:calc(68px + env(safe-area-inset-top));width:auto;max-height:34dvh;overflow-y:auto;padding:12px 36px 12px 13px;z-index:8;border-radius:13px}
+      #info.mobile-open{display:block}
+      #info h2{font-size:16px;margin-bottom:3px}
+      #info .en{margin-bottom:6px}
+      .info-close{display:inline-flex}
+      #controls{left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));width:auto;min-width:0;transform:none;padding:9px 11px;display:block;max-height:56dvh;overflow-y:auto;z-index:11;border-radius:14px}
+      #controlsToggle{display:inline-flex;align-items:center;gap:4px}
+      .kbd-hint{display:none}
+      #controls.mobile-collapsed .controls-head,
+      #controls.mobile-collapsed .row,
+      #controls.mobile-collapsed .buttons{display:none}
+      #controls.mobile-collapsed .mobile-dock{display:flex;align-items:center;gap:7px}
+      .mobile-dock button{flex:1;min-height:34px;padding:6px 10px;font-size:12px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:5px;border-radius:9px}
+      .mobile-dock img{width:13px;height:13px;display:block}
+      .mobile-dock .mobile-pause[aria-pressed="true"]{border-color:#fbbf2480;background:linear-gradient(135deg,#452707,#2a1604);color:#fde68a}
+      .mobile-dock .mobile-expand{flex:0 0 auto;padding:6px 12px;background:#0a1f38;border-color:#7dd3fc50;color:#bae6fd}
+      .buttons{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:8px}
+      #quality,#scaleReadout{display:none}
+    }
     #webbPin { position:fixed; z-index:4; pointer-events:none; padding:4px 8px; border:1px solid #daba65; border-radius:6px; color:#ffe5a0; background:#091321; font-size:11px; transform:translate(8px,-50%); }
     #webbPin::before { content:''; position:absolute; left:-11px; top:50%; transform:translateY(-50%); width:6px; height:6px; border-radius:50%; background:#ffda79; }
     #webbPin.webb-callout { transform:translate(28px,-50%); }
@@ -166,7 +199,7 @@
     </footer>
   </nav>
   <aside id="info" class="glass"><h2>太陽系</h2><div class="en">INTERACTIVE MODEL</div><p>九個行星彼此使用<strong>真實直徑比例</strong>；太陽尺寸與軌道距離為方便觀察的示意比例。</p><p class="hint">點擊左側天體可立即貼近，再自由縮放。</p></aside>
-  <section id="controls" class="glass"><div class="controls-head"><p>時間與鏡頭控制</p><div class="controls-head-right"><button type="button" id="playStatus" class="play-status" aria-live="polite" title="切換開始／暫停（空白鍵）"><span class="status-dot" aria-hidden="true"></span><span id="playStatusText">運行中</span></button><kbd class="kbd-hint" title="按空白鍵切換開始／暫停">Space</kbd></div></div><div class="row"><label>公轉速度</label><input id="speed" type="range" min="0" max="3" step="0.05" value="0.6"><span id="speedOut">0.6×</span></div><div class="row"><label>鏡頭距離</label><input id="zoomRange" type="range" min="0" max="100" step="1" value="45"><span id="zoomOut">—</span></div><div class="buttons"><button type="button" id="pause" aria-pressed="false"><img id="pauseIcon" src="./solar-system-assets/icons/pause.svg" alt="" aria-hidden="true"><span id="pauseText">暫停</span></button><button id="unfollow">解除追蹤</button><button id="overview">全景</button><button id="qualityBtn">效能模式</button><button type="button" id="lagrangeToggle" aria-pressed="false" aria-controls="lagrangeLegend">日地拉格朗日點 L1–L5</button><p id="lagrangeLegend" hidden>L1／L2 與地球模型重疊時隱藏</p><label class="scale-switch" for="scaleToggle"><span>真實比例 <span id="scaleModeStatus">關 · 展示比例</span></span><input type="checkbox" role="switch" id="scaleToggle" aria-label="真實比例"></label><p id="physicalEpoch" hidden></p></div></section>
+  <section id="controls" class="glass"><div class="mobile-dock"><button type="button" id="mobilePause" class="mobile-pause" aria-pressed="false"><img id="mobilePauseIcon" src="./solar-system-assets/icons/pause.svg" alt="" aria-hidden="true"><span id="mobilePauseText">暫停</span></button><button type="button" id="mobileOverview">全景</button><button type="button" id="mobileControlsOpen" class="mobile-expand" aria-expanded="false">控制 ▴</button></div><div class="controls-head"><p>時間與鏡頭控制</p><div class="controls-head-right"><button type="button" id="playStatus" class="play-status" aria-live="polite" title="切換開始／暫停（空白鍵）"><span class="status-dot" aria-hidden="true"></span><span id="playStatusText">運行中</span></button><kbd class="kbd-hint" title="按空白鍵切換開始／暫停">Space</kbd><button type="button" id="controlsToggle" aria-expanded="true">收合 ▾</button></div></div><div class="row"><label>公轉速度</label><input id="speed" type="range" min="0" max="3" step="0.05" value="0.6"><span id="speedOut">0.6×</span></div><div class="row"><label>鏡頭距離</label><input id="zoomRange" type="range" min="0" max="100" step="1" value="45"><span id="zoomOut">—</span></div><div class="buttons"><button type="button" id="pause" aria-pressed="false"><img id="pauseIcon" src="./solar-system-assets/icons/pause.svg" alt="" aria-hidden="true"><span id="pauseText">暫停</span></button><button id="unfollow">解除追蹤</button><button id="overview">全景</button><button id="qualityBtn">效能模式</button><button type="button" id="lagrangeToggle" aria-pressed="false" aria-controls="lagrangeLegend">日地拉格朗日點 L1–L5</button><p id="lagrangeLegend" hidden>L1／L2 與地球模型重疊時隱藏</p><label class="scale-switch" for="scaleToggle"><span>真實比例 <span id="scaleModeStatus">關 · 展示比例</span></span><input type="checkbox" role="switch" id="scaleToggle" aria-label="真實比例"></label><p id="physicalEpoch" hidden></p></div></section>
   <div id="tip"></div><div id="quality">● HIGH QUALITY</div>
   <div id="webbPin" hidden>JWST · L2</div>
   <div id="webbEarthPin" class="lagrange-pin" hidden>地球</div>
@@ -190,7 +223,52 @@
       const search = document.querySelector('#treeSearch');
       const totalEl = document.querySelector('#treeTotal');
       const emptyEl = document.querySelector('#treeEmpty');
+      const controlsPanel = document.querySelector('#controls');
+      const controlsToggle = document.querySelector('#controlsToggle');
+      const mobileControlsOpen = document.querySelector('#mobileControlsOpen');
+      const infoPanel = document.querySelector('#info');
+      const mobileMedia = matchMedia('(max-width: 760px)');
       const groups = [...tree.querySelectorAll('.tree-scroll > details')];
+
+      function syncToggleLabel() {
+        const collapsed = tree.classList.contains('collapsed');
+        toggle.setAttribute('aria-expanded', String(!collapsed));
+        toggle.textContent = mobileMedia.matches ? (collapsed ? '目錄 ▾' : '收合 ▴') : (collapsed ? '»' : '«');
+        toggle.setAttribute('aria-label', collapsed ? '展開側邊欄' : '收合側邊欄');
+      }
+
+      function setTreeCollapsed(collapsed) {
+        tree.classList.toggle('collapsed', collapsed);
+        syncToggleLabel();
+        if (!collapsed && mobileMedia.matches) {
+          setControlsCollapsed(true);
+          infoPanel.classList.remove('mobile-open');
+        }
+      }
+
+      function setControlsCollapsed(collapsed) {
+        controlsPanel.classList.toggle('mobile-collapsed', collapsed);
+        controlsToggle.setAttribute('aria-expanded', String(!collapsed));
+        mobileControlsOpen.setAttribute('aria-expanded', String(!collapsed));
+        if (!collapsed && mobileMedia.matches) {
+          setTreeCollapsed(true);
+          infoPanel.classList.remove('mobile-open');
+        }
+      }
+
+      function syncMobileLayout(e) {
+        if (e.matches) {
+          tree.classList.add('collapsed');
+          controlsPanel.classList.add('mobile-collapsed');
+          infoPanel.classList.remove('mobile-open');
+        } else {
+          tree.classList.remove('collapsed');
+          controlsPanel.classList.remove('mobile-collapsed');
+        }
+        syncToggleLabel();
+      }
+      syncMobileLayout(mobileMedia);
+      mobileMedia.addEventListener('change', syncMobileLayout);
 
       function syncCounts() {
         let total = 0;
@@ -225,11 +303,48 @@
         });
       }
 
-      toggle.addEventListener('click', () => {
-        const collapsed = tree.classList.toggle('collapsed');
-        toggle.setAttribute('aria-expanded', String(!collapsed));
-        toggle.textContent = collapsed ? '»' : '«';
-        toggle.setAttribute('aria-label', collapsed ? '展開側邊欄' : '收合側邊欄');
+      toggle.addEventListener('click', () => setTreeCollapsed(!tree.classList.contains('collapsed')));
+      controlsToggle.addEventListener('click', () => setControlsCollapsed(true));
+      mobileControlsOpen.addEventListener('click', () => setControlsCollapsed(false));
+
+      // Auto-collapse mobile drawer after choosing any planet or spacecraft
+      tree.addEventListener('click', (event) => {
+        if (mobileMedia.matches && event.target.closest('.tree-item')) {
+          setTreeCollapsed(true);
+        }
+      });
+
+      // Keep a close button on the info card for mobile and reveal it when updated
+      let infoReady = false;
+      function ensureInfoClose() {
+        if (!infoPanel.querySelector('.info-close')) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'info-close';
+          btn.setAttribute('aria-label', '關閉資訊卡');
+          btn.textContent = '×';
+          btn.addEventListener('click', () => infoPanel.classList.remove('mobile-open'));
+          infoPanel.prepend(btn);
+        }
+      }
+      ensureInfoClose();
+      new MutationObserver(() => {
+        ensureInfoClose();
+        if (infoReady && mobileMedia.matches) {
+          setTreeCollapsed(true);
+          setControlsCollapsed(true);
+          infoPanel.classList.add('mobile-open');
+        }
+      }).observe(infoPanel, { childList: true });
+      requestAnimationFrame(() => { infoReady = true; });
+
+      // Tapping the 3D canvas on mobile closes open drawers so the scene stays clear
+      document.addEventListener('pointerdown', (event) => {
+        if (!mobileMedia.matches) return;
+        if (event.target.tagName === 'CANVAS') {
+          if (!tree.classList.contains('collapsed')) setTreeCollapsed(true);
+          if (!controlsPanel.classList.contains('mobile-collapsed')) setControlsCollapsed(true);
+        }
       });
 
       search.addEventListener('input', () => {
@@ -1105,17 +1220,24 @@
       if(tiangongView==='orbit')document.querySelector('.tree-item[data-en="TIANGONG"]').click();
     });
     let timeScale=.6,paused=false,high=true;const speed=document.querySelector('#speed');speed.oninput=()=>{timeScale=+speed.value;document.querySelector('#speedOut').textContent=timeScale.toFixed(1)+'×'};
-    const pauseBtn=document.querySelector('#pause'),pauseIcon=document.querySelector('#pauseIcon'),pauseText=document.querySelector('#pauseText'),playStatusBtn=document.querySelector('#playStatus'),playStatusText=document.querySelector('#playStatusText');
+    const pauseBtn=document.querySelector('#pause'),pauseIcon=document.querySelector('#pauseIcon'),pauseText=document.querySelector('#pauseText'),playStatusBtn=document.querySelector('#playStatus'),playStatusText=document.querySelector('#playStatusText'),mobilePauseBtn=document.querySelector('#mobilePause'),mobilePauseIcon=document.querySelector('#mobilePauseIcon'),mobilePauseText=document.querySelector('#mobilePauseText');
     function setPaused(next){
       paused=next;
+      const iconSrc=paused?'./solar-system-assets/icons/play.svg':'./solar-system-assets/icons/pause.svg';
+      const label=paused?'開始':'暫停';
       pauseBtn.setAttribute('aria-pressed',String(paused));
-      pauseIcon.src=paused?'./solar-system-assets/icons/play.svg':'./solar-system-assets/icons/pause.svg';
-      pauseText.textContent=paused?'開始':'暫停';
+      pauseIcon.src=iconSrc;
+      pauseText.textContent=label;
+      mobilePauseBtn.setAttribute('aria-pressed',String(paused));
+      mobilePauseIcon.src=iconSrc;
+      mobilePauseText.textContent=label;
       playStatusBtn.classList.toggle('is-paused',paused);
       playStatusText.textContent=paused?'已暫停':'運行中';
     }
     pauseBtn.onclick=()=>setPaused(!paused);
+    mobilePauseBtn.onclick=()=>setPaused(!paused);
     playStatusBtn.onclick=()=>setPaused(!paused);
+    document.querySelector('#mobileOverview').onclick=()=>{overview();document.querySelector('#info')?.classList.remove('mobile-open')};
     addEventListener('keydown',e=>{
       if(e.code!=='Space'||e.metaKey||e.ctrlKey||e.altKey)return;
       const tag=document.activeElement?.tagName;
