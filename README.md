@@ -4,6 +4,8 @@
 
 <h1 align="center">太空探索實驗室｜Three.js Space Lab</h1>
 
+<p align="center"><b>繁體中文</b> ｜ <a href="README-en.md">English</a></p>
+
 <p align="center">
   <a href="https://bruce-yang-422.github.io/threejs-space-lab/"><img src="https://img.shields.io/badge/線上展示-GitHub%20Pages-2ea44f?logo=githubpages&logoColor=white" alt="線上展示"></a>
   <a href="https://threejs.org/"><img src="https://img.shields.io/badge/Three.js-0.171.0-000000?logo=threedotjs&logoColor=white" alt="Three.js 0.171.0"></a>
@@ -14,17 +16,18 @@
   <a href="https://github.com/bruce-yang-422/threejs-space-lab"><img src="https://img.shields.io/github/repo-size/bruce-yang-422/threejs-space-lab?label=儲存庫大小" alt="儲存庫大小"></a>
 </p>
 
-在瀏覽器中探索太陽系的互動式 3D 網站，使用 Three.js 製作。你可以旋轉、縮放並點選行星，近看太空站、太空望遠鏡和人造衛星的 3D 模型，也能查看它們在地球軌道或日地 L2 的位置。網站只由靜態檔案組成，不需要安裝套件或建置。
-
-An interactive 3D space exploration site built with Three.js. Rotate and zoom to explore the Solar System, satellites, space stations, and space telescopes.
+在瀏覽器中探索太陽系的互動式 3D 網站，使用 Three.js 製作。你可以旋轉、縮放並點選行星與衛星，切換到真實比例看看太陽系實際有多空曠，也能近看太空站、太空望遠鏡和人造衛星的 3D 模型。網站只由靜態檔案組成，不需要安裝套件或建置。
 
 **線上展示：<https://bruce-yang-422.github.io/threejs-space-lab/>**
 
 ## 功能
 
-- **太陽系全景**：太陽、九大行星（冥王星標示為矮行星）與月球。行星依各自速度公轉，土星有傾斜的環。
+- **太陽系全景**：太陽、九大行星（冥王星標示為矮行星）與主要天然衛星。行星依各自速度公轉，土星有傾斜的環。
+- **主要天然衛星**：月球、木星四大衛星、土衛二、土衛五、泰坦、土衛八、天衛三、天衛四、崔頓與卡戎，共 13 顆，各自繞母星運行，崔頓為逆行軌道。
+- **真實比例模式**：太陽、行星、衛星的半徑與距離改用同一套單位，行星位置依當天日期推算。全景中會顯示天體小標籤，點一下就能聚焦。
 - **天體資訊**：點選天體後，鏡頭會鎖定並追蹤目標。資訊面板顯示半徑、公轉週期、平均溫度、簡介和貼圖來源。拖曳畫面不會誤選天體。
-- **太空載具目錄**：左側目錄分為太空站、軌道實驗室與望遠鏡、著名人造衛星、現役深空飛行器、退役但仍在太空，共 18 項。
+- **探索側邊欄**：分類目錄共 40 項，一次只展開一個分類，並顯示各分類的項目數。可用搜尋框依中文或英文名稱篩選，也能把側邊欄收合起來。
+- **太空載具**：載具分為太空站、軌道實驗室與望遠鏡、著名人造衛星、現役深空飛行器、退役但仍在太空，共 18 項。
 - **3D 模型**：國際太空站、哈伯、韋伯、TESS、克卜勒、史匹哲與航海家一號使用 NASA 發布的 GLB 模型，天宮使用開放授權模型。模型在需要時才載入，載入失敗會改顯示站內的簡化模型。福衛五號依公開概念圖在站內重建。
 - **地球軌道模式**：國際太空站、天宮、哈伯、費米、Landsat、向日葵 9 號與 GPS 依軌道高度畫在地球周圍。國際太空站以 51.6° 傾角沿軌道移動，TESS 顯示近地點約 17、遠地點約 59 個地球半徑的高橢圓軌道。
 - **韋伯的日地 L2 位置**：地球、月球與 L2 使用同一尺度，畫面標示 JWST 與地球的位置。資訊面板可切換到韋伯的 3D 模型。
@@ -32,6 +35,7 @@ An interactive 3D space exploration site built with Three.js. Rotate and zoom to
 - **參考影像**：先鋒十號、先鋒十一號、克卜勒、史匹哲與先鋒一號附有 NASA 參考影像，福衛五號附在軌概念圖與署名。
 - **尺度尺**：右下角依目前的檢視模式，換算畫面距離的實際長度（m、km 或 AU）。
 - **效能模式**：關閉 Bloom 發光和陰影，並降低解析度，適合效能較低的裝置。
+- **素材授權頁**：列出每張貼圖、照片和模型的來源與授權，可搜尋、依類別篩選、放大檢視縮圖，並提供繁體中文、英文、日文。
 
 ## 開始使用
 
@@ -56,25 +60,24 @@ python -m http.server 8000
 | 拖曳 | 旋轉鏡頭 |
 | 滾輪或「鏡頭距離」滑桿 | 拉近、拉遠 |
 | 點選天體或左側目錄 | 聚焦並追蹤目標 |
+| 側邊欄搜尋框 | 依中文或英文名稱篩選目錄 |
+| 側邊欄右上角的 « | 收合或展開側邊欄 |
 | 資訊面板中的按鈕 | 在軌道視角、L2 位置與 3D 模型之間切換 |
 | 「公轉速度」滑桿 | 調整動畫速度（0–3 倍） |
-| 「暫停」 | 暫停或繼續公轉 |
+| 「暫停」、「運行中」狀態鈕或空白鍵 | 暫停或繼續動畫 |
 | 「解除追蹤」 | 停止跟隨目前的目標 |
 | 「全景」 | 回到太陽系全景 |
 | 「效能模式」 | 切換高畫質與效能模式 |
 | 「日地拉格朗日點 L1–L5」 | 開關日地拉格朗日點圖層 |
-| 「真實比例」 | 切換為真實距離與尺寸的太陽系 |
+| 「真實比例」開關 | 在展示比例與真實比例之間切換 |
 
 ## 比例與資料說明
 
-- 左側「主要天然衛星」可選取月球、木星四大衛星、泰坦、恩克拉多斯等。新增天然衛星的表面為示意材質。實體半徑與名義軌道半長軸、週期採 [JPL 物理參數](https://ssd.jpl.nasa.gov/sats/phys_par/)及[平均軌道元素](https://ssd.jpl.nasa.gov/sats/elem/)，畫面用簡化圓軌道呈現。
-
-- **展示比例**為預設模式。底部可切換到**真實比例**，此時太陽、行星、冥王星和月球的半徑與距離都用同一套單位。全景可用小標籤選取天體。
-- 真實比例的行星位置使用 [JPL 1800–2050 年近似軌道元素](https://ssd.jpl.nasa.gov/planets/approx_pos.html)，冥王星使用 Standish–Williams 的近似元素。球形天體使用代表性半徑；月球使用平均距離的圓軌道，日地 L 點使用圓形限制三體近似。這些近似適合尺度比較，無法預測精確凌日、日食或任務位置。
-- 真實模式的日期從瀏覽器當天起算，速度 1× 時每秒推進 8 天，推演到 2050 年初停止。載具近看與任務軌道仍為獨立視角。
-
-- 全景模式中，行星之間採近似真實的直徑比例。太陽尺寸和軌道距離經過壓縮，方便在同一畫面觀察。
-- 「真實比例」模式依 JPL 行星近似軌道根數（適用 1800–2050 年）計算行星位置，冥王星使用 Standish & Williams 的軌道根數。
+- **展示比例**是預設模式。行星之間採近似真實的直徑比例，太陽尺寸、行星軌道距離和衛星軌道距離則經過壓縮，方便在同一畫面觀察。
+- **真實比例**模式中，太陽、行星、冥王星和衛星的半徑與距離都用同一套單位。行星位置使用 [JPL 1800–2050 年近似軌道元素](https://ssd.jpl.nasa.gov/planets/approx_pos.html)，冥王星使用 Standish 與 Williams 的近似元素。
+- 真實比例的日期從瀏覽器當天起算，速度 1× 時每秒推進 8 天，推演到 2050 年初停止。
+- 球形天體使用代表性半徑。月球使用平均距離的圓軌道，日地 L 點使用圓形限制三體近似。這些近似適合比較尺度，無法預測精確的凌日、日食或任務位置。
+- 天然衛星的半徑、軌道半長軸與週期採 [JPL 物理參數](https://ssd.jpl.nasa.gov/sats/phys_par/)及[平均軌道元素](https://ssd.jpl.nasa.gov/sats/elem/)，畫面以簡化的圓軌道呈現。月球以外的衛星表面為示意材質。
 - 地球軌道模式中，軌道高度按比例呈現，載具模型則放大以便辨識。1× 速度時，國際太空站每秒推進 2 分鐘，TESS 每 32 秒繞行一圈。
 - 3D 模型經過置中與縮放，不代表實際尺寸。載具位置是依公開軌道參數做的示意，未接入即時星曆。
 
@@ -82,12 +85,12 @@ python -m http.server 8000
 
 | 路徑 | 內容 |
 | --- | --- |
-| [index.html](index.html) | 主頁面：介面、天體與載具資料、Three.js 場景與模型載入 |
-| [planetary-orbits.mjs](planetary-orbits.mjs) | 行星軌道根數與位置計算 |
-| [credits.html](credits.html) | 附縮圖的素材授權頁，支援繁體中文、英文、日文 |
+| [index.html](index.html) | 主頁面：介面、天體與載具資料、軌道計算、Three.js 場景與模型載入 |
+| [credits.html](credits.html) | 素材授權頁，可搜尋、篩選與放大縮圖，支援繁體中文、英文、日文 |
 | [CREDITS.md](CREDITS.md) | 素材來源與授權的文字版 |
 | [solar-system-assets/](solar-system-assets/) | 天體貼圖、載具參考影像與專案 Logo |
 | [solar-system-assets/models/](solar-system-assets/models/) | 太空載具的 GLB 模型 |
+| [solar-system-assets/icons/](solar-system-assets/icons/) | 介面使用的 SVG 圖示 |
 | `.nojekyll` | 讓 GitHub Pages 直接提供靜態檔案，不經 Jekyll 處理 |
 
 ## 部署到 GitHub Pages
@@ -95,7 +98,7 @@ python -m http.server 8000
 1. 在儲存庫的 **Settings → Pages** 中，將來源設為 **Deploy from a branch**。
 2. 選擇 `main` 分支和 `/ (root)` 目錄後儲存。
 
-部署時請保留 `index.html`、`planetary-orbits.mjs`、`credits.html` 與 `solar-system-assets/` 的相對位置。
+部署時請保留 `index.html`、`credits.html` 與 `solar-system-assets/` 的相對位置。
 
 ## 素材來源與授權
 
@@ -109,7 +112,7 @@ python -m http.server 8000
 | 載具參考影像 | NASA／Wikimedia Commons | 美國公有領域 |
 | 福衛五號概念圖 | Tiouraren（Y.-C. Tsai）／Wikimedia Commons | CC BY-SA 4.0 |
 
-逐檔的作者、原始連結和修改紀錄請見 [CREDITS.md](CREDITS.md) 或 [素材授權頁](credits.html)。
+月球以外的天然衛星使用站內程序產生的材質，沒有外部素材。逐檔的作者、原始連結和修改紀錄請見 [CREDITS.md](CREDITS.md) 或 [素材授權頁](credits.html)。
 
 新增或替換素材時，請同步更新 `CREDITS.md`、`credits.html` 以及 `index.html` 中的署名與來源連結，記錄原始作品頁、作者、授權和修改內容。
 
@@ -120,3 +123,5 @@ python -m http.server 8000
 發現錯誤或有建議時，請到 [Issues](https://github.com/bruce-yang-422/threejs-space-lab/issues) 回報。也歡迎提交 Pull Request。
 
 本專案由 Bruce Yang 維護。
+
+> 本檔案的英文版為 [README-en.md](README-en.md)。修改其中一份時，請同步更新另一份。
