@@ -53,6 +53,10 @@ function syncMobileLayout(e) {
 syncMobileLayout(mobileMedia);
 mobileMedia.addEventListener('change', syncMobileLayout);
 
+let world = 'solar';
+function inCurrentWorld(group) {
+  return (group.dataset.worldGroup || 'solar') === world;
+}
 function syncCounts() {
   let total = 0;
   for (const group of groups) {
@@ -65,7 +69,7 @@ function syncCounts() {
     }
     const count = group.querySelectorAll('.tree-item').length;
     badge.textContent = count;
-    total += count;
+    if (inCurrentWorld(group)) total += count;
   }
   totalEl.textContent = total + ' 項';
 }
@@ -132,10 +136,14 @@ document.addEventListener('pointerdown', (event) => {
   }
 });
 
-search.addEventListener('input', () => {
+function filterCatalog() {
   const q = search.value.trim().toLowerCase();
   let shown = 0;
   for (const group of groups) {
+    if (!inCurrentWorld(group)) {
+      group.hidden = true;
+      continue;
+    }
     let groupShown = 0;
     for (const item of group.querySelectorAll('.tree-item')) {
       const hay = (
@@ -158,11 +166,24 @@ search.addEventListener('input', () => {
     if (q && groupShown > 0) group.open = true;
   }
   if (!q) {
-    const activeGroup = tree.querySelector('.tree-item.active')?.closest('details') || groups[0];
+    const activeGroup = groups.find(g => inCurrentWorld(g) && g.querySelector('.tree-item.active')) || groups.find(inCurrentWorld);
     if (activeGroup) {
       activeGroup.open = true;
       openOnly(activeGroup);
     }
   }
   emptyEl.hidden = shown > 0;
-});
+}
+search.addEventListener('input', filterCatalog);
+
+export function selectWorld(next) {
+  world = next;
+  tree.querySelectorAll('.tree-item.active').forEach(item => item.classList.remove('active'));
+  tree.querySelectorAll('[data-world]').forEach(button => {
+    button.setAttribute('aria-pressed', String(button.dataset.world === world));
+  });
+  search.value = '';
+  search.placeholder = world === 'solar' ? '搜尋行星、衛星、太空站或載具…' : '搜尋目前分類…';
+  filterCatalog();
+  syncCounts();
+}

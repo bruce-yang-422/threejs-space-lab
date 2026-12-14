@@ -22,13 +22,18 @@
       <p class="brand-hint">拖曳旋轉 · 滾輪縮放 · 點擊天體聚焦</p>
     </header>
     <div class="tree-controls">
+      <div class="scene-switch" role="group" aria-label="探索場景">
+        <button type="button" data-world="solar" aria-pressed="true">太陽系</button>
+        <button type="button" data-world="galaxy" aria-pressed="false">銀河系</button>
+        <button type="button" data-world="other" aria-pressed="false">其他</button>
+      </div>
       <div class="tree-heading">
         <h3>SPACE EXPLORATION INDEX</h3>
         <span class="tree-total" id="treeTotal"></span>
       </div>
       <div class="tree-search">
         <img src="./assets/icons/search.svg" alt="" aria-hidden="true">
-        <input id="treeSearch" type="search" placeholder="搜尋行星、衛星、太空站或載具…" autocomplete="off" aria-label="搜尋天體與太空載具">
+        <input id="treeSearch" type="search" placeholder="搜尋行星、衛星、太空站或載具…" autocomplete="off" aria-label="搜尋目前分類中的天體與載具">
       </div>
     </div>
     <div class="tree-scroll">
@@ -70,17 +75,27 @@
       <button class="tree-item" data-title="史匹哲太空望遠鏡" data-en="SPITZER" data-desc="2020 年退役，目前仍沿地球尾隨的日心軌道運行。">Spitzer 史匹哲</button>
       <button class="tree-item" data-title="先鋒一號衛星" data-en="VANGUARD 1" data-desc="1958 年發射、1964 年停止通訊；至今仍在地球軌道，是最古老的在軌人造物之一。">Vanguard 1 先鋒一號</button>
     </div></details>
+    <details data-world-group="galaxy" hidden><summary>銀河系與星群</summary><div class="tree-branch">
+      <button class="tree-item" type="button" data-scene="milky-way">Milky Way 銀河系</button>
+      <button class="tree-item" type="button" data-scene="big-dipper" data-en="Big Dipper Ursa Major">北斗七星 Big Dipper</button>
+      <div id="dipperBranch" class="tree-branch" role="group" aria-label="北斗七星的恆星"></div>
+    </div></details>
+    <details data-world-group="other" hidden><summary>深空天體與理論模型</summary><div class="tree-branch">
+      <button class="tree-item" type="button" data-scene="black-hole">M87* 室女座 A 星系核心黑洞</button>
+      <button class="tree-item" type="button" data-scene="wormhole" data-en="Ellis traversable wormhole">可穿越蟲洞｜理論模擬</button>
+    </div></details>
     <p class="tree-empty" id="treeEmpty" hidden>找不到符合條件的天體或載具</p>
     </div>
     <footer id="projectAbout" aria-label="關於專案">
       <a href="./credits.html">素材來源與授權</a>
-      <time datetime="2026-12-12">更新 2026-12-12</time>
+      <time datetime="2026-12-14">更新 2026-12-14</time>
     </footer>
   </nav>
   <aside id="info" class="glass"><h2>太陽系</h2><div class="en">INTERACTIVE MODEL</div><p>九個行星彼此使用<strong>真實直徑比例</strong>；太陽尺寸與軌道距離為方便觀察的示意比例。</p><p class="hint">點擊左側天體可立即貼近，再自由縮放。</p></aside>
   <section id="controls" class="glass"><div class="mobile-dock"><button type="button" id="mobilePause" class="mobile-pause" aria-pressed="false"><img id="mobilePauseIcon" src="./assets/icons/pause.svg" alt="" aria-hidden="true"><span id="mobilePauseText">暫停</span></button><button type="button" id="mobileOverview">全景</button><button type="button" id="mobileControlsOpen" class="mobile-expand" aria-expanded="false">控制 ▴</button></div><div class="controls-head"><p>時間與鏡頭控制</p><div class="controls-head-right"><button type="button" id="playStatus" class="play-status" aria-live="polite" title="切換開始／暫停（空白鍵）"><span class="status-dot" aria-hidden="true"></span><span id="playStatusText">運行中</span></button><kbd class="kbd-hint" title="按空白鍵切換開始／暫停">Space</kbd><button type="button" id="controlsToggle" aria-expanded="true">收合 ▾</button></div></div><div class="row"><label>公轉速度</label><input id="speed" type="range" min="0" max="3" step="0.05" value="0.6"><span id="speedOut">0.6×</span></div><div class="row"><label>鏡頭距離</label><input id="zoomRange" type="range" min="0" max="100" step="1" value="45"><span id="zoomOut">—</span></div><div class="buttons"><button type="button" id="pause" aria-pressed="false"><img id="pauseIcon" src="./assets/icons/pause.svg" alt="" aria-hidden="true"><span id="pauseText">暫停</span></button><button id="unfollow">解除追蹤</button><button id="overview">全景</button><button id="qualityBtn">效能模式</button><button type="button" id="lagrangeToggle" aria-pressed="false" aria-controls="lagrangeLegend">日地拉格朗日點 L1–L5</button><p id="lagrangeLegend" hidden>L1／L2 與地球模型重疊時隱藏</p><label class="scale-switch" for="scaleToggle"><span>真實比例 <span id="scaleModeStatus">關 · 展示比例</span></span><input type="checkbox" role="switch" id="scaleToggle" aria-label="真實比例"></label><p id="physicalEpoch" hidden></p></div></section>
   <div id="tip"></div><div id="quality">● HIGH QUALITY</div>
   <div id="webbPin" hidden>JWST · L2</div>
+  <div id="galacticSunPin" hidden>太陽系</div>
   <div id="webbEarthPin" class="lagrange-pin" hidden>地球</div>
   <div id="scaleReadout" class="glass"><div id="scaleLine"></div><span id="scaleLabel">尺度計算中</span><span id="scaleContext">視覺化尺度</span></div>
   <section id="catalogDetail" class="glass" role="dialog" aria-modal="true"><button class="close" aria-label="關閉">×</button><h2></h2><div class="en"></div><img alt="太空探索資料圖片"><p class="description"></p><span class="mode">資料條目｜尚無 3D 模型</span></section>

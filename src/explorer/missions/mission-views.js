@@ -8,7 +8,7 @@ import { buildArtifact } from './spacecraft-models.js';
 import { loadTelescopeModel } from './model-loader.js';
 import { spacecraftReferences, nasaMissionModels, missionPositions } from './mission-catalog.js';
 import { view } from '../view-state.js';
-export function bindMissionViews({ overview, beginFocus, showInfo, showWebbLocation, info }) {
+export function bindMissionViews({ overview, beginFocus, showInfo, showWebbLocation, showDeepSky, info }) {
   const catalogDetail = document.querySelector('#catalogDetail');
   catalogDetail.querySelector('.close').onclick = () => catalogDetail.classList.remove('open');
   addEventListener('keydown', (e) => {
@@ -33,6 +33,10 @@ export function bindMissionViews({ overview, beginFocus, showInfo, showWebbLocat
       document.querySelectorAll('.tree-item.active').forEach((x) => x.classList.remove('active'));
       item.classList.add('active');
       catalogDetail.classList.remove('open');
+      if (item.dataset.scene) {
+        showDeepSky(item.dataset.scene);
+        return;
+      }
       if (item.dataset.en === 'VOYAGER 1') {
         showNasaMissionModel('voyager');
         return;

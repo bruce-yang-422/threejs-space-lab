@@ -123,3 +123,50 @@ button{border:1px solid #7dd3fc45;background:#0c2842;color:#dff6ff;border-radius
 #formosatDetail form { float:right; }
 #formosatDetail img { display:block;width:100%;max-height:50vh;object-fit:contain;margin:12px 0; }
 #formosatDetail a { color:#9ac7ee; }
+
+.scene-switch { display:grid; grid-template-columns:repeat(3,1fr); gap:3px; padding:3px; margin-bottom:10px; border:1px solid #334963; border-radius:9px; background:#060d19; }
+.scene-switch button { padding:6px 2px; border:0; border-radius:6px; background:transparent; color:#a4b8d1; font:inherit; font-size:13px; }
+.scene-switch button[aria-pressed="true"] { background:#16364a; color:#b9edff; }
+.tree-scroll details[hidden], body.deep-sky .scale-switch, body.deep-sky #lagrangeToggle { display:none; }
+
+.m87-map { display:block; width:100%; background:radial-gradient(ellipse at center,#263342 0%,#101c2c 24%,#060d17 70%); border-radius:8px; }
+.m87-preview { width:100%; margin:8px 0; padding:6px; color:#c9e9fb; background:#0b1726; border:1px solid #32495c; border-radius:8px; cursor:zoom-in; }
+.m87-reference { margin:12px 0; }
+.m87-reference img { display:block; width:100%; height:auto; border-radius:6px; }
+.m87-reference figcaption { margin-top:6px; font-size:12px; line-height:1.55; }
+.m87-reference a { color:#91daff; }
+.m87-preview svg { height:140px; }
+.m87-preview span { display:block; padding:5px 0 1px; }
+.m87-dialog { width:min(540px,92vw); max-height:90dvh; overflow:auto; background:#091321; color:#dcebf8; border:1px solid #47617b; border-radius:12px; padding:18px; }
+.m87-dialog::backdrop { background:#020712c9; }
+.m87-dialog form { float:right; }
+.m87-dialog h2 { font-size:18px; margin:0 0 8px; }
+.m87-dialog p { font-size:13px; margin:10px 0; }
+.m87-dialog a { color:#91daff; }
+.m87-dialog svg { max-height:48dvh; margin-bottom:12px; }
+.m87-dialog [data-nova] { cursor:pointer; }
+.m87-dialog .selected { fill:#ffcc80; stroke:#ffcc80; stroke-width:2px; }
+@media(min-width:761px) { #info:has(.m87-preview) { max-height:calc(100dvh - 120px); overflow:auto; } }
+
+.m87-guide-open { width:100%; margin-top:8px; }
+.bh-guide { width:min(820px,94vw); box-sizing:border-box; }
+.bh-plate { position:relative; width:100%; }
+.bh-plate canvas { display:block; position:static; width:100%; height:auto; border-radius:8px; }
+.bh-pin { position:absolute; transform:translate(-50%,-50%); width:28px; height:28px; padding:0; border:1px solid white; border-radius:50%; background:#132331; color:white; font:600 13px system-ui; box-shadow:0 1px 5px #000; }
+.bh-pin[aria-pressed="true"] { background:#ffda95; color:#19120a; }
+.bh-guide #bh-description { min-height:3.4em; line-height:1.6; }
+
+#throatRadius { display:block; width:100%; margin:8px 0; accent-color:#74d5fa; }
+#throatValue { margin-left:8px; font-variant-numeric:tabular-nums; }
+#wormholeSide { margin-bottom:10px; }
+@media(min-width:761px) { #info:has(#throatRadius) { max-height:calc(100dvh - 100px); overflow:auto; } }
+
+#galacticSunPin { position:fixed; z-index:3; transform:translate(15px,-50%); pointer-events:none; padding:3px 8px; border:1px solid #ba9953; border-radius:5px; background:#10131ce8; color:#ffdda0; font-size:12px; white-space:nowrap; }
+#galacticSunPin::before { content:''; position:absolute; left:-16px; top:50%; width:15px; border-top:1px solid #ffcc70; }
+#galacticSunPin::after { content:''; position:absolute; left:-16px; top:50%; transform:translate(-50%,-50%); width:7px; height:7px; border-radius:50%; background:#ffd27c; box-shadow:0 0 0 2px #20202c,0 0 9px #edb85e; }
+
+.dipper-labels { position:fixed; inset:0; pointer-events:none; z-index:3; }
+.dipper-labels button { pointer-events:auto; border:0; background:transparent; padding:2px 4px; cursor:pointer; position:absolute; transform:translate(7px,-110%); font-size:12px; color:#e5efff; text-shadow:0 1px 3px #000,0 0 5px #000; }
+.dipper-labels button:hover, .dipper-labels button:focus-visible, .dipper-labels .selected { color:#ffda88; }
+.dipper-views { display:flex; flex-wrap:wrap; gap:5px; margin:8px 0; }
+#dipperStar { margin:7px 0; color-scheme:dark; }

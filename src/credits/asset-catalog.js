@@ -1,5 +1,20 @@
 export const assets = [
   {
+    name: 'Milky Way Galaxy',
+    category: 'deep-sky',
+    license: 'spitzer',
+    file: 'textures/milky-way-spitzer.jpg',
+    credit: 'Spitzer 俯視插畫（ssc2008-10a1）。專案採用 1600 × 1600 版本，重新命名為銀盤貼圖，用於呈現旋臂與塵帶。 <a href="https://www.spitzer.caltech.edu/image/ssc2008-10a1-the-milky-way-galaxy">NASA/JPL-Caltech/R. Hurt (SSC/Caltech)</a> · <a href="https://www.spitzer.caltech.edu/page/image-use-policy">Spitzer 圖像使用條款</a>',
+  },
+  {
+    name: 'Schwarzschild Black Hole Accretion Disk',
+    category: 'deep-sky',
+    license: 'ccbysa',
+    file: 'references/schwarzschild-accretion-disk.jpg',
+    credit:
+      '史瓦西黑洞薄吸積盤的模擬影像，用於 M87* 場景的參考圖。專案採用 1920 × 1080 版本並重新命名。 <a href="https://www.nasa.gov/feature/goddard/2019/nasa-visualization-shows-a-black-hole-s-warped-world">NASA’s Goddard Space Flight Center/Jeremy Schnittman</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/Special:Redirect/page/82619352">Wikimedia Commons 檔案頁</a>',
+  },
+  {
     name: 'Sun',
     category: 'solar',
     license: 'ccby',

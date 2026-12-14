@@ -1,4 +1,6 @@
 export const names = {
+  'Milky Way Galaxy': ['銀河系', '天の川銀河'],
+  'Schwarzschild Black Hole Accretion Disk': ['史瓦西黑洞吸積盤', 'シュワルツシルト・ブラックホールの降着円盤'],
   'Voyager 1': ['航海家一號', 'ボイジャー1号'],
   'Transiting Exoplanet Survey Satellite (TESS)': ['凌日系外行星巡天衛星', 'トランジット系外惑星探索衛星'],
   'FORMOSAT-5': ['福爾摩沙衛星五號', 'フォルモサット5号'],
@@ -52,9 +54,16 @@ export const categories = [
     code: 'SATELLITES & PROBES',
     titles: { 'zh-Hant': '衛星與深空探測器', en: 'Satellites & Deep Space Probes', ja: '衛星・深宇宙探査機' },
   },
+  {
+    id: 'deep-sky',
+    icon: './assets/icons/hero-orbit.svg',
+    code: 'DEEP SKY',
+    titles: { 'zh-Hant': '深空影像', en: 'Deep Sky Images', ja: '深宇宙の画像' },
+  },
 ];
 
 export const licenseMeta = {
+  spitzer: { cls: 'badge-ccby', labels: { 'zh-Hant': 'Spitzer 圖像使用條款', en: 'Spitzer Image Use Policy', ja: 'Spitzer 画像利用規定' } },
   pd: {
     cls: 'badge-pd',
     labels: { 'zh-Hant': '美國公有領域', en: 'Public Domain', ja: 'パブリックドメイン' },
@@ -76,7 +85,7 @@ export const uiText = {
     downloadModel: '下載 3D 模型',
     siteName: '太空探索實驗室',
     eyebrow: 'THREE.JS SPACE LAB · 開放授權素材檔案庫',
-    sub: '本專案使用的所有行星貼圖、太空任務照片與 3D 模型皆已核對為美國公有領域、CC BY 4.0、CC BY-SA 4.0 或 MIT 開放授權。點擊縮圖可放大預覽，點擊 3D 模型標籤可下載原檔。',
+    sub: '每項素材均列出作者、來源與使用條款。點擊縮圖可放大預覽，點擊 3D 模型標籤可下載原檔。',
     statFiles: '項已驗證素材檔',
     statSubjects: '個天體與任務條目',
     statModels: '組 3D GLB 模型',
@@ -84,7 +93,7 @@ export const uiText = {
     tab3d: '僅看 3D 模型',
     searchPlaceholder: '搜尋天體、載具、檔名或授權…',
     empty: '找不到符合條件的素材，請嘗試其他關鍵字或切換分類。',
-    footer: 'Three.js Space Lab · 所有外部貼圖與 3D 模型均保留原始授權署名。',
+    footer: '素材清單更新日期',
     mdLink: '查看 Markdown 版清單（CREDITS.md）',
     openRaw: '開啟原圖',
     close: '關閉',
@@ -98,7 +107,7 @@ export const uiText = {
     downloadModel: 'Download 3D model',
     siteName: 'Three.js Space Lab',
     eyebrow: 'THREE.JS SPACE LAB · OPEN ASSET ARCHIVE',
-    sub: 'Every planetary texture, mission photograph, and 3D model in this project is verified under Public Domain, CC BY 4.0, CC BY-SA 4.0, or MIT terms. Click thumbnails to zoom, or click GLB pills to download.',
+    sub: 'Each asset lists its creator, source and terms of use. Click thumbnails to zoom, or click GLB pills to download.',
     statFiles: 'verified asset files',
     statSubjects: 'celestial & mission entries',
     statModels: '3D GLB models',
@@ -106,7 +115,7 @@ export const uiText = {
     tab3d: '3D Models Only',
     searchPlaceholder: 'Search bodies, spacecraft, files, licenses…',
     empty: 'No matching assets found. Try another keyword or category.',
-    footer: 'Three.js Space Lab · All external textures and 3D models retain their original attribution.',
+    footer: 'Asset list updated',
     mdLink: 'View Markdown list (CREDITS.md)',
     openRaw: 'Open original',
     close: 'Close',
@@ -120,7 +129,7 @@ export const uiText = {
     downloadModel: '3D モデルをダウンロード',
     siteName: 'Three.js Space Lab',
     eyebrow: 'THREE.JS SPACE LAB · オープン素材アーカイブ',
-    sub: '本プロジェクトで使用する惑星テクスチャ・宇宙機写真・3Dモデルはすべてパブリックドメイン、CC BY 4.0、CC BY-SA 4.0、または MIT ライセンスを確認済みです。サムネイルをクリックすると拡大表示できます。',
+    sub: '各素材の作者、出典、利用条件を掲載しています。サムネイルをクリックすると拡大表示できます。',
     statFiles: '件の検証済み素材ファイル',
     statSubjects: '件の天体・ミッション項目',
     statModels: '件の 3D GLB モデル',
@@ -128,7 +137,7 @@ export const uiText = {
     tab3d: '3D モデルのみ',
     searchPlaceholder: '天体・宇宙機・ファイル名・ライセンスを検索…',
     empty: '条件に一致する素材が見つかりませんでした。別のキーワードやカテゴリをお試しください。',
-    footer: 'Three.js Space Lab · すべての外部テクスチャおよび3Dモデルは元のクレジットを保持しています。',
+    footer: '素材一覧の更新日',
     mdLink: 'Markdown 版リストを見る（CREDITS.md）',
     openRaw: '元の画像を開く',
     close: '閉じる',
@@ -137,6 +146,9 @@ export const uiText = {
 };
 
 export const creditTranslations = new Map([
+  ['Spitzer 俯視插畫（ssc2008-10a1）。專案採用 1600 × 1600 版本，重新命名為銀盤貼圖，用於呈現旋臂與塵帶。 ', ['Face-on Spitzer illustration (ssc2008-10a1). The renamed 1600 × 1600 image provides the spiral-arm and dust-lane texture. ', 'Spitzer による銀河系の俯瞰図（ssc2008-10a1）。1600 × 1600 版のファイル名を変更して銀河円盤に貼り、渦状腕とダストレーンの模様を表現。 ']],
+  ['Spitzer 圖像使用條款', ['Spitzer Image Use Policy', 'Spitzer 画像利用規定']],
+  ['史瓦西黑洞薄吸積盤的模擬影像，用於 M87* 場景的參考圖。專案採用 1920 × 1080 版本並重新命名。 ', ['Simulation of a thin accretion disk around a Schwarzschild black hole. The M87* scene uses the renamed 1920 × 1080 image as a reference. ', 'シュワルツシルト・ブラックホールを囲む薄い降着円盤のシミュレーション画像。1920 × 1080 版のファイル名を変更し、M87* の参考図として使用。 ']],
   [
     'NASA／Michael D. Carbajal 提供的航海家一號 3D 模型（B 版）。檔案已重新命名，展示時置中與縮放。',
     [

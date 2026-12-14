@@ -28,7 +28,11 @@ Explore the Solar System in 3D, right in your browser. Spin the view, zoom in on
 - **Major moons**: 13 in all: our Moon, Jupiter's four Galilean moons, Enceladus, Rhea, Titan, Iapetus, Titania, Oberon, Triton and Charon. Each circles its parent planet, and Triton orbits backward, just like the real thing.
 - **True-scale mode**: puts the Sun, planets and moons on one consistent scale for both size and distance, with planet positions computed for today's date. Small labels float over each body so you can click to jump to it.
 - **Body info**: click a body and the camera locks on and follows it. The info panel shows its radius, orbital period, average temperature, a quick fact and where the texture came from. Dragging the view won't select anything by accident.
-- **Sidebar catalog**: 40 entries, grouped into collapsible sections with item counts. Only one section stays open at a time. Search by English or Chinese name, or collapse the sidebar to clear the view.
+- **Traversable wormhole (theoretical simulation)** — Under Other, orbit an Ellis wormhole, switch between its two synthetic skies and vary its throat radius. The panel shows the radial tension required by the model. No astrophysical wormhole has been confirmed.
+- **Milky Way** — The [Spitzer illustration](https://www.spitzer.caltech.edu/image/ssc2008-10a1-the-milky-way-galaxy) traces the bar and dusty arms of the Galaxy. Tilt the disk to see its thickness and central bulge. Find the marked Solar System on the Orion Spur, about 8.3 kpc from the centre. Disk tracers sample the SDSS double-exponential density and orbit differentially. The central bulge uses a triaxial approximation based on VVV. The illustrated arms follow the bar as a display assumption. At 1×, one second advances five million years. [NASA](https://science.nasa.gov/solar-system/solar-system-facts/) · [GRAVITY](https://doi.org/10.1051/0004-6361/202040208)
+- Under Milky Way, select Big Dipper for the view from the Solar System, a side view, star names, connecting lines and distances. Select a star in the sky or sidebar to orbit its photosphere and inspect its radius and effective temperature. [Hipparcos I/311](https://vizier.cds.unistra.fr/viz-bin/VizieR?-source=I/311/hip2)
+- **M87* and its surroundings**: Open Other to explore the core of Messier 87. EHT 2017 measurements set the mass, distance and physical scale. The observed emission ring spans 42 ± 3 microarcseconds. The model assumes a non-spinning black hole and a thin disk aligned with the jet. At 1×, one second advances three simulated days. Open the inset to inspect 41 historical HST nova positions and their projected separations. Stars in the close-up background are decorative. [EHT observations](https://doi.org/10.3847/2041-8213/ab0ec7) · [Shara et al., Table 3](https://arxiv.org/pdf/1602.00758#page=56)
+- **Sidebar catalog**: 44 entries, grouped into collapsible sections with item counts. Only one section stays open at a time. Search by English or Chinese name, or collapse the sidebar to clear the view.
 - **Spacecraft**: 18 entries across space stations, orbital observatories, notable satellites, active deep-space probes, and retired spacecraft that are still out there.
 - **3D models**: the ISS, Hubble, Webb, TESS, Kepler, Spitzer and Voyager 1 use official NASA GLB models, and Tiangong uses an MIT-licensed model. Models load on demand, and if one fails, a simpler built-in model takes its place. FORMOSAT-5 is modeled in-house from a public concept image.
 - **Earth-orbit view**: the ISS, Tiangong, Hubble, Fermi, Landsat, Himawari-9 and GPS are shown around Earth at their real altitudes. The ISS travels along its 51.6° inclined orbit, and TESS traces its highly elliptical orbit, which swings from about 17 to 59 Earth radii.
@@ -102,6 +106,9 @@ threejs-space-lab/
 │   │   └── translations.js
 │   └── explorer/
 │       ├── bodies/
+│       │   ├── m87-observations.js
+│       │   ├── milky-way.js
+│       │   ├── black-hole.js
 │       │   ├── body-catalog.js
 │       │   ├── materials.js
 │       │   ├── natural-satellites.js
@@ -115,6 +122,7 @@ threejs-space-lab/
 │       │   ├── model-loader.js
 │       │   └── spacecraft-models.js
 │       ├── lagrange.js
+│       ├── m87-sky.js
 │       ├── main.js
 │       ├── renderer.js
 │       ├── sidebar.js

@@ -4,7 +4,7 @@ Three.js Space Lab · Image Credits and Licenses
 
 [查看附縮圖的授權頁](credits.html)
 
-最後整理日期：2026-12-12
+最後整理日期：2026-12-14
 
 下表的專案檔名皆以 [assets/](assets/) 為起點。
 
@@ -24,6 +24,8 @@ Three.js Space Lab · Image Credits and Licenses
 | `textures/saturn-color-4k.jpg` | Solar System Scope Textures | CC BY 4.0 | 重新命名、縮放 |
 | `textures/uranus-atmosphere-1k.jpg` | Solar System Scope Textures | CC BY 4.0 | 重新命名、縮放 |
 | `textures/neptune-atmosphere-1k.jpg` | Solar System Scope Textures | CC BY 4.0 | 重新命名、縮放 |
+| `textures/milky-way-spitzer.jpg` | 銀河系俯視插畫（ssc2008-10a1），[NASA/JPL-Caltech/R. Hurt (SSC/Caltech)](https://www.spitzer.caltech.edu/image/ssc2008-10a1-the-milky-way-galaxy) | [Spitzer 圖像使用條款](https://www.spitzer.caltech.edu/page/image-use-policy) | 採用 1600 × 1600 版本，重新命名為銀盤貼圖 |
+| `references/schwarzschild-accretion-disk.jpg` | 史瓦西黑洞薄吸積盤模擬影像，[NASA’s Goddard Space Flight Center/Jeremy Schnittman](https://www.nasa.gov/feature/goddard/2019/nasa-visualization-shows-a-black-hole-s-warped-world) · [Wikimedia Commons](https://commons.wikimedia.org/wiki/Special:Redirect/page/82619352) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | 採用 1920 × 1080 版本，重新命名，作為 M87* 場景參考圖 |
 | `references/iss-reference-6k.jpg` | NASA／Wikimedia Commons，JSC2021-E-064211 | NASA 製作；美國公有領域 | 裁切版本、重新命名、縮放 |
 | `references/hubble-reference.jpg` | Ruffnax（STS-125 機組），NASA S125-E-011848 | 美國公有領域 | 由 `HST-SM4.jpeg` 重新命名 |
 | `references/JWST_spacecraft_model_2.png` | [NASA 太空船圖庫](https://science.nasa.gov/multimedia/spacecraft-icons/) · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:JWST_spacecraft_model_2.png) | NASA 製作；美國公有領域 | 保留原檔名 |
@@ -52,4 +54,22 @@ Three.js Space Lab · Image Credits and Licenses
 - Pluto 授權紀錄 Stellarium `CREDITS.md`: https://github.com/Stellarium/stellarium/blob/master/CREDITS.md
 - Tiangong 3D 模型 (`tiangong.glb`): https://github.com/bilawalsidhu/gods-eye-view/blob/main/public/models/tiangong.glb （[LICENSE](https://github.com/bilawalsidhu/gods-eye-view/blob/main/LICENSE) · [DATA_SOURCES.md](https://github.com/bilawalsidhu/gods-eye-view/blob/main/DATA_SOURCES.md)）
 
-本專案所列素材皆已核對為美國公有領域、MIT、CC BY 4.0、CC BY-SA 4.0 或與 CC BY 4.0 相容之政府開放資料授權；發布至 GitHub Pages 時請保留本頁與頁面內之署名、版權聲明及來源連結。
+各檔案適用的條款列於表中。發布網站時請保留對應的作者署名、來源及授權連結。
+
+
+## 銀河系與北斗七星
+
+太陽系的位置取自 [NASA 的獵戶臂說明](https://science.nasa.gov/solar-system/solar-system-facts/) 與 [GRAVITY 的銀心距離測量](https://doi.org/10.1051/0004-6361/202040208)。銀盤星點依 [SDSS 恆星計數](https://arxiv.org/abs/astro-ph/0510520) 抽樣，中央核球近似採用 [VVV 紅群聚巨星量測](https://arxiv.org/abs/1308.0593)。星點的圓軌道與銀棒轉速分別取自 [Eilers 等人](https://arxiv.org/abs/1810.09466) 與 [Portail 等人](https://arxiv.org/abs/1608.07954)。
+
+北斗七星採用 van Leeuwen（2007）[Hipparcos 新歸算星表 I/311](https://vizier.cds.unistra.fr/viz-bin/VizieR?-source=I/311/hip2) 的 ICRS 赤經、赤緯與視差，由視差換算日心距離。星場另採用 [ESA Hipparcos 主星表 I/239](https://heasarc.gsfc.nasa.gov/W3Browse/all/hipparcos.html) 的赤經、赤緯、視差、V 星等與 B−V 色指數。選取赤經 135° 至 230°、赤緯 32° 至 77°、V < 7.2、視差 ≥ 2 mas 且欄位完整的 766 筆資料，包含七顆主星。近景光球紋理由程式生成。
+
+恆星近景的半徑、有效溫度與成員辨識取自各星的參數表。天璣採用赤道與極區兩組數值，開陽以 Aa 成員為代表。光球著色與紋理由程式產生。[Dubhe](https://www.star-facts.com/dubhe/) · [Merak](https://www.star-facts.com/merak/) · [Phecda](https://www.star-facts.com/phecda/) · [Megrez](https://www.star-facts.com/megrez/) · [Alioth](https://www.star-facts.com/alioth/) · [Mizar](https://www.star-facts.com/mizar/) · [Alkaid](https://www.star-facts.com/alkaid/)
+
+## 蟲洞理論模型
+
+兩端星空由程式生成。場景採靜態 Ellis 幾何，依光線的衝擊參數判定其來自同側或另一側。喉部半徑由使用者設定，徑向張力取自靜態球對稱模型的愛因斯坦方程。[Morris & Thorne（1988）](https://doi.org/10.1119/1.15620) · [Tsukamoto & Harada（2017）](https://doi.org/10.1103/PhysRevD.95.024030)
+
+## M87* 觀測資料
+
+- 黑洞尺度取自 Event Horizon Telescope Collaboration（2019）的 2017 年觀測分析；初始視角採用噴流方向估計值。吸積盤和陰影由程式繪製。[EHT Paper I](https://doi.org/10.3847/2041-8213/ab0ec7) · [EHT Paper V](https://doi.org/10.3847/2041-8213/ab0f43)
+- 周邊星圖使用 Shara et al.（2016），ApJS 227, 1，表 3 的 41 筆編號及 J2000 赤經、赤緯。從 CDS VizieR 擷取，轉換為北上東左的投影圖。星圖原點採用 SIMBAD 的 M87 射電核心座標。[原論文表 3，第 56 頁](https://arxiv.org/pdf/1602.00758#page=56) · [SIMBAD M87](https://simbad.u-strasbg.fr/simbad/sim-id?Ident=M+87)
