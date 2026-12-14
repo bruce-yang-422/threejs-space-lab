@@ -12,8 +12,8 @@
   <a href="https://get.webgl.org/"><img src="https://img.shields.io/badge/WebGL-必要-990000?logo=webgl&logoColor=white" alt="需要 WebGL"></a>
   <img src="https://img.shields.io/badge/建置-不需要-0a7bbb" alt="不需要建置">
   <a href="CREDITS.md"><img src="https://img.shields.io/badge/素材授權-CC%20BY%20%7C%20公有領域%20%7C%20MIT-f0a020" alt="素材授權"></a>
-  <a href="https://github.com/bruce-yang-422/threejs-space-lab/commits/main"><img src="https://img.shields.io/github/last-commit/bruce-yang-422/threejs-space-lab?label=最後提交" alt="最後提交"></a>
-  <a href="https://github.com/bruce-yang-422/threejs-space-lab"><img src="https://img.shields.io/github/repo-size/bruce-yang-422/threejs-space-lab?label=儲存庫大小" alt="儲存庫大小"></a>
+  <a href="https://github.com/bruce-yang-422/threejs-space-lab/commits/main"><img src="https://img.shields.io/github/last-commit/bruce-yang-422/threejs-space-lab?label=%E6%9C%80%E5%BE%8C%E6%8F%90%E4%BA%A4" alt="最後提交"></a>
+  <a href="https://github.com/bruce-yang-422/threejs-space-lab"><img src="https://img.shields.io/github/repo-size/bruce-yang-422/threejs-space-lab?label=%E5%84%B2%E5%AD%98%E5%BA%AB%E5%A4%A7%E5%B0%8F" alt="儲存庫大小"></a>
 </p>
 
 在瀏覽器中探索太陽系的互動式 3D 網站，使用 Three.js 製作。你可以旋轉、縮放並點選行星與衛星，切換到真實比例看看太陽系實際有多空曠，也能近看太空站、太空望遠鏡和人造衛星的 3D 模型。網站只由靜態檔案組成，不需要安裝套件或建置。
