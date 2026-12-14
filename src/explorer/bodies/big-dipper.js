@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { fieldStars } from './dipper-field.js';
+import { constellationLines, bindLineSwitch } from './constellation-lines.js';
 
 // VizieR I/311/hip2: HIP, ICRS RA and Dec (degrees; epoch J1991.25), parallax (mas).
 export const dipperStars = [
@@ -97,11 +98,7 @@ export function createBigDipper(onChoose) {
     sky.append(label);
     return { star, label, name, english, hip, distance, magnitude };
   });
-  const edges = [[0,1],[1,2],[2,3],[3,0],[3,4],[4,5],[5,6]];
-  const line = new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(
-    edges.flatMap(edge => edge.map(i => stars[i].star.position))
-  ), new THREE.LineBasicMaterial({color:0x6cdcbc, transparent:true, opacity:.28}));
-  line.visible = false;
+  const line = constellationLines(stars.map(s => s.star.position), [[0,1,2,3,0], [3,4,5,6]], 1.7);
   target.add(line);
   const projected = new THREE.Vector3();
   function updateLabels(camera) {
@@ -124,14 +121,12 @@ export function createBigDipper(onChoose) {
     info.innerHTML = `<h2>北斗七星</h2><div class="en">BIG DIPPER · URSA MAJOR</div>
       <p>從太陽系方向看，天樞、天璇、天璣、天權圍成斗身；從天權經玉衡、開陽再到瑤光，連成斗柄。切到側面可以看出七星的遠近差異。</p>
       <div class="dipper-views"><button type="button" data-side="sun">太陽系視角</button><button type="button" data-side="depth">側看深度</button></div>
-      <label><input type="checkbox" id="dipperLines"> 七星連線</label>
+      <label><input type="checkbox" role="switch" id="dipperLines"> 顯示星座虛線</label>
       <p><label>恆星 <select id="dipperStar">${stars.map((s,i)=>`<option value="${i}">${s.name} · ${s.english}</option>`).join('')}</select></label></p>
       <p id="dipperDistance" aria-live="polite"></p><button type="button" id="dipperApproach">近看恆星</button>
       <p class="asset-credit">方向與距離依 Hipparcos 星表（ICRS，曆元 1991.25）。星點亮度與星色依 V 星等和 B−V 色指數呈現。<a href="https://vizier.cds.unistra.fr/viz-bin/VizieR?-source=I/311/hip2">七星位置</a> · <a href="https://heasarc.gsfc.nasa.gov/W3Browse/all/hipparcos.html">周邊星場與測光</a></p>`;
     info.querySelectorAll('[data-side]').forEach(b => b.onclick = () => face(b.dataset.side === 'depth'));
-    const lines = info.querySelector('#dipperLines');
-    lines.checked = line.visible;
-    lines.onchange = () => {line.visible = lines.checked;};
+    bindLineSwitch(info.querySelector('#dipperLines'), line);
     const select = info.querySelector('#dipperStar');
     function selectStar() {
       const selected = stars[Number(select.value)];

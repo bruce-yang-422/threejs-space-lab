@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { scene, camera, renderer, controls, composer, bloom } from './renderer.js';
-import { sun, corona, systems, pickables } from './bodies/solar-system.js';
+import { sun, corona, systems, pickables, stars as decorativeStars } from './bodies/solar-system.js';
 import { AU_KM, KM_UNIT } from './bodies/orbital-math.js';
 import { textureCredits } from './bodies/body-catalog.js';
 import { setSolarSystemVisible, exhibitRoot, clearExhibit } from './missions/exhibit.js';
@@ -12,6 +12,11 @@ import { bindMissionViews } from './missions/mission-views.js';
 import { selectWorld } from './sidebar.js';
 import { createStellarSurface } from './bodies/stellar-surface.js';
 import { createBigDipper, dipperStars } from './bodies/big-dipper.js';
+import { zodiac } from './bodies/zodiac-catalog.js';
+import { createZodiacChart } from './bodies/zodiac.js';
+import { createCatalogSky, skyDirection, skyFrame } from './bodies/catalog-sky.js';
+import { fieldStars } from './bodies/dipper-field.js';
+import { nebulaImage } from './bodies/zodiac-objects.js';
 import { createMilkyWay } from './bodies/milky-way.js';
 import { m87, radiusAU } from './bodies/m87-observations.js';
 import { openBlackHoleGuide } from './black-hole-guide.js';
@@ -91,15 +96,18 @@ function updateScale() {
     worldPerPixel = (2 * distance * Math.tan(THREE.MathUtils.degToRad(camera.fov * 0.5))) / innerHeight;
   let length = niceScale(worldPerPixel * 180),
     label;
-  if (view.scaleMode === 'stellar') {
+  if (view.scaleMode === 'zodiacStar' || view.scaleMode === 'nebula') {
+    label = (180 * worldPerPixel / 2).toFixed(2) + (view.scaleMode === 'nebula' ? ' 影像寬' : ' 星體直徑');
+    scaleContext.textContent = '近景相對尺度';
+  } else if (view.scaleMode === 'stellar') {
     const km = 180 * worldPerPixel * 695700 / camera.zoom;
     label = km.toLocaleString(undefined, { maximumSignificantDigits: 3 }) + ' km';
     scaleContext.textContent = '恆星近景｜焦點平面';
   } else if (view.scaleMode === 'bigDipper') {
     label = (180 * worldPerPixel / camera.zoom).toFixed(1) + ' 光年';
     scaleContext.textContent = '焦點平面尺度';
-  } else if (view.scaleMode === 'wormhole') {
-    const angle = 2 * Math.atan(180 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) / innerHeight);
+  } else if (view.scaleMode === 'wormhole' || view.scaleMode === 'zodiac') {
+    const angle = 2 * Math.atan(180 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) / (innerHeight * camera.zoom));
     label = THREE.MathUtils.radToDeg(angle).toFixed(1) + '°';
     scaleContext.textContent = '視野中心角尺度';
   } else if (view.scaleMode === 'galaxy') {
@@ -179,7 +187,7 @@ sceneCanvas.addEventListener('pointerup', (event) => {
   pickGesture = null;
   if (gesture?.id !== event.pointerId || Math.hypot(event.clientX - gesture.x, event.clientY - gesture.y) > 5)
     return;
-  if (!['solar', 'webbLocation', 'bigDipper'].includes(view.scaleMode)) return;
+  if (!['solar', 'webbLocation', 'bigDipper', 'zodiac'].includes(view.scaleMode)) return;
   const bounds = sceneCanvas.getBoundingClientRect();
   pointer.set(
     ((event.clientX - bounds.left) / bounds.width) * 2 - 1,
@@ -187,6 +195,11 @@ sceneCanvas.addEventListener('pointerup', (event) => {
   );
   camera.updateMatrixWorld();
   ray.setFromCamera(pointer, camera);
+  if (view.scaleMode === 'zodiac') {
+    const member = activeChart.pick(pointer, camera, bounds) || catalogSky.pick(pointer, camera, bounds);
+    if (member) inspectMember(member);
+    return;
+  }
   if (view.scaleMode === 'bigDipper') {
     const star = ray.intersectObjects(bigDipper.pickables)[0]?.object;
     if (star) showDeepSky(star.userData.english);
@@ -299,6 +312,72 @@ const { updateWebbBodyScale, syncWebbTarget, updateWebbPin, updateLagrangeOverla
   lagrange;
 const galacticSunPin = document.querySelector('#galacticSunPin');
 let blackHole, milkyWay, wormhole, bigDipper, stellarModel;
+const charts = new Map();
+let activeChart;
+const catalogSky = createCatalogSky();
+scene.add(catalogSky.points);
+const dipperFrame = skyFrame(skyDirection(186, 57));
+const dipperHips = new Set(fieldStars.map(s => s[0]));
+const emptySet = new Set();
+const equatorTilt = THREE.MathUtils.degToRad(23.4393);
+function eclipticFrame(d) {
+  return new THREE.Vector3(d.x, d.y*Math.cos(equatorTilt)-d.z*Math.sin(equatorTilt),
+    -d.z*Math.cos(equatorTilt)-d.y*Math.sin(equatorTilt));
+}
+let skyFromSolarSystem = false;
+function setLocalSky(frame, excluded, observer) {
+  skyFromSolarSystem = false;
+  catalogSky.configure(frame, excluded, observer);
+}
+function inspectMember(member) {
+  const near = activeChart.frame(skyDirection(member.ra, member.dec)).multiplyScalar(member.pc ?? 0);
+  const direction = new THREE.Vector3(0, 0, 1);
+  if (member.pc) {
+    const position = near.clone().multiplyScalar(activeChart.unitsPerPc);
+    position.z += activeChart.skyRadius;
+    direction.copy(camera.position).sub(activeChart.target.localToWorld(position)).normalize();
+  }
+  clearExhibit();
+  setLocalSky(activeChart.frame, new Set([member.hip]), near);
+  let target;
+  const distance = member.pc ? '距太陽系約 '+Math.round(member.pc*3.26156).toLocaleString()+' 光年' : '距離未定，沿用太陽系觀測方向';
+  if (member.file) {
+    view.scaleMode = 'nebula';
+    target = nebulaImage(member);
+    info.innerHTML = `<h2>${member.name}</h2><div class="en">${member.english} · ${member.id}</div>
+      <p>${distance}。<br>${member.description}</p><p>哈伯觀測影像以平面展示，拖曳可環視此處推算的背景星空。</p>
+      <p class="asset-credit">${member.credit} · <a href="${member.page}">NASA 觀測資料</a></p>`;
+  } else {
+    view.scaleMode = 'zodiacStar';
+    stellarModel ??= createStellarSurface();
+    const bv = THREE.MathUtils.clamp(member.bv ?? .6, -.4, 2);
+    const temperature = 4600 * (1 / (.92*bv+1.7) + 1 / (.92*bv+.62));
+    stellarModel.configure({hip: member.hip, radius: 1, temperature});
+    target = stellarModel.surface;
+    info.innerHTML = `<h2>${member.name}</h2><div class="en">HIP ${member.hip}</div>
+      <p>${distance}<br>從太陽系觀測的視星等 ${member.magnitude} · 光譜型 ${member.spectrum || '未列出'}</p>
+      <p>光球大小採標準化顯示，色澤${member.bv == null ? '採用示意色' : '依 B−V 色指數估算'}。背景依有距離資料的亮星重建。</p>
+      <p class="asset-credit"><a href="https://simbad.cds.unistra.fr/simbad/sim-id?Ident=HIP+${member.hip}">SIMBAD 恆星資料</a></p>`;
+  }
+  exhibitRoot.add(target);
+  beginFocus(target, {direction, distance: 4.3 / Math.min(1,camera.aspect), minDistance: member.file ? .6 : 1.14});
+  const back = document.createElement('button');
+  back.textContent = '返回' + zodiac[activeChart.id].name;
+  back.id = 'returnToZodiac';
+  back.onclick = () => showDeepSky(activeChart.id);
+  info.append(back);
+}
+const zodiacBranch = document.querySelector('#zodiacBranch');
+const aliases = {Ari: '白羊座', Vir: '處女座', Sgr: '射手座', Cap: '山羊座 魔羯座', Aqr: '水瓶座'};
+for (const [id, figure] of Object.entries(zodiac)) {
+  const button = document.createElement('button');
+  button.className = 'tree-item';
+  button.type = 'button';
+  button.dataset.scene = id;
+  button.dataset.en = ['黃道十二星座', 'zodiac', id, aliases[id] || ''].join(' ');
+  button.textContent = figure.name + ' ' + figure.english;
+  zodiacBranch.append(button);
+}
 const dipperBranch = document.querySelector('#dipperBranch');
 for (const star of dipperStars) {
   const button = document.createElement('button');
@@ -333,14 +412,25 @@ function inspectStar(star) {
 function showDeepSky(id) {
   const galaxy = id === 'milky-way';
   const star = dipperStars.find(entry => entry.english === id);
-  selectWorld(galaxy || star || id === 'big-dipper' ? 'galaxy' : 'other');
+  const figure = zodiac[id];
+  const selected = document.querySelector('[data-scene="' + id + '"]');
+  selectWorld(galaxy || star || figure || id === 'big-dipper' ? 'galaxy' : 'other', selected);
   document.body.classList.add('deep-sky');
-  document.querySelector('[data-scene="' + id + '"]').classList.add('active');
   setSolarSystemVisible(false);
   clearExhibit();
   exhibitRoot.userData = {};
   exhibitRoot.visible = true;
+  if (figure) {
+    if (!charts.has(id)) charts.set(id, createZodiacChart(id, figure));
+    activeChart = charts.get(id);
+    view.scaleMode = 'zodiac';
+    exhibitRoot.add(activeChart.target);
+    setLocalSky(activeChart.frame, new Set(activeChart.members.map(o => o.hip)));
+    activeChart.open(info, beginFocus, inspectMember);
+    return;
+  }
   if (star) {
+    setLocalSky(dipperFrame, new Set([star.hip]), dipperFrame(skyDirection(star.ra, star.dec)).multiplyScalar(1000/star.parallax));
     inspectStar(star);
     return;
   }
@@ -348,6 +438,7 @@ function showDeepSky(id) {
     bigDipper ??= createBigDipper(showDeepSky);
     view.scaleMode = 'bigDipper';
     exhibitRoot.add(bigDipper.target);
+    setLocalSky(dipperFrame, dipperHips);
     bigDipper.open(info, beginFocus);
     return;
   }
@@ -398,7 +489,7 @@ function animate() {
   const hit = pickingBodies ? ray.intersectObjects(pickables)[0]?.object || null : null;
   if (view.scaleMode === 'blackHole') blackHole.advance(deepSkySeconds);
   if (view.scaleMode === 'galaxy') milkyWay.advance(deepSkySeconds);
-  if (view.scaleMode === 'stellar') stellarModel.advance(deepSkySeconds);
+  if (view.scaleMode === 'stellar' || view.scaleMode === 'zodiacStar') stellarModel.advance(deepSkySeconds);
   if (hit !== hover) {
     if (hover) hover.scale.setScalar(1);
     hover = hit;
@@ -456,7 +547,8 @@ function animate() {
     milkyWay.updatePin(camera, galacticSunPin);
   } else galacticSunPin.hidden = true;
   const dipperActive = view.scaleMode === 'bigDipper';
-  const zoom = dipperActive ? Math.min(1, camera.aspect * 1.45) : 1;
+  const zoom = view.scaleMode === 'zodiac' ? activeChart.fitZoom(camera) :
+    dipperActive ? Math.min(1, camera.aspect * 1.45) : 1;
   if (camera.zoom !== zoom) {
     camera.zoom = zoom;
     camera.updateProjectionMatrix();
@@ -465,6 +557,20 @@ function animate() {
     camera.updateMatrixWorld();
     bigDipper.updateLabels(camera);
   } else bigDipper?.hideLabels();
+  const solarSky = pickingBodies || view.scaleMode === 'earthOrbit';
+  if (solarSky && !skyFromSolarSystem) {
+    catalogSky.configure(eclipticFrame, emptySet);
+    skyFromSolarSystem = true;
+  }
+  catalogSky.points.visible = solarSky || dipperActive || ['zodiac','stellar','zodiacStar','nebula'].includes(view.scaleMode);
+  decorativeStars.visible = !catalogSky.points.visible;
+  if (dipperActive || view.scaleMode === 'zodiac') {
+    const originDistance = dipperActive ? 92 : activeChart.skyRadius;
+    const unitsPerPc = dipperActive ? 3.26156 : activeChart.unitsPerPc;
+    catalogSky.observer.copy(camera.position).sub(exhibitRoot.position);
+    catalogSky.observer.z -= originDistance;
+    catalogSky.observer.divideScalar(unitsPerPc);
+  }
   composer.render();
 }
 animate();

@@ -1,4 +1,10 @@
+import { nebulae } from '../explorer/bodies/nebula-catalog.js';
+
 export const assets = [
+  ...nebulae.map(o => ({
+    name: o.english, category: 'deep-sky', license: 'hubble', file: 'references/' + o.file,
+    credit: `${o.credit} · <a href="${o.page}">NASA / Hubble</a> · <a href="https://www.nasa.gov/nasa-brand-center/images-and-media/">NASA 媒體使用規範</a>`,
+  })),
   {
     name: 'Milky Way Galaxy',
     category: 'deep-sky',

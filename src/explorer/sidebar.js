@@ -176,9 +176,10 @@ function filterCatalog() {
 }
 search.addEventListener('input', filterCatalog);
 
-export function selectWorld(next) {
+export function selectWorld(next, selectedItem) {
   world = next;
   tree.querySelectorAll('.tree-item.active').forEach(item => item.classList.remove('active'));
+  selectedItem?.classList.add('active');
   tree.querySelectorAll('[data-world]').forEach(button => {
     button.setAttribute('aria-pressed', String(button.dataset.world === world));
   });

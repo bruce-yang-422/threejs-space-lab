@@ -1,4 +1,7 @@
 export const names = {
+  'Crab Nebula': ['蟹狀星雲', 'かに星雲'],
+  'Helix Nebula': ['螺旋星雲', 'らせん星雲'],
+  'Lagoon Nebula': ['礁湖星雲', '干潟星雲'],
   'Milky Way Galaxy': ['銀河系', '天の川銀河'],
   'Schwarzschild Black Hole Accretion Disk': ['史瓦西黑洞吸積盤', 'シュワルツシルト・ブラックホールの降着円盤'],
   'Voyager 1': ['航海家一號', 'ボイジャー1号'],
@@ -63,6 +66,7 @@ export const categories = [
 ];
 
 export const licenseMeta = {
+  hubble: { cls: 'badge-ccby', labels: { 'zh-Hant': 'NASA 媒體使用規範', en: 'NASA Media Guidelines', ja: 'NASA メディア利用規定' } },
   spitzer: { cls: 'badge-ccby', labels: { 'zh-Hant': 'Spitzer 圖像使用條款', en: 'Spitzer Image Use Policy', ja: 'Spitzer 画像利用規定' } },
   pd: {
     cls: 'badge-pd',

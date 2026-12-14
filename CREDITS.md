@@ -65,6 +65,20 @@ Three.js Space Lab · Image Credits and Licenses
 
 恆星近景的半徑、有效溫度與成員辨識取自各星的參數表。天璣採用赤道與極區兩組數值，開陽以 Aa 成員為代表。光球著色與紋理由程式產生。[Dubhe](https://www.star-facts.com/dubhe/) · [Merak](https://www.star-facts.com/merak/) · [Phecda](https://www.star-facts.com/phecda/) · [Megrez](https://www.star-facts.com/megrez/) · [Alioth](https://www.star-facts.com/alioth/) · [Mizar](https://www.star-facts.com/mizar/) · [Alkaid](https://www.star-facts.com/alkaid/)
 
+## 黃道十二星座
+
+星位、V 星等與 B−V 色指數取自 Anderson 與 Francis 的 XHIP 星表，使用 Olaf Frohn 的 D3-Celestial 整理版本。本站從 `stars.8.json` 擷取十二星座連線端點的恆星，將 `constellations.lines.json` 中依 IAU 星圖整理的線段改為星點索引，繪成可切換的虛線。[XHIP V/137D](https://vizier.cds.unistra.fr/viz-bin/VizieR?-source=V/137D) · [D3-Celestial 資料與說明](https://github.com/ofrohn/d3-celestial) · [BSD-3-Clause 授權全文](./src/explorer/bodies/d3-celestial-LICENSE.txt)
+
+背景亮星表採用 David Nash / Astronexus 的 HYG v4.1。保留有 HIP 編號且從太陽系觀測 V ≤ 6 的亮星與十二星座連線成員。本站擷取欄位、四捨五入，將未知距離記為空值。衍生星表依 CC BY-SA 4.0 提供。[HYG 資料與欄位](https://github.com/astronexus/HYG-Database/blob/main/hyg/README.md) · [授權](https://creativecommons.org/licenses/by-sa/4.0/)
+
+| 哈伯觀測影像 | 署名 | 原始說明 |
+| --- | --- | --- |
+| `crab-hubble.jpg` | NASA, ESA, J. Hester and A. Loll (Arizona State University) | [蟹狀星雲 M1](https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-1/) |
+| `lagoon-hubble.jpg` | NASA, ESA, M. Mutchler (STScI). Processing: Gladys Kober (NASA/Catholic University of America) | [礁湖星雲 M8 局部](https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-8/) |
+| `helix-hubble.jpg` | NASA, NOAO, ESA, the Hubble Helix Nebula Team, M. Meixner (STScI), and T.A. Rector (NRAO) | [螺旋星雲 NGC 7293](https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-caldwell-catalog/caldwell-63/) |
+
+三張影像採用來源網站的縮圖版本並重新命名。[NASA 媒體使用規範](https://www.nasa.gov/nasa-brand-center/images-and-media/)
+
 ## 蟲洞理論模型
 
 兩端星空由程式生成。場景採靜態 Ellis 幾何，依光線的衝擊參數判定其來自同側或另一側。喉部半徑由使用者設定，徑向張力取自靜態球對稱模型的愛因斯坦方程。[Morris & Thorne（1988）](https://doi.org/10.1119/1.15620) · [Tsukamoto & Harada（2017）](https://doi.org/10.1103/PhysRevD.95.024030)
